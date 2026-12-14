@@ -83,7 +83,7 @@ Edit `CAMS` (camera keys), `ITEMS` (boxes + labels), `CAPS` (chips), `BREAKS`, c
 Colours: highlight `#ff8f9c`, amber boxes `#ffb53a`. Stills check (`npx remotion still ... --scale=0.25`, ≤4 in
 parallel), then `COMP=<Id> node scripts/render.mjs out.mp4 0 <frames-1> 1 4` with `TEMP=TMP=/tmp/remotion-tmp`.
 Gotcha: a composition's durationInFrames must cover every frame its child reads, or frames freeze.
-Audio: adapt `tools/mix_template.py` (voice + ducked music from `assets/music/` + SFX from `assets/sfx/`, loudnorm
+Audio (voice-forward, user approved): compress the voice first (`highpass=f=70,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=4`), music duck 0.9 at -25 dB, SFX -7 dB, voice +6 dB (see `projects/swallowed/audio/mix.py`). Audio: adapt `tools/mix_template.py` (voice + ducked music from `assets/music/` + SFX from `assets/sfx/`, loudnorm
 -11 LUFS). Mux: `ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 17 -af "alimiter=limit=0.8:level=false" -c:a aac -b:a 192k -movflags +faststart -shortest final.mp4`.
 QA: frame count, ebur128 ≈ -11 LUFS, `blackdetect=d=0.2`, `freezedetect=n=0.003:d=1` (none), contact sheet look.
 
