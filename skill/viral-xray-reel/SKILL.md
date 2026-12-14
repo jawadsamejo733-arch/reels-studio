@@ -63,10 +63,19 @@ and `mask.png` (top-hat `im - grey_opening(size 25-41)`, threshold, RGBA (255,14
 - About 140-160 Urdu words. Plain Urdu for TTS (no diacritics, no [tags]).
 
 ## 5. Voice
-Free default: Microsoft Edge TTS `ur-PK-AsadNeural` with `tools/etts.py "<text>" take.mp3` then
-`ffmpeg -af "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-40dB:stop_silence=0.4,atempo=1.06,loudnorm=I=-21:TP=-2"`.
-OpenRadio (Ahmad voice) only if the user says the plan is renewed. ElevenLabs only with the user's OK (paid credits).
-Word timings: `python3 tools/wh.py take.mp3` → `w.json`.
+**Default: OpenRadio, voice "Ahmad"** (`elevenlabs_3T5Zbv3ekfwIvj6wyRNC`, model `eleven_v4`), the user's choice.
+Key: extract at runtime only (never write it to a file, log or commit; mask `orv_…` in any output).
+`python3 tools/openradio_tts.py vo_prep.txt takeOR.mp3` (~0.75 credit per character; one call per take, never retry blindly).
+Script for Ahmad (`voice/vo_prep.txt`): zer/zabar/pesh on words that are easy to misread (نِگَل, مِقناطِیسی, آنتوں…),
+emotion tags at the start of a sentence ([excited] [curious] [mysteriously] [shocked] [surprised] [serious] [urgently]
+[warmly] [sadly] [relieved]) and "..." for dramatic pauses before each reveal. Check the take with Whisper before use.
+Post: `ffmpeg -af "silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-38dB:stop_silence=0.3,atempo=1.18,loudnorm=I=-21:TP=-2"`
+(Ahmad reads slowly with tags: expect ~1.35x the Edge length before tempo; keep atempo <= 1.2).
+Fallback only if OpenRadio fails or is out of credits (tell the user): Edge `ur-PK-AsadNeural` via `tools/urdu_voice.py`
+(plain text, NO diacritics, numbers as digits, simpler words: تلاش کا بٹن, کھانے کی نالی).
+ElevenLabs only with the user's OK. Word timings: `python3 tools/wh.py take.wav` → `w.json`.
+If the voice changes after the video is timed, warp instead of re-timing: map old anchor words to new times
+(see `W_OLD/W_NEW` in `app/src/videos/swallowed/Swallowed.tsx` and `OLD/NEW` in `projects/swallowed/audio/mix.py`).
 
 ## 6. Video
 Copy `app/src/videos/gs/` to `app/src/videos/<slug>/`, rename exports, register in `app/src/Root.tsx`.
@@ -86,6 +95,13 @@ Plus: pinned comment, YouTube title + tags (<500 chars), full source list with l
 ## 8. Approval (always)
 Commit + push the project. SendUserFile the mp4, show the caption, then ask (AskUserQuestion):
 **Post now** · **Post after N hours** · **Post as Trial Reel** · **Change something**. Wait for the answer.
+
+## 8b. Posting time
+Audience: India, Pakistan, Bangladesh (UTC+5 to +6). Best slot so far: 19:30-22:30 PKT (14:30-17:30 UTC); the X-ray reel
+(posted 00:42 PKT) and Stone Man (03:17 PKT) went big at night, morning/daytime posts stayed < 700 views.
+**Growth check before every post** (user's rule): pull the last reels' views; if the newest reel is still climbing fast
+(> ~1,500 new views since the last check and accelerating), wait ~12 h so the two reels don't compete. Put this check
+into the scheduled-post message as step 0.
 
 ## 9. Publish
 1. `cp final.mp4 videos/<slug>.mp4`, commit, push. URL:

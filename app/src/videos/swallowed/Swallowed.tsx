@@ -3,11 +3,16 @@
 // Coins: Rossi et al., Cureus 2023, doi 10.7759/cureus.38795 (CC BY 4.0).
 // Magnets: Aishat et al., Cureus 2024, doi 10.7759/cureus.64541 (CC BY 4.0).
 // Board public/swallowed/board.jpg (1200x4700): earbud X-ray, earbud retrieval, coins (AP + lateral),
-// magnets X-ray (big), magnets X-ray (full) + removed beads photo. Times = Whisper times of voice/take_final.wav.
+// magnets X-ray (big), magnets X-ray (full) + removed beads photo. Times = Whisper times of the first take, warped (WARP) to voice/take_or_final.wav (OpenRadio Ahmad).
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 
-export const SW_FRAMES = 1853;
+export const SW_FRAMES = 2138;
+// The scene was timed to the first (Asad) take; WARP maps time in the final Ahmad take (new) back to it (old).
+const W_OLD = [0.0, 1.5, 3.8, 5.94, 6.9, 8.58, 10.08, 12.58, 14.34, 15.96, 17.74, 20.78, 22.42, 25.04, 26.48, 28.4, 29.46, 31.72, 34.74, 35.48, 38.0, 40.46, 41.86, 44.3, 46.12, 47.54, 48.72, 50.72, 53.18, 54.18, 56.64, 58.82, 59.68, 61.75];
+const W_NEW = [0.0, 1.58, 3.8, 6.5, 7.68, 9.22, 11.18, 13.86, 16.74, 19.14, 21.7, 25.18, 26.78, 29.54, 30.98, 33.22, 34.68, 37.1, 40.58, 41.56, 45.26, 47.58, 48.82, 50.88, 53.36, 54.86, 55.68, 57.82, 61.72, 63.14, 66.02, 68.06, 69.78, 71.25];
+const warp = (n: number) => { let i = 0; while (i + 2 < W_NEW.length && n >= W_NEW[i + 1]) i++;
+  const k = (n - W_NEW[i]) / (W_NEW[i + 1] - W_NEW[i]); return W_OLD[i] + k * (W_OLD[i + 1] - W_OLD[i]); };
 const IW = 1200, IH = 4700;
 const URDU = "'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif";
 const NUM = "'Noto Sans', 'DejaVu Sans', sans-serif";
@@ -88,7 +93,7 @@ const Chip: React.FC<{ text: string; bg: string; fg?: string; size?: number; s?:
 const fgFor = (c: string) => (c === WHITE || c === AMB || c === HL ? INK : "#fff");
 
 export const SwShort: React.FC = () => {
-  const f = useCurrentFrame(), t = f / 30;
+  const f = useCurrentFrame(), t = warp(f / 30);
   const c = camAt(t);
   const s = (1920 / IH) * c.z, L = 540 - c.x * s, T = 960 - c.y * s;
   const toS = (x: number, y: number) => [L + x * s, T + y * s];
