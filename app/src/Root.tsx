@@ -1,0 +1,19 @@
+import React from "react";
+import { Composition } from "remotion";
+import { XrayShort, XRAY_FRAMES } from "./videos/xray/Xray";
+import { OiShort, OI_FRAMES } from "./videos/oi/Oi";
+import { FopShort, FOP_FRAMES } from "./videos/fop/Fop";
+import { GsShort, GS_FRAMES } from "./videos/gs/Gs";
+import { FopCut, OiCut, GsCut } from "./videos/recut/Recut";
+// New reels: copy videos/gs/ to videos/<slug>/, rename the exports, and add a <Composition> here.
+export const Root: React.FC = () => (
+  <>
+    <Composition id="XrayShort" component={XrayShort} durationInFrames={XRAY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="OiShort" component={OiShort} durationInFrames={OI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="FopShort" component={FopShort} durationInFrames={FOP_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GsShort" component={GsShort} durationInFrames={GS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="FopCut" component={FopCut} durationInFrames={FOP_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="OiCut" component={OiCut} durationInFrames={OI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GsCut" component={GsCut} durationInFrames={GS_FRAMES} fps={30} width={1080} height={1920} />
+  </>
+);
