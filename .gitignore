@@ -5,3 +5,5 @@ out/
 projects/*/render/*.mp4
 projects/*/render/*.log
 projects/swallowed/voice/v2/
+projects/swallowed/audio/mix_prev.wav
+projects/swallowed/voice/take_or_comp.wav
