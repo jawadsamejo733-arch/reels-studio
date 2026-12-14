@@ -1,0 +1,97 @@
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020275.94 MB
+Memory reported by /proc/meminfo MemAvailable: 15318.01 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020086.99 MB
+Memory reported by /proc/meminfo MemAvailable: 15304.08 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020128.44 MB
+Memory reported by /proc/meminfo MemAvailable: 15290.23 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020018.30 MB
+Memory reported by /proc/meminfo MemAvailable: 15229.89 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020010.79 MB
+Memory reported by /proc/meminfo MemAvailable: 15225.06 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020010.07 MB
+Memory reported by /proc/meminfo MemAvailable: 15225.20 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093020009.92 MB
+Memory reported by /proc/meminfo MemAvailable: 15225.20 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+frames 30 3s
+frames 60 4s
+frames 90 6s
+frames 120 7s
+frames 150 9s
+frames 180 11s
+frames 210 13s
+frames 240 14s
+frames 270 16s
+frames 300 18s
+frames 330 20s
+frames 360 22s
+frames 390 24s
+frames 420 26s
+frames 450 28s
+frames 480 29s
+frames 510 31s
+frames 540 33s
+frames 570 35s
+frames 600 37s
+frames 630 38s
+frames 660 40s
+frames 690 42s
+frames 720 43s
+frames 750 45s
+frames 780 46s
+frames 810 48s
+frames 840 50s
+frames 870 52s
+frames 900 54s
+frames 930 56s
+frames 960 57s
+frames 990 59s
+frames 1020 61s
+frames 1050 62s
+frames 1080 64s
+frames 1110 66s
+frames 1140 67s
+frames 1170 69s
+frames 1200 70s
+frames 1230 72s
+frames 1260 73s
+frames 1290 75s
+frames 1320 77s
+frames 1350 78s
+frames 1380 80s
+frames 1410 81s
+frames 1440 83s
+frames 1470 84s
+frames 1500 86s
+frames 1530 87s
+frames 1560 89s
+frames 1590 91s
+frames 1620 92s
+frames 1650 94s
+frames 1680 96s
+frames 1710 98s
+frames 1740 100s
+frames 1770 101s
+frames 1800 103s
+frames 1830 104s
+done 105s
