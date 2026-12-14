@@ -2,3 +2,6 @@ node_modules
 out/
 *.wav
 /tmp/
+projects/*/render/*.mp4
+projects/*/render/*.log
+projects/swallowed/voice/v2/
