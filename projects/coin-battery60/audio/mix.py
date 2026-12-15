@@ -2,7 +2,7 @@
 Usage: python3 mix.py -> mix.wav (48 kHz stereo, 73.0 s, -14 LUFS) + stems."""
 import subprocess, numpy as np
 from scipy.io import wavfile
-SR, DUR = 48000, 63.3
+SR, DUR = 48000, 71.0
 N = int(SR * DUR); D = "/home/user/reels-studio/projects/coin-battery60"; A = "/home/user/reels-studio/assets"
 def load(path):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
@@ -10,7 +10,7 @@ def load(path):
 def db(x): return 10 ** (x / 20)
 def add(buf, x, at, g):
     i = int(at * SR); x = x[: max(0, N - i)]; buf[i:i + len(x)] += g * x
-subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/voice/take_final.wav","-af","highpass=f=70,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=4",f"{D}/voice/take_comp.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/voice/take_v3.wav","-af","highpass=f=70,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=4",f"{D}/voice/take_comp.wav"],check=True)
 voice = np.zeros((N, 2)); v = load(f"{D}/voice/take_comp.wav"); add(voice, v, 0.0, db(-3) / np.abs(v).max())
 mono = np.abs(voice[:, 0]); k = int(0.03 * SR); env = np.convolve(mono, np.ones(k) / k, "same") > 0.02
 duck = np.zeros(N); g = 0.0; a, r = np.exp(-1 / (0.03 * SR)), np.exp(-1 / (0.4 * SR))
@@ -24,10 +24,10 @@ sfx = np.zeros((N, 2))
 def ev(n, at, gdb, maxlen=None):
     x = S(n); x = x[:int(maxlen * SR)] if maxlen else x; x = x / (np.sqrt(np.mean(x ** 2)) * 8 + 1e-9); add(sfx, x, at, db(gdb))
 ev("heart", 0.0, -10)
-for at in [7.32, 23.04, 29.84, 34.26, 45.62, 52.1]: ev("whoosh", at - 0.1, -14)
-for at in [0.1, 8.3, 10.8, 14.74, 16.1, 18.9, 23.7, 26.88, 30.5, 31.66, 33.2, 35.4, 38.26, 41.7, 44.36, 46.1, 48.2, 50.9, 52.3, 57.94, 59.76, 61.4]: ev("pop", at, -11)
-for at in [25.68, 52.9, 53.9]: ev("ding", at, -8)
-ev("boom", 21.86, -12); ev("scan", 16.1, -10, 1.6); ev("heart", 44.36, -10)
+for at in [9.4, 26.0, 29.95, 38.95, 49.8, 57.55]: ev("whoosh", at - 0.1, -14)
+for at in [0.1, 10.2, 12.3, 15.2, 19.4, 21.9, 26.2, 30.1, 32.7, 34.9, 37.3, 40.4, 42.7, 45.0, 48.4, 50.3, 53.3, 55.9, 57.7, 63.1, 66.6, 69.1]: ev("pop", at, -11)
+for at in [29.0, 59.2, 59.95]: ev("ding", at, -8)
+ev("boom", 23.4, -12); ev("scan", 18.0, -10, 1.6); ev("heart", 48.4, -10)
 sfx = np.clip(sfx, -1.5, 1.5)
 mix = voice * db(6) + music + sfx * db(-7)  # louder voice (user asked)
 mix /= max(1.0, np.abs(mix).max() / db(-1))
