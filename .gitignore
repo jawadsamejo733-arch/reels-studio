@@ -14,3 +14,6 @@ projects/ate/audio/*.wav
 projects/battery/render.mp4
 projects/battery/voice/take_final.wav
 projects/battery/audio/*.wav
+projects/objects/render.mp4
+projects/objects/voice/take_final.wav
+projects/objects/audio/*.wav

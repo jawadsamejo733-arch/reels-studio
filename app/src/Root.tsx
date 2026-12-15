@@ -7,12 +7,14 @@ import { GsShort, GS_FRAMES } from "./videos/gs/Gs";
 import { SwShort, SW_FRAMES } from "./videos/swallowed/Swallowed";
 import { AteShort, ATE_FRAMES } from "./videos/ate/Ate";
 import { BatteryShort, BATTERY_FRAMES } from "./videos/battery/Battery";
+import { ObjectsShort, OBJECTS_FRAMES } from "./videos/objects/Objects";
 import { FopCut, OiCut, GsCut } from "./videos/recut/Recut";
 // New reels: copy videos/gs/ to videos/<slug>/, rename the exports, and add a <Composition> here.
 export const Root: React.FC = () => (
   <>
     <Composition id="SwShort" component={SwShort} durationInFrames={SW_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BatteryShort" component={BatteryShort} durationInFrames={BATTERY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ObjectsShort" component={ObjectsShort} durationInFrames={OBJECTS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AteShort" component={AteShort} durationInFrames={ATE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="XrayShort" component={XrayShort} durationInFrames={XRAY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="OiShort" component={OiShort} durationInFrames={OI_FRAMES} fps={30} width={1080} height={1920} />
