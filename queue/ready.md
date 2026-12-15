@@ -16,3 +16,4 @@ Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comme
 | Stone baby (lithopedion): 55-year-old woman, fetus retained 22 years (Gebresenbet et al., J Med Case Reports 2019, CC BY 4.0) | Claude Duet task thread | built 11.5 s (no voice yet), waiting for jawad OK, not posted |
 | Guess the object X-ray (controller, laptop, helicopter, car) | main reels session | DROPPED by jawad ("leave this object reel") |
 | Stone baby with Ahmad voice (CT/3D CT from 2 CC BY papers; projects/stone-baby2/final/stone_baby_voice.mp4) | main reels session, at jawad's request | built 11.4 s, waiting for jawad OK, not posted |
+| Coin or battery? 63 s quiz-story (projects/coin-battery60/final/coin_battery_60.mp4), jawad asked for 60 s and 'create curiosity' | main reels session | built, waiting for jawad OK, not posted |

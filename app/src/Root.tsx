@@ -9,6 +9,7 @@ import { AteShort, ATE_FRAMES } from "./videos/ate/Ate";
 import { BatteryShort, BATTERY_FRAMES } from "./videos/battery/Battery";
 import { ObjectsShort, OBJECTS_FRAMES } from "./videos/objects/Objects";
 import { StoneBabyShort, STONEBABY_FRAMES } from "./videos/stonebaby/StoneBaby";
+import { Cb60Short, CB60_FRAMES } from "./videos/cb60/Cb60";
 import { FopCut, OiCut, GsCut } from "./videos/recut/Recut";
 // New reels: copy videos/gs/ to videos/<slug>/, rename the exports, and add a <Composition> here.
 export const Root: React.FC = () => (
@@ -17,6 +18,7 @@ export const Root: React.FC = () => (
     <Composition id="BatteryShort" component={BatteryShort} durationInFrames={BATTERY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ObjectsShort" component={ObjectsShort} durationInFrames={OBJECTS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="StoneBabyShort" component={StoneBabyShort} durationInFrames={STONEBABY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Cb60Short" component={Cb60Short} durationInFrames={CB60_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AteShort" component={AteShort} durationInFrames={ATE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="XrayShort" component={XrayShort} durationInFrames={XRAY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="OiShort" component={OiShort} durationInFrames={OI_FRAMES} fps={30} width={1080} height={1920} />
