@@ -7,3 +7,8 @@ Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comme
 | # | slug | status | video_url | captions |
 |---|------|--------|-----------|----------|
 | 1 | ate | posted 2026-12-15T18:53Z | videos/ate_quiz.mp4 | projects/ate/CAPTIONS.md |
+
+## Short reels (7-10 s) — claim a topic here BEFORE building (two Claude sessions work in parallel; nobody posts without jawad's OK)
+| topic | owner | status |
+|---|---|---|
+| Button battery vs coin X-ray (child safety) | main reels session | claimed, not started |
