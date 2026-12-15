@@ -56,6 +56,10 @@ and `mask.png` (top-hat `im - grey_opening(size 25-41)`, threshold, RGBA (255,14
 `app/public/<slug>/`.
 
 ## 4. Script (55-65 s, Urdu)
+- FIRST FRAME RULE (user, after the swallowed reel flopped at 278 views/80 min): frame 0 must read instantly as
+  an X-ray of a BODY: wide view with spine/ribs/pelvis or a full limb, high contrast, black background, blue-grey
+  like the winning reel. Never open on a tight grey crop or a highlighted detail; never show a later answer in it.
+  Check frame 0 at phone size before rendering.
 - 0-2 s: the single most shocking full image + the payoff line on screen (no slow build-up).
 - Give the viewer a job: count, guess, or spot ("کتنے پیچ گنے؟", "بتائیں یہ کیا نگلا؟ 👇").
 - Every 4-6 s a new reveal (box + label + SFX). Bilingual labels: Urdu title, English sub.
