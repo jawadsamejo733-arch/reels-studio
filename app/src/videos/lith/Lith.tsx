@@ -17,7 +17,7 @@ type Sc = { a: number; b: number; img: string; w: number; cx: number; cy: number
 const SCENES: Sc[] = [
   { a: 0, b: 6.9, img: "lith/c1.jpg", w: 600, cx: 300, cy: 400, s: 1.8, cx2: 190, cy2: 300, s2: 2.8, rings: [{ x: 140, y: 232, r: 170, a: 1.0, b: 6.9 }] },
   { a: 6.9, b: 26.0, img: "lith/c1.jpg", w: 600, cx: 190, cy: 300, s: 2.8, cx2: 150, cy2: 250, s2: 4.2, rings: [{ x: 140, y: 232, r: 190, a: 14.9, b: 19.8 }] },
-  { a: 26.0, b: 29.2, img: "lith/c1b.jpg", w: 600, cx: 300, cy: 315, s: 1.8, cx2: 300, cy2: 315, s2: 1.8 },
+  { a: 26.0, b: 29.2, img: "lith/c1b.jpg", w: 600, cx: 300, cy: 315, s: 1.8, cx2: 300, cy2: 322, s2: 1.86 },
   { a: 29.2, b: 36.8, img: "lith/c2a.jpg", w: 310, cx: 155, cy: 190, s: 3.48, cx2: 155, cy2: 200, s2: 4.0 },
   { a: 36.8, b: 40.6, img: "lith/c2b.jpg", w: 391, cx: 195, cy: 130, s: 2.76, cx2: 195, cy2: 130, s2: 3.1 },
   { a: 40.6, b: 45.4, img: "lith/c3x.jpg", w: 750, cx: 385, cy: 330, s: 1.9, cx2: 385, cy2: 400, s2: 2.4, rings: [{ x: 385, y: 445, r: 200, a: 42.0, b: 45.4 }] },
