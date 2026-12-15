@@ -12,3 +12,4 @@ Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comme
 | topic | owner | status |
 |---|---|---|
 | Button battery vs coin X-ray (child safety) | main reels session | claimed, not started |
+| Vanishing jaw: Gorham disease, 14-year-old (uses the gs case; overlaps the unposted long gs reel) | Claude Duet task thread | built 9 s, waiting for jawad OK, not posted |
