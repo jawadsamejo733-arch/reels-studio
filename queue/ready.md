@@ -1,0 +1,8 @@
+# Hourly post queue (24 reels, 1 per hour — user approved: "I want 24")
+Rules for the hourly poster: post the FIRST entry with status `ready`, then mark it `posted`.
+Before posting check Windsor get_action_history that this video_url was not already posted (never post twice).
+Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comment" block.
+
+| # | slug | status | video_url | captions |
+|---|------|--------|-----------|----------|
+| 1 | ate | posted 2026-12-15T18:53Z | videos/ate_quiz.mp4 | projects/ate/CAPTIONS.md |
