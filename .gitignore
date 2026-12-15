@@ -7,3 +7,7 @@ projects/*/render/*.log
 projects/swallowed/voice/v2/
 projects/swallowed/audio/mix_prev.wav
 projects/swallowed/voice/take_or_comp.wav
+projects/ate/render.mp4
+projects/ate/render.log
+projects/ate/voice/take_comp.wav
+projects/ate/audio/*.wav
