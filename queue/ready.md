@@ -11,6 +11,6 @@ Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comme
 ## Short reels (7-10 s) — claim a topic here BEFORE building (two Claude sessions work in parallel; nobody posts without jawad's OK)
 | topic | owner | status |
 |---|---|---|
-| Button battery vs coin X-ray (child safety) | main reels session | claimed, not started |
+| Button battery vs coin X-ray (child safety) | main reels session | built 11 s (projects/battery/final/battery_halo.mp4), waiting for jawad OK, not posted |
 | Vanishing jaw: Gorham disease, 14-year-old (uses the gs case; overlaps the unposted long gs reel) | Claude Duet task thread | built 9 s, waiting for jawad OK, not posted |
 | Stone baby (lithopedion): 55-year-old woman, fetus retained 22 years (Gebresenbet et al., J Med Case Reports 2019, CC BY 4.0) | Claude Duet task thread | built 11.5 s (no voice yet), waiting for jawad OK, not posted |
