@@ -13,4 +13,4 @@ Caption = the "Instagram caption" block of the CAPTIONS.md; comment = the "Comme
 |---|---|---|
 | Button battery vs coin X-ray (child safety) | main reels session | claimed, not started |
 | Vanishing jaw: Gorham disease, 14-year-old (uses the gs case; overlaps the unposted long gs reel) | Claude Duet task thread | built 9 s, waiting for jawad OK, not posted |
-| Stone baby (lithopedion): 55-year-old woman, fetus retained 22 years (Gebresenbet et al., J Med Case Reports 2019, CC BY 4.0) | Claude Duet task thread | claimed 2026-12-15, building ~12 s, not posted |
+| Stone baby (lithopedion): 55-year-old woman, fetus retained 22 years (Gebresenbet et al., J Med Case Reports 2019, CC BY 4.0) | Claude Duet task thread | built 11.5 s (no voice yet), waiting for jawad OK, not posted |
