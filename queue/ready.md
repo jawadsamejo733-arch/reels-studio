@@ -1,3 +1,4 @@
+# PAUSED 2026-12-15: user stopped the hourly posting. Do not post from this queue. New plan: short reels of about 7-10 s.
 # Hourly post queue (24 reels, 1 per hour — user approved: "I want 24")
 Rules for the hourly poster: post the FIRST entry with status `ready`, then mark it `posted`.
 Before posting check Windsor get_action_history that this video_url was not already posted (never post twice).
