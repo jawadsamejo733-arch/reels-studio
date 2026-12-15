@@ -23,7 +23,7 @@ const back = (x: number) => { const t = clamp(x), c = 1.9; return 1 + (c + 1) * 
 const END = 61.75;
 type Cam = { t: number; x: number; y: number; z: number };
 const CAMS: Cam[] = [
-  { t: 0, x: 705, y: 3590, z: 4.2 },        // hook: the chain (no answer yet)
+  { t: 0, x: 600, y: 640, z: 2.7 },         // hook: full abdomen X-ray (looks like a body X-ray, spoils nothing)
   { t: 5.94, x: 580, y: 600, z: 3.6 },      // Q1 earbud X-ray
   { t: 13.98, x: 570, y: 400, z: 6.5 },     // the beep: zoom on stomach
   { t: 17.74, x: 860, y: 1720, z: 3.6 },    // colonoscopy retrieval photo
@@ -124,6 +124,7 @@ export const SwShort: React.FC = () => {
             clipPath: `inset(${pct(b[1], IH)}% ${100 - pct(b[2], IW)}% ${100 - pct(b[3], IH)}% ${pct(b[0], IW)}%)`, filter: `drop-shadow(0 0 ${4 + 3 * c.z}px ${HL})` })} />
         );
       }))}
+      {t < 6.4 && (() => { const [x0, y0] = toS(-300, 1212), [x1, y1] = toS(1500, 4700); return <div style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: y1 - y0, background: "#000" }} />; })()}
       {t < 54.0 && (() => { const [x0, y0] = toS(605, 3866), [x1, y1] = toS(1200, 4700); return <div style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: y1 - y0, background: "#000" }} />; })()}
       {false && (() => { const [x0, y0] = toS(0, 0), [x1, y1] = toS(1, 1);
         return <div style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: y1 - y0, borderRadius: 40, background: "rgba(0,0,0,.55)", opacity: (1 - ghost) * ss(t / 1.5), filter: "blur(18px)" }} />; })()}
