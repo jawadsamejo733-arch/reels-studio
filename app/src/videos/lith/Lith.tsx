@@ -2,7 +2,7 @@
 // Images (all CC BY): Medhi R et al. SpringerPlus 2014 (CC BY 2.0, PMC3979976); Gebresenbet FF et al. J Med Case Rep 2019 (CC BY 4.0, PMC6849196);
 // Kryeziu A et al. Oxf Med Case Rep 2025 (CC BY 4.0, PMC12648519).
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 
 export const LITH_FRAMES = 2130;
 const URDU = "'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif";
@@ -102,6 +102,33 @@ export const LithShort: React.FC = () => {
         Images: Medhi 2014 (CC BY 2.0) · Gebresenbet 2019 · Kryeziu 2025 (CC BY 4.0) · educational only
       </div>
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+
+// Hook variant: 3 s opening on a user-supplied image (credit + "not verified" note), then the full reel.
+export const LITHHOOK_FRAMES = LITH_FRAMES + 90;
+export const LithHookShort: React.FC = () => {
+  const f = useCurrentFrame(), t = f / 30;
+  const z = 1 + 0.12 * clamp(t / 3);
+  return (
+    <AbsoluteFill style={{ background: "#050d1c" }}>
+      <Sequence from={90}><LithShort /></Sequence>
+      {f < 90 && (
+        <AbsoluteFill style={{ background: "#050d1c", overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
+            <Img src={staticFile("lith/hook.jpg")} style={{ position: "absolute", width: 1280 * 0.84 * z, left: Math.max(1080 - 1280 * 0.84 * z, Math.min(0, 540 - 965 * 0.84 * z)), top: (1920 - 1430 * 0.84 * z) / 2 }} />
+          </div>
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%)" }} />
+          <div style={{ position: "absolute", top: 90, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+            <div style={{ transform: `scale(${back(t / 0.3)})`, background: AMB, color: INK, border: `7px solid ${INK}`, borderRadius: 44, padding: "2px 44px 20px", fontFamily: URDU, fontSize: 84, fontWeight: 800, direction: "rtl", lineHeight: 1.8, boxShadow: "0 10px 30px rgba(0,0,0,.5)" }}>😳 پیٹ میں کیا ہے؟</div>
+          </div>
+          <div style={{ position: "absolute", bottom: 36, left: 0, right: 0, textAlign: "center", color: "rgba(255,255,255,.85)", fontFamily: NUM, fontSize: 24 }}>
+            Image credit: Dr Basharat Pandit · not independently verified as a real case
+          </div>
+          <AbsoluteFill style={{ background: "#fff", opacity: f >= 86 ? 0.5 : 0 }} />
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
