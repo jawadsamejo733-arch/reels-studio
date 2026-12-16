@@ -4,7 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 
-export const SPLITSPINE_FRAMES = 1530;
+export const SPLITSPINE_FRAMES = 1440;
 const URDU = "'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif";
 const NUM = "'Noto Sans', 'DejaVu Sans', sans-serif";
 const INK = "#1a0d10", AMB = "#ffb53a", RED = "#ff3b54", HL = "#ff8f9c", GRN = "#3ddc84";
@@ -15,7 +15,7 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 type Ring = { x: number; y: number; r: number; a: number; b: number };
 type Sc = { a: number; b: number; img: string; w: number; cx: number; cy: number; s: number; cx2: number; cy2: number; s2: number; rings?: Ring[] };
 const SCENES: Sc[] = [
-  { a: 0, b: 5.4, img: "lith/ss_ct.jpg", w: 600, cx: 300, cy: 500, s: 1.8, cx2: 300, cy2: 560, s2: 2.0, rings: [{ x: 320, y: 690, r: 260, a: 2.0, b: 5.4 }] },
+  { a: 3.3, b: 5.4, img: "lith/ss_ct.jpg", w: 600, cx: 300, cy: 500, s: 1.8, cx2: 300, cy2: 560, s2: 2.0, rings: [{ x: 320, y: 690, r: 260, a: 2.0, b: 5.4 }] },
   { a: 5.4, b: 15.5, img: "lith/ss_ct.jpg", w: 600, cx: 300, cy: 690, s: 2.0, cx2: 300, cy2: 700, s2: 2.35, rings: [{ x: 320, y: 690, r: 300, a: 9.0, b: 15.3 }] },
   { a: 15.5, b: 22.9, img: "lith/ss_mb.jpg", w: 230, cx: 115, cy: 157, s: 4.7, cx2: 115, cy2: 157, s2: 5.1, rings: [{ x: 118, y: 152, r: 200, a: 17.0, b: 22.9 }] },
   { a: 22.9, b: 30.6, img: "lith/ss_ma.jpg", w: 185, cx: 92, cy: 157, s: 5.8, cx2: 92, cy2: 157, s2: 6.1 },
@@ -26,8 +26,7 @@ const SCENES: Sc[] = [
 ];
 type Chip = { a: number; b: number; text: string; bg: string; fg: string; size: number; pos: "top" | "bot"; en?: string };
 const CHIPS: Chip[] = [
-  { a: 0.1, b: 3.8, text: "ریڑھ دو حصوں میں؟ 😳", bg: AMB, fg: INK, size: 80, pos: "top" },
-  { a: 3.9, b: 5.4, text: "✅ اصلی کیس", bg: GRN, fg: INK, size: 84, pos: "top" },
+    { a: 3.9, b: 5.4, text: "✅ اصلی کیس", bg: GRN, fg: INK, size: 84, pos: "top" },
   { a: 5.5, b: 12.4, text: "👶 پیدائش سے دو ریڑھیں", bg: "#fff", fg: INK, size: 72, pos: "top" },
   { a: 8.6, b: 12.5, text: "کمر کا تیسرا مہرہ ⬇️ دم کی ہڈی", bg: INK, fg: "#fff", size: 54, pos: "bot" },
   { a: 12.5, b: 15.5, text: "🩻 3D سی ٹی: دو ریڑھیں", bg: AMB, fg: INK, size: 70, pos: "top" },
@@ -83,21 +82,21 @@ const Inner: React.FC = () => {
 };
 export const SplitSpineShort: React.FC = () => {
   const f = useCurrentFrame(), t = f / 30;
-  const z = 1 + 0.12 * clamp(t / 3);
+  const z = 1 + 0.12 * clamp(t / 3.3);
+  const hook = t < 3.3;
   return (
     <AbsoluteFill style={{ background: "#050d1c" }}>
-      <Sequence from={90}><Inner /></Sequence>
-      {f < 90 && (
+      {!hook && <Inner />}
+      {hook && (
         <AbsoluteFill style={{ background: "#050d1c", overflow: "hidden" }}>
           <Img src={staticFile("lith/spine.jpg")} style={{ position: "absolute", width: 1320 * 0.82 * z, left: Math.max(1080 - 1320 * 0.82 * z, Math.min(0, 540 - 660 * 0.82 * z)), top: (1920 - 1383 * 0.82 * z) / 2 }} />
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%)" }} />
           <div style={{ position: "absolute", top: 90, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-            <div style={{ transform: `scale(${back(t / 0.3)})`, background: AMB, color: INK, border: `7px solid ${INK}`, borderRadius: 44, padding: "2px 44px 20px", fontFamily: URDU, fontSize: 84, fontWeight: 800, direction: "rtl", lineHeight: 1.8, boxShadow: "0 10px 30px rgba(0,0,0,.5)" }}>😳 یہ کیا ہے؟</div>
+            <div style={{ transform: `scale(${back(t / 0.3)})`, background: AMB, color: INK, border: `7px solid ${INK}`, borderRadius: 44, padding: "2px 44px 20px", fontFamily: URDU, fontSize: 80, fontWeight: 800, direction: "rtl", lineHeight: 1.8, boxShadow: "0 10px 30px rgba(0,0,0,.5)" }}>ریڑھ دو حصوں میں؟ 😳</div>
           </div>
           <div style={{ position: "absolute", bottom: 36, left: 0, right: 0, textAlign: "center", color: "rgba(255,255,255,.9)", fontFamily: NUM, fontSize: 24 }}>
             Unverified image · credit: Dr Basharat Pandit · not verified as a real case
           </div>
-          <AbsoluteFill style={{ background: "#fff", opacity: f >= 86 ? 0.5 : 0 }} />
         </AbsoluteFill>
       )}
     </AbsoluteFill>
