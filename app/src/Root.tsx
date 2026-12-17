@@ -13,6 +13,7 @@ import { Cb60Short, CB60_FRAMES } from "./videos/cb60/Cb60";
 import { LithShort, LITH_FRAMES, LithHookShort, LITHHOOK_FRAMES } from "./videos/lith/Lith";
 import { SpineShort, SPINE_FRAMES } from "./videos/spine/Spine";
 import { SplitSpineShort, SPLITSPINE_FRAMES } from "./videos/splitspine/SplitSpine";
+import { BrokenNailShort, BROKENNAIL_FRAMES } from "./videos/brokennail/BrokenNail";
 import { FopCut, OiCut, GsCut } from "./videos/recut/Recut";
 // New reels: copy videos/gs/ to videos/<slug>/, rename the exports, and add a <Composition> here.
 export const Root: React.FC = () => (
@@ -26,6 +27,7 @@ export const Root: React.FC = () => (
     <Composition id="LithHookShort" component={LithHookShort} durationInFrames={LITHHOOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SpineShort" component={SpineShort} durationInFrames={SPINE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SplitSpineShort" component={SplitSpineShort} durationInFrames={SPLITSPINE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BrokenNailShort" component={BrokenNailShort} durationInFrames={BROKENNAIL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AteShort" component={AteShort} durationInFrames={ATE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="XrayShort" component={XrayShort} durationInFrames={XRAY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="OiShort" component={OiShort} durationInFrames={OI_FRAMES} fps={30} width={1080} height={1920} />
