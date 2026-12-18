@@ -3,3 +3,5 @@
 - 2026-12-16 lithopedion (stone baby, hook variant) media 18001058634106863
 - 2026-12-17 split spine (split notochord) media 18460076965192294
 - 2026-12-17 broken femoral nail media 18102290303445282
+
+- 2026-12-18: poly-hook (unverified body X-ray + 3 CC BY cases) built, NOT posted (Windsor disconnected). final/poly_hook.mp4
