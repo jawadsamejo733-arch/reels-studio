@@ -30,7 +30,7 @@ const SCENES: Sc[] = [
 ];
 type Chip = { a: number; b: number; text: string; bg: string; fg: string; size: number; pos: "top" | "bot" };
 const CHIPS: Chip[] = [
-  { a: 2.2, b: 4.3, text: "⚠️ غیر تصدیق شدہ", bg: AMB, fg: INK, size: 74, pos: "bot" },
+  { a: 2.2, b: 4.3, text: "📲 دوست کو بھیجیں", bg: AMB, fg: INK, size: 74, pos: "bot" },
   { a: 4.4, b: 9.0, text: "🤖 ① آؤٹ لائن بہت چکنا", bg: RED, fg: "#fff", size: 72, pos: "top" },
   { a: 9.1, b: 13.9, text: "🔢 ② نمبر، ڈایاگرام جیسے", bg: RED, fg: "#fff", size: 70, pos: "top" },
   { a: 14.0, b: 17.9, text: "🪞 ③ دونوں طرف ایک جیسے", bg: RED, fg: "#fff", size: 66, pos: "top" },
@@ -85,7 +85,7 @@ export const PolyShort: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%)" }} />
       {hook && (
         <div style={{ position: "absolute", top: 70, left: 0, right: 0, textAlign: "center", fontFamily: URDU, direction: "rtl", fontSize: 118, lineHeight: 1.7, fontWeight: 900, color: RED,
-          textShadow: `0 0 18px ${RED}, 0 0 46px ${RED}, 0 4px 0 #000`, transform: `scale(${0.9 + 0.1 * back(t / 0.3)})` }}>کیا یہ اصلی<br />ایکس رے ہے؟</div>
+          textShadow: `0 0 18px ${RED}, 0 0 46px ${RED}, 0 4px 0 #000`, transform: `scale(${0.9 + 0.1 * back(t / 0.3)})` }}>اس تصویر میں<br />4 غلطیاں! 🔍</div>
       )}
       {gap && (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 36, transform: `scale(${1 + 0.012 * (t - 23.6)})` }}>
