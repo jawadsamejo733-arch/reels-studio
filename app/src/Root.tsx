@@ -13,6 +13,7 @@ import { Cb60Short, CB60_FRAMES } from "./videos/cb60/Cb60";
 import { LithShort, LITH_FRAMES, LithHookShort, LITHHOOK_FRAMES } from "./videos/lith/Lith";
 import { SpineShort, SPINE_FRAMES } from "./videos/spine/Spine";
 import { SplitSpineShort, SPLITSPINE_FRAMES } from "./videos/splitspine/SplitSpine";
+import { CystShort, CYST_FRAMES } from "./videos/cyst/Cyst";
 import { PolyShort, POLY_FRAMES } from "./videos/poly/Poly";
 import { BrokenNailShort, BROKENNAIL_FRAMES } from "./videos/brokennail/BrokenNail";
 import { FopCut, OiCut, GsCut } from "./videos/recut/Recut";
@@ -28,6 +29,7 @@ export const Root: React.FC = () => (
     <Composition id="LithHookShort" component={LithHookShort} durationInFrames={LITHHOOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SpineShort" component={SpineShort} durationInFrames={SPINE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SplitSpineShort" component={SplitSpineShort} durationInFrames={SPLITSPINE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CystShort" component={CystShort} durationInFrames={CYST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PolyShort" component={PolyShort} durationInFrames={POLY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BrokenNailShort" component={BrokenNailShort} durationInFrames={BROKENNAIL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AteShort" component={AteShort} durationInFrames={ATE_FRAMES} fps={30} width={1080} height={1920} />
