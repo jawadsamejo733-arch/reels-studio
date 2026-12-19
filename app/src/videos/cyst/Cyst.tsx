@@ -26,6 +26,7 @@ const SCENES: Sc[] = [
 ];
 type Chip = { a: number; b: number; text: string; bg: string; fg: string; size: number; pos: "top" | "bot" };
 const CHIPS: Chip[] = [
+  { a: 0.1, b: 4.55, text: "🌾 یہ دانے کیا ہیں؟", bg: AMB, fg: INK, size: 84, pos: "top" },
   { a: 2.3, b: 4.55, text: "📲 دوست کو بھیجیں", bg: AMB, fg: INK, size: 74, pos: "bot" },
   { a: 4.7, b: 8.2, text: "🌾 چاول جیسے دانے", bg: RED, fg: "#fff", size: 76, pos: "top" },
   { a: 8.4, b: 12.2, text: "↔️ پٹھوں کے ریشوں کی سمت میں", bg: INK, fg: "#fff", size: 58, pos: "top" },
@@ -77,10 +78,6 @@ export const CystShort: React.FC = () => {
           clipPath: hook ? `inset(0 0 ${100 - scan * 100}% 0)` : undefined, filter: `drop-shadow(0 0 ${6 * Math.min(s, 2.2)}px ${RED}) drop-shadow(0 0 2px ${RED})` }} />
       )}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%)" }} />
-      {hook && (
-        <div style={{ position: "absolute", top: 70, left: 0, right: 0, textAlign: "center", fontFamily: URDU, direction: "rtl", fontSize: 112, lineHeight: 1.7, fontWeight: 900, color: RED,
-          textShadow: `0 0 18px ${RED}, 0 0 46px ${RED}, 0 4px 0 #000`, transform: `scale(${0.9 + 0.1 * back(t / 0.3)})` }}>یہ دانے<br />کیا ہیں؟ 🤔</div>
-      )}
       <div style={{ position: "absolute", top: 70, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
         {chips.filter((c) => c.pos === "top").map((c, i) => <ChipEl key={i} t={t} c={c} />)}
       </div>
