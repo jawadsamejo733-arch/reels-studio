@@ -2,7 +2,7 @@
 Usage: python3 mix.py -> mix.wav (48 kHz stereo, 73.0 s, -14 LUFS) + stems."""
 import subprocess, numpy as np
 from scipy.io import wavfile
-SR, DUR = 48000, 43.2
+SR, DUR = 48000, 39.7
 N = int(SR * DUR); D = "/home/user/reels-studio/projects/odonto"; A = "/home/user/reels-studio/assets"
 def load(path):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
@@ -24,10 +24,10 @@ sfx = np.zeros((N, 2))
 def ev(n, at, gdb, maxlen=None):
     x = S(n); x = x[:int(maxlen * SR)] if maxlen else x; x = x / (np.sqrt(np.mean(x ** 2)) * 8 + 1e-9); add(sfx, x, at, db(gdb))
 ev("heart", 0.0, -10)
-for at in [4.95, 9.7, 12.75, 21.55, 27.95, 34.05, 38.55]: ev("whoosh", at - 0.1, -14)
-for at in [0.1, 2.9, 5.0, 7.6, 9.75, 12.8, 17.0, 19.3, 21.6, 22.2, 24.2, 28.0, 31.5, 34.1, 36.6, 38.6, 40.6]: ev("pop", at, -11)
-for at in [12.8, 21.6]: ev("ding", at, -8)
-ev("boom", 4.95, -12); ev("scan", 0.2, -10, 4.2); ev("heart", 0.0, -10)
+for at in [4.9, 8.7, 17.08, 24.5, 30.6, 34.9]: ev("whoosh", at - 0.1, -14)
+for at in [0.1, 2.9, 5.0, 7.3, 8.8, 11.7, 15.6, 17.1, 18.2, 20.0, 24.6, 28.3, 30.7, 33.1, 35.0, 37.1]: ev("pop", at, -11)
+for at in [8.8, 17.1]: ev("ding", at, -8)
+ev("boom", 4.9, -12); ev("scan", 0.2, -10, 4.0); ev("heart", 0.0, -10)
 sfx = np.clip(sfx, -1.5, 1.5)
 mix = voice * db(6) + music + sfx * db(-7)  # louder voice (user asked)
 mix /= max(1.0, np.abs(mix).max() / db(-1))
