@@ -9,3 +9,5 @@
 - 2026-12-18: cyst (rice-grain thigh X-ray, unverified + Soares Cureus case) built, NOT posted. final/cyst.mp4
 
 - 2026-12-20: odonto (unverified jaw image + Longe Cureus odontoma case) built, NOT posted. final/odonto.mp4
+
+- 2026-12-25: hook-plate (shoulder X-ray with doodle + Sun et al. BMC case) built, NOT posted. final/hook_plate.mp4
