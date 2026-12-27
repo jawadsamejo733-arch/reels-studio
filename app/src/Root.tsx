@@ -13,6 +13,7 @@ import { Cb60Short, CB60_FRAMES } from "./videos/cb60/Cb60";
 import { LithShort, LITH_FRAMES, LithHookShort, LITHHOOK_FRAMES } from "./videos/lith/Lith";
 import { SpineShort, SPINE_FRAMES } from "./videos/spine/Spine";
 import { SplitSpineShort, SPLITSPINE_FRAMES } from "./videos/splitspine/SplitSpine";
+import { LockShort, LOCK_FRAMES } from "./videos/lock/Lock";
 import { HandShort, HAND_FRAMES } from "./videos/hand/Hand";
 import { HpShort, HP_FRAMES } from "./videos/hp/Hp";
 import { OdontoShort, ODONTO_FRAMES } from "./videos/odonto/Odonto";
@@ -32,6 +33,7 @@ export const Root: React.FC = () => (
     <Composition id="LithHookShort" component={LithHookShort} durationInFrames={LITHHOOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SpineShort" component={SpineShort} durationInFrames={SPINE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SplitSpineShort" component={SplitSpineShort} durationInFrames={SPLITSPINE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LockShort" component={LockShort} durationInFrames={LOCK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HandShort" component={HandShort} durationInFrames={HAND_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HpShort" component={HpShort} durationInFrames={HP_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="OdontoShort" component={OdontoShort} durationInFrames={ODONTO_FRAMES} fps={30} width={1080} height={1920} />

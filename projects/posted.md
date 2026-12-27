@@ -13,3 +13,5 @@
 - 2026-12-25: hook-plate (shoulder X-ray with doodle + Sun et al. BMC case) built, NOT posted. final/hook_plate.mp4
 
 - 2026-12-27: hand (user hand X-ray, 3 fractures + 2 CC BY cases) built, NOT posted. final/hand.mp4
+
+- 2026-12-27: locking (freehand distal locking, original diagrams) built, NOT posted. final/locking.mp4
