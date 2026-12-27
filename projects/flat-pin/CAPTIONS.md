@@ -1,7 +1,7 @@
 # Flat pin first, then vertical (user's HTML explainer + Urdu voice)
 
 ## Caption (Urdu)
-🎯 ڈسٹل ہول کا سینٹر نہیں مل رہا؟ پہلے پن کو لٹائیں، پھر کھڑا کریں!
+🎯 نشانہ بار بار خطا؟ غلطی ہاتھ کی نہیں، پن کے زاویے کی ہے! پہلے پن کو لٹائیں، پھر کھڑا کریں!
 
 1️⃣ سی آرم گھمائیں، جب تک ہول بالکل گول نہ ہو جائے
 2️⃣ پن کو تقریباً لٹا کر نوک ہول کے عین درمیان لائیں
@@ -13,7 +13,7 @@
 ⚠️ صرف تعلیمی ویڈیو، تربیت یافتہ سرجنز کے لیے
 
 ## Caption (English)
-🎯 Can't find the centre of the distal hole? Lay the pin flat first, then stand it up.
+🎯 Keep missing the distal hole? It's not your hand, it's the pin's angle! Lay it flat first, then stand it up.
 
 1️⃣ Turn the C-arm until the hole is perfectly round
 2️⃣ Pin nearly flat, tip on the centre of the hole
