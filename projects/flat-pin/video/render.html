@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flat Pin First — Distal Locking Concept Explainer</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111a2e;
+    --panel-border: #1e2d4a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --accent-2: #10b981;
+    --warn: #ef4444;
+    --amber: #f59e0b;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background:
+      radial-gradient(1200px 700px at 15% 10%, #132544 0%, transparent 60%),
+      radial-gradient(900px 600px at 85% 90%, #0d2f38 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 18px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Left / Center 9:16 Vertical Video Stage */
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .phone-frame {
+    position: relative;
+    width: min(360px, calc(100vw - 36px), calc((100vh - 140px) * 0.5625));
+    aspect-ratio: 9 / 16;
+    background: #08121f;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(148, 163, 184, 0.22),
+      0 0 0 7px rgba(15, 23, 42, 0.85);
+    user-select: none;
+  }
+
+  .phone-frame svg#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Progress bars at very top of video stage */
+  .story-bars {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .story-bar {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .story-bar > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 99px;
+    transition: background 0.2s;
+  }
+
+  /* Subtle floating badge inside stage */
+  .brand-pill {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(241, 245, 249, 0.78);
+    background: rgba(8, 18, 31, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .brand-pill.hidden {
+    display: none;
+  }
+
+  .tap-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .pause-indicator {
+    width: 66px;
+    height: 66px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .pause-indicator.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Compact controls under stage */
+  .transport {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"].scrubber {
+    flex: 1;
+    accent-color: var(--accent);
+    height: 5px;
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button.ctrl {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  button.ctrl:hover {
+    background: #17233d;
+    border-color: #2f4670;
+  }
+
+  button.ctrl:active {
+    transform: translateY(1px);
+  }
+
+  button.ctrl.primary {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+    border-color: transparent;
+    color: #fff;
+    padding: 8px 16px;
+  }
+
+  button.ctrl.primary:hover {
+    background: linear-gradient(135deg, #22d3ee, #0891b2);
+  }
+
+  button.ctrl.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(34, 211, 238, 0.1);
+  }
+
+  /* Right Side Studio Control Panel */
+  .studio {
+    flex: 1;
+    max-width: 480px;
+    min-width: 280px;
+    background: rgba(17, 26, 46, 0.88);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .studio-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .scene-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .scene-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: rgba(15, 23, 42, 0.55);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+    width: 100%;
+  }
+
+  .scene-item:hover {
+    background: rgba(30, 45, 74, 0.6);
+  }
+
+  .scene-item.active {
+    background: rgba(34, 211, 238, 0.12);
+    border-color: rgba(34, 211, 238, 0.5);
+  }
+
+  .scene-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .scene-item.active .scene-num {
+    background: var(--accent);
+    color: #082f49;
+  }
+
+  .scene-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .scene-title {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scene-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scene-time {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .script-box {
+    background: rgba(8, 18, 31, 0.65);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .script-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .script-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    min-height: 40px;
+  }
+
+  .custom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .field input {
+    width: 100%;
+    background: #0b1426;
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    outline: none;
+  }
+
+  .field input:focus {
+    border-color: var(--accent);
+  }
+
+  .option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+    border-top: 1px solid rgba(30, 45, 74, 0.8);
+  }
+
+  .speed-group {
+    display: inline-flex;
+    background: #0b1426;
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .speed-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .speed-btn.active {
+    background: #1e2d4a;
+    color: #fff;
+  }
+
+  /* Clean capture mode for screen recording */
+  body.capture-mode .studio,
+  body.capture-mode .transport {
+    display: none;
+  }
+
+  body.capture-mode .app {
+    padding: 0;
+  }
+
+  body.capture-mode .phone-frame {
+    width: min(440px, 100vw, calc(100vh * 0.5625));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .exit-capture {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+
+  body.capture-mode .exit-capture {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 820px) {
+    .app {
+      flex-direction: column;
+      padding: 14px 12px 24px;
+      gap: 16px;
+    }
+    .studio {
+      width: 100%;
+      max-width: 440px;
+    }
+    .phone-frame {
+      width: min(360px, calc(100vw - 24px));
+    }
+  }
+*{transition:none!important}
+.exit-capture{display:none!important}
+</style>
+</head>
+<body>
+
+<button class="exit-capture" id="exitCaptureBtn" type="button">✕ Exit Clean View</button>
+
+<div class="app">
+  <!-- 9:16 VERTICAL STAGE -->
+  <div class="stage-wrap">
+    <div class="phone-frame" id="phoneFrame">
+      <div class="story-bars" id="storyBars"></div>
+
+      <div class="tap-overlay" id="tapOverlay" title="Click to play/pause">
+        <div class="pause-indicator" id="pauseIndicator">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-pill" id="brandPill">@jawadsamejo · Educational only</div>
+
+      <!-- HIGH-CRAFT 360x640 (9:16) VECTOR CARTOON STAGE -->
+      <svg id="stage" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Backgrounds -->
+          <linearGradient id="bgOR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1f33"/>
+            <stop offset="55%" stop-color="#102d45"/>
+            <stop offset="100%" stop-color="#0a1e30"/>
+          </linearGradient>
+          <linearGradient id="bgRad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7f1d1d"/>
+            <stop offset="60%" stop-color="#991b1b"/>
+            <stop offset="100%" stop-color="#5c0e0e"/>
+          </linearGradient>
+          <linearGradient id="bgTeal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#062c30"/>
+            <stop offset="55%" stop-color="#05445e"/>
+            <stop offset="100%" stop-color="#072235"/>
+          </linearGradient>
+          <linearGradient id="bgSplit" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#111d33"/>
+          </linearGradient>
+          <linearGradient id="bgSuccess" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#06312a"/>
+            <stop offset="60%" stop-color="#0a3a35"/>
+            <stop offset="100%" stop-color="#081d2b"/>
+          </linearGradient>
+
+          <!-- OR light beam -->
+          <radialGradient id="orGlow" cx="50%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- X-ray beam -->
+          <linearGradient id="xrayCone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0.02"/>
+          </linearGradient>
+
+          <!-- C-arm monitor glass -->
+          <linearGradient id="monitorMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="50%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+          <radialGradient id="fluoroScreen" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#d7dee6"/>
+            <stop offset="72%" stop-color="#b5bec9"/>
+            <stop offset="100%" stop-color="#8b95a3"/>
+          </radialGradient>
+
+          <!-- Bone & Nail -->
+          <linearGradient id="boneOuter" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a3adb8"/>
+            <stop offset="50%" stop-color="#8c96a3"/>
+            <stop offset="100%" stop-color="#76808d"/>
+          </linearGradient>
+          <linearGradient id="nailMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="28%" stop-color="#1e293b"/>
+            <stop offset="55%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="steelPin" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="40%" stop-color="#f8fafc"/>
+            <stop offset="75%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="steelPinH" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="40%" stop-color="#f8fafc"/>
+            <stop offset="75%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+
+          <!-- Surgeon shading -->
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f1c7a5"/>
+            <stop offset="100%" stop-color="#d99f77"/>
+          </linearGradient>
+          <linearGradient id="skinLimb" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e9be9b"/>
+            <stop offset="65%" stop-color="#d29a73"/>
+            <stop offset="100%" stop-color="#b9815a"/>
+          </linearGradient>
+          <linearGradient id="scrubGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+          <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <linearGradient id="drapeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#172554"/>
+          </linearGradient>
+          <linearGradient id="cortexCream" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f3dfc1"/>
+            <stop offset="100%" stop-color="#d8b98c"/>
+          </linearGradient>
+          <linearGradient id="marrowBrown" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c5032"/>
+            <stop offset="100%" stop-color="#5a3620"/>
+          </linearGradient>
+          <linearGradient id="softTissue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b3d2e"/>
+            <stop offset="100%" stop-color="#3b2019"/>
+          </linearGradient>
+          <linearGradient id="hazardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#eab308"/>
+          </linearGradient>
+          <linearGradient id="cArmBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e2e8f0"/>
+            <stop offset="50%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#94a3b8"/>
+          </linearGradient>
+
+          <!-- Clip paths -->
+          <clipPath id="clipFluoroOR">
+            <rect x="74" y="138" width="212" height="122" rx="14"/>
+          </clipPath>
+          <clipPath id="clipFluoroTop">
+            <rect x="34" y="114" width="292" height="156" rx="14"/>
+          </clipPath>
+          <clipPath id="clipCross">
+            <rect x="34" y="318" width="292" height="186" rx="14"/>
+          </clipPath>
+          <clipPath id="clipWood">
+            <rect x="34" y="318" width="292" height="186" rx="14"/>
+          </clipPath>
+          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <!-- Dynamic Stage Background -->
+        <rect id="stageBg" x="0" y="0" width="360" height="640" fill="url(#bgOR)"/>
+        <rect x="0" y="0" width="360" height="640" fill="url(#orGlow)" opacity="0.9"/>
+
+        <!-- Subtle OR Wall Grid lines (visible in OR scenes) -->
+        <g id="orGrid" opacity="0.09" stroke="#93c5fd" stroke-width="1">
+          <line x1="0" y1="120" x2="360" y2="120"/>
+          <line x1="0" y1="240" x2="360" y2="240"/>
+          <line x1="0" y1="360" x2="360" y2="360"/>
+          <line x1="0" y1="480" x2="360" y2="480"/>
+          <line x1="90" y1="0" x2="90" y2="640"/>
+          <line x1="180" y1="0" x2="180" y2="640"/>
+          <line x1="270" y1="0" x2="270" y2="640"/>
+        </g>
+
+        <!-- Top Header Text Group -->
+        <g id="headerGroup" transform="translate(0,-7)">
+          <rect id="headerPill" x="115" y="24" width="130" height="21" rx="10.5" fill="rgba(34,211,238,0.18)" stroke="rgba(34,211,238,0.5)" stroke-width="1"/>
+          <text id="headerTag" x="180" y="38.5" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="700" letter-spacing="1.1">PROBLEM</text>
+          <text id="headerTitle1" x="180" y="70" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800" letter-spacing="-0.3">Can't hit the centre</text>
+          <text id="headerTitle2" x="180" y="95" text-anchor="middle" fill="#e2e8f0" font-size="21" font-weight="800" letter-spacing="-0.3">of the distal hole?</text>
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- LAYER A: FULL OPERATING ROOM + CARTOON SURGEON          -->
+        <!-- (Used in Scene 1: Problem & Scene 8: Success)           -->
+        <!-- ======================================================= -->
+        <g id="layerOR">
+          <!-- Fluoroscopy Monitor mounted top-center -->
+          <g filter="url(#softShadow)">
+            <rect x="64" y="128" width="232" height="142" rx="20" fill="url(#monitorMetal)"/>
+            <rect x="70" y="134" width="220" height="130" rx="16" fill="#0f172a"/>
+            <rect x="74" y="138" width="212" height="122" rx="14" fill="url(#fluoroScreen)"/>
+            <circle cx="272" cy="147" r="3" fill="#22c55e" id="monitorLed"/>
+          </g>
+
+          <!-- Inside OR Fluoroscopy Monitor -->
+          <g clip-path="url(#clipFluoroOR)">
+            <!-- Bone cortex silhouette -->
+            <path d="M 70 156 Q 160 154 220 162 Q 254 166 266 199 Q 254 232 220 236 Q 160 244 70 242 Z"
+                  fill="url(#boneOuter)" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Intramedullary nail -->
+            <rect x="70" y="177" width="174" height="44" rx="16" fill="url(#nailMetal)"/>
+            <rect x="70" y="182" width="170" height="5" rx="2" fill="#475569" opacity="0.5"/>
+            <!-- Two distal holes -->
+            <circle cx="155" cy="199" r="13.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="211" cy="199" r="13.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <!-- Active miss pin overlay (Scene 1) -->
+            <g id="orMissOverlay">
+              <ellipse id="orMissRing" cx="155" cy="199" rx="15" ry="15" fill="none" stroke="#ef4444" stroke-width="2.6" opacity="0"/>
+              <g id="orMissPin" transform="translate(175, 224) rotate(-25)">
+                <rect x="-4" y="-14" width="8" height="28" rx="4" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+                <circle cx="0" cy="-10" r="2.2" fill="#fff"/>
+              </g>
+              <g id="orMissLabel" opacity="0">
+                <rect x="118" y="236" width="124" height="19" rx="9.5" fill="#dc2626"/>
+                <text x="180" y="249" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" letter-spacing="0.4">OFF CENTRE — MISS</text>
+              </g>
+            </g>
+            <!-- Success bullseye overlay (Scene 8) -->
+            <g id="orSuccessOverlay" opacity="0">
+              <circle cx="211" cy="199" r="19" fill="none" stroke="#10b981" stroke-width="3.2" id="orSuccessPulse"/>
+              <circle cx="211" cy="199" r="13.5" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2"/>
+              <circle cx="211" cy="199" r="4.5" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+              <rect x="130" y="236" width="100" height="19" rx="9" fill="#059669"/>
+              <text x="180" y="249" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">DEAD CENTRE ✓</text>
+            </g>
+          </g>
+
+          <!-- X-ray Counter Card (left) -->
+          <g id="xrayCounterCard" transform="translate(16, 278)" filter="url(#softShadow)">
+            <rect x="0" y="0" width="90" height="58" rx="14" fill="rgba(15,23,42,0.88)" stroke="rgba(239,68,68,0.55)" stroke-width="1.6" id="counterBorder"/>
+            <text id="xrayCountNum" x="45" y="33" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900">1</text>
+            <text x="45" y="48" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700" letter-spacing="0.6" id="xrayCountSub">X-RAYS</text>
+          </g>
+
+          <!-- Overhead OR Surgical Light -->
+          <g opacity="0.9">
+            <rect x="150" y="286" width="60" height="8" rx="4" fill="#475569"/>
+            <ellipse cx="180" cy="296" rx="22" ry="4" fill="#e0f2fe" opacity="0.85"/>
+          </g>
+
+          <!-- C-Arm Fluoroscopy Unit (right side, articulated) -->
+          <g id="cArmUnit" filter="url(#softShadow)">
+            <!-- Vertical stand -->
+            <rect x="330" y="352" width="18" height="205" rx="6" fill="#64748b"/>
+            <rect x="320" y="388" width="24" height="18" rx="5" fill="#475569"/>
+            <!-- Curved C arm -->
+            <path d="M 332 396 C 332 332 256 322 256 350" fill="none" stroke="url(#cArmBody)" stroke-width="16" stroke-linecap="round"/>
+            <!-- Image intensifier head -->
+            <rect x="218" y="346" width="106" height="26" rx="13" fill="url(#cArmBody)" stroke="#64748b" stroke-width="1"/>
+            <rect x="234" y="370" width="74" height="9" rx="4" fill="#475569"/>
+            <!-- Soft yellow X-ray cone -->
+            <polygon id="orXrayCone" points="236,379 306,379 322,492 220,492" fill="url(#xrayCone)" opacity="0"/>
+          </g>
+
+          <!-- Cartoon Orthopedic Surgeon (Layered & Expressive) -->
+          <g id="surgeonGroup" transform="translate(108, 392)">
+            <!-- Back shoulder & torso -->
+            <path d="M -52 108 C -52 62 -28 48 0 48 C 28 48 52 62 52 108 Z" fill="url(#scrubGrad)"/>
+            <!-- Gown collar V-neck -->
+            <path d="M -14 48 L 0 70 L 14 48 Z" fill="#0f766e"/>
+            <path d="M -11 48 L 0 65 L 11 48 Z" fill="#e2e8f0" opacity="0.25"/>
+            <!-- Subtle scrub pocket -->
+            <rect x="16" y="72" width="18" height="14" rx="2" fill="none" stroke="#0d9488" stroke-width="1.2"/>
+
+            <!-- Neck -->
+            <rect x="-11" y="30" width="22" height="22" rx="8" fill="#d4956b"/>
+
+            <!-- Left Arm (holds mallet OR gives thumbs up!) -->
+            <g id="surgeonLeftArm" transform="translate(-38, 66)">
+              <!-- Sleeve -->
+              <path d="M 8 -10 Q -26 2 -32 30" fill="none" stroke="#0d9488" stroke-width="20" stroke-linecap="round"/>
+              <!-- Forearm -->
+              <g id="leftForearm" transform="translate(-32, 30)">
+                <path d="M 0 0 L -8 -36" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
+                <!-- Gloved hand -->
+                <circle cx="-8" cy="-38" r="8.5" fill="#fef3c7" stroke="#e2e8f0" stroke-width="1"/>
+                <!-- Orthopedic Mallet -->
+                <g id="surgeonMallet" transform="translate(-4, -38) rotate(12)">
+                  <rect x="-3" y="-42" width="6" height="44" rx="3" fill="#94a3b8"/>
+                  <rect x="-18" y="-50" width="36" height="16" rx="5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <rect x="-14" y="-47" width="28" height="4" rx="2" fill="#94a3b8" opacity="0.5"/>
+                </g>
+                <!-- Thumbs Up Hand (Scene 8 only) -->
+                <g id="surgeonThumbsUp" transform="translate(-8, -40)" opacity="0">
+                  <rect x="-4" y="-22" width="8" height="18" rx="4" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1"/>
+                  <rect x="-10" y="-8" width="20" height="16" rx="6" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="-10" y1="-2" x2="2" y2="-2" stroke="#d4a373" stroke-width="1"/>
+                  <line x1="-10" y1="3" x2="2" y2="3" stroke="#d4a373" stroke-width="1"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Right Arm (reaches over patient leg holding pin) -->
+            <g id="surgeonRightArm" transform="translate(36, 66)">
+              <path d="M -4 -8 Q 40 16 80 16" fill="none" stroke="#14b8a6" stroke-width="20" stroke-linecap="round"/>
+              <path d="M -4 -8 Q 40 16 80 16" fill="none" stroke="#0f766e" stroke-width="18" stroke-linecap="round" opacity="0.35"/>
+              <!-- Gloved hand holding Steinmann pin -->
+              <g id="rightHandPin" transform="translate(82, 16)">
+                <rect x="-6" y="-8" width="18" height="15" rx="7" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1"/>
+                <!-- Animated Steinmann pin -->
+                <g id="orPinGroup" transform="translate(10, -8)">
+                  <rect x="-2.2" y="-34" width="4.4" height="62" rx="1.5" fill="url(#steelPin)"/>
+                  <polygon points="-2.2,28 2.2,28 0,34" fill="#f8fafc"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Head -->
+            <g id="surgeonHead" transform="translate(0, 0)">
+              <!-- Ears -->
+              <circle cx="-27" cy="6" r="6" fill="#d99f77"/>
+              <circle cx="27" cy="6" r="6" fill="#d99f77"/>
+              <!-- Face oval -->
+              <ellipse cx="0" cy="4" rx="26" ry="29" fill="url(#skinGrad)"/>
+              <!-- Hair peek -->
+              <path d="M -25 -4 Q -24 -14 -16 -16 Q 0 -10 16 -16 Q 24 -14 25 -4" fill="#1e293b"/>
+              <!-- Surgical cap with creases -->
+              <path d="M -28 -4 C -30 -32 -14 -38 0 -38 C 14 -38 30 -32 28 -4 C 14 -12 -14 -12 -28 -4 Z" fill="url(#capGrad)"/>
+              <path d="M -16 -24 Q 0 -30 16 -24" fill="none" stroke="#93c5fd" stroke-width="1.5" opacity="0.45"/>
+              <path d="M -28 -4 Q 0 -10 28 -4" fill="none" stroke="#1e40af" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Mask straps -->
+              <line x1="-26" y1="6" x2="-19" y2="10" stroke="#e2e8f0" stroke-width="2"/>
+              <line x1="26" y1="6" x2="19" y2="10" stroke="#e2e8f0" stroke-width="2"/>
+
+              <!-- Surgical Mask with pleats -->
+              <path d="M -21 10 Q 0 6 21 10 L 18 28 Q 0 36 -18 28 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M -18 16 Q 0 13 18 16" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M -17 22 Q 0 19 17 22" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M -15 27 Q 0 25 15 27" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+
+              <!-- Eyebrows (expressive!) -->
+              <path id="browL" d="M -15 -7 Q -9 -10 -4 -7" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+              <path id="browR" d="M 4 -7 Q 9 -10 15 -7" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Eyes (default open) -->
+              <g id="eyesOpen">
+                <circle cx="-9" cy="1" r="3.4" fill="#0f172a"/>
+                <circle cx="9" cy="1" r="3.4" fill="#0f172a"/>
+                <circle cx="-8" cy="-0.2" r="1.1" fill="#fff"/>
+                <circle cx="10" cy="-0.2" r="1.1" fill="#fff"/>
+              </g>
+              <!-- Eyes happy curved -->
+              <g id="eyesHappy" opacity="0">
+                <path d="M -13 2 Q -9 -4 -5 2" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M 5 2 Q 9 -4 13 2" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <!-- Sweat drop (Scene 1 frustration) -->
+              <path id="sweatDrop" d="M 22 -12 C 26 -6 26 -1 22 -1 C 18 -1 18 -6 22 -12 Z" fill="#38bdf8" opacity="0"/>
+            </g>
+          </g>
+
+          <!-- Surgical Table & Patient Leg with Sterile Drape -->
+          <g id="orTable">
+            <!-- Base shadow -->
+            <rect x="0" y="542" width="360" height="98" fill="#081423"/>
+            <!-- Blue sterile drape left -->
+            <path d="M 0 492 L 152 492 L 152 558 L 0 558 Z" fill="url(#drapeGrad)"/>
+            <path d="M 15 512 Q 70 506 140 518" fill="none" stroke="#60a5fa" stroke-width="1.5" opacity="0.25"/>
+            <!-- Stylized lower leg/thigh -->
+            <path d="M 132 492 L 360 492 L 360 546 L 132 546 Z" fill="url(#skinLimb)"/>
+            <!-- Incision window -->
+            <ellipse cx="234" cy="513" rx="22" ry="5.5" fill="#991b1b"/>
+            <ellipse cx="234" cy="513" rx="18" ry="3.2" fill="#dc2626"/>
+            <!-- Lower sterile drape skirt -->
+            <path d="M 0 538 Q 180 530 360 538 L 360 640 L 0 640 Z" fill="#1e3a8a"/>
+            <path d="M 0 558 Q 180 550 360 558 L 360 640 L 0 640 Z" fill="#172554"/>
+            <!-- Subtle drape fold highlights -->
+            <path d="M 0 538 Q 180 530 360 538" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.35"/>
+          </g>
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- LAYER B: RADIATION HAZARD (Scene 2)                     -->
+        <!-- ======================================================= -->
+        <g id="layerRad" opacity="0">
+          <!-- Hazard pulse rings -->
+          <circle cx="180" cy="272" r="110" fill="none" stroke="#fca5a5" stroke-width="2" opacity="0.22" id="radRing1"/>
+          <circle cx="180" cy="272" r="142" fill="none" stroke="#fca5a5" stroke-width="1.5" opacity="0.14" id="radRing2"/>
+
+          <!-- Big crisp warning triangle -->
+          <g transform="translate(180, 266)" filter="url(#softShadow)">
+            <path d="M 0 -106 L 112 88 L -112 88 Z" fill="url(#hazardGrad)" stroke="#111827" stroke-width="10" stroke-linejoin="round"/>
+            <!-- Radiation trefoil -->
+            <g id="radTrefoil" transform="translate(0, 24)" fill="#111827">
+              <circle cx="0" cy="0" r="12"/>
+              <path d="M 0 0 L -22 -38 A 44 44 0 0 1 22 -38 Z" transform="rotate(0)"/>
+              <path d="M 0 0 L -22 -38 A 44 44 0 0 1 22 -38 Z" transform="rotate(120)"/>
+              <path d="M 0 0 L -22 -38 A 44 44 0 0 1 22 -38 Z" transform="rotate(240)"/>
+              <circle cx="0" cy="0" r="16" fill="#eab308"/>
+              <circle cx="0" cy="0" r="11" fill="#111827"/>
+            </g>
+          </g>
+
+          <!-- Dose meter card -->
+          <g transform="translate(46, 405)">
+            <rect x="0" y="0" width="268" height="72" rx="16" fill="rgba(0,0,0,0.38)" stroke="rgba(254,202,202,0.3)" stroke-width="1.2"/>
+            <text x="134" y="25" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700" letter-spacing="0.8">CUMULATIVE C-ARM DOSE</text>
+            <rect x="22" y="37" width="224" height="16" rx="8" fill="rgba(255,255,255,0.16)"/>
+            <rect id="doseBarFill" x="22" y="37" width="180" height="16" rx="8" fill="#fef08a"/>
+            <text x="134" y="65" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">Every extra blind shot adds to patient &amp; team dose</text>
+          </g>
+
+          <text x="180" y="524" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800">Stop shooting blind.</text>
+          <text x="180" y="550" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="500">There is a cleaner, repeatable way.</text>
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- LAYER C: CORE CONCEPT TITLE CARD (Scene 3)              -->
+        <!-- ======================================================= -->
+        <g id="layerConcept" opacity="0">
+          <!-- Decorative subtle radial rings -->
+          <circle cx="180" cy="240" r="145" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity="0.14"/>
+          <circle cx="180" cy="240" r="105" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity="0.22"/>
+
+          <!-- Minimal icon hero: target hole + flat pin pivoting vertical -->
+          <g transform="translate(180, 232)">
+            <rect x="-86" y="-42" width="172" height="84" rx="22" fill="rgba(15,23,42,0.72)" stroke="#22d3ee" stroke-width="1.8" filter="url(#softShadow)"/>
+            <circle cx="0" cy="0" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <circle cx="0" cy="0" r="16" fill="#0f172a"/>
+            <circle cx="0" cy="0" r="5" fill="#10b981"/>
+            <!-- Animated hero pin -->
+            <g id="conceptHeroPin" transform="translate(0,0) rotate(0)">
+              <rect x="-46" y="-3" width="46" height="6" rx="2" fill="url(#steelPinH)"/>
+              <polygon points="0,-3 8,0 0,3" fill="#ffffff"/>
+            </g>
+          </g>
+
+          <text x="180" y="330" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700" letter-spacing="1.8">CORE CONCEPT</text>
+          <text x="180" y="366" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800">Flat Pin First,</text>
+          <text x="180" y="398" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800">Then Vertical.</text>
+          <text x="180" y="428" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="500">Freehand distal locking for</text>
+          <text x="180" y="447" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="500">femoral &amp; tibial intramedullary nails</text>
+
+          <!-- Comparison mini cards -->
+          <g transform="translate(30, 478)">
+            <rect x="0" y="0" width="142" height="72" rx="14" fill="rgba(127,29,29,0.5)" stroke="rgba(248,113,113,0.45)" stroke-width="1.2"/>
+            <text x="71" y="24" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="700">VERTICAL FIRST</text>
+            <text x="71" y="45" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Many shots</text>
+            <text x="71" y="61" text-anchor="middle" fill="#fecaca" font-size="10">Tip hidden by shaft</text>
+          </g>
+          <g transform="translate(188, 478)">
+            <rect x="0" y="0" width="142" height="72" rx="14" fill="rgba(6,78,59,0.65)" stroke="rgba(52,211,153,0.6)" stroke-width="1.4"/>
+            <text x="71" y="24" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">FLAT FIRST</text>
+            <text x="71" y="45" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Fewer shots</text>
+            <text x="71" y="61" text-anchor="middle" fill="#a7f3d0" font-size="10">Tip clearly visible</text>
+          </g>
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- LAYER D: SPLIT-SCREEN ANATOMY & C-ARM VIEW              -->
+        <!-- (Scenes 4, 5, 6, 7)                                     -->
+        <!-- ======================================================= -->
+        <g id="layerSplit" opacity="0">
+          <!-- Top Card: Live C-Arm Image -->
+          <text x="42" y="106" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.6">C-ARM FLUOROSCOPY VIEW</text>
+          <rect x="30" y="110" width="300" height="164" rx="16" fill="url(#monitorMetal)" filter="url(#softShadow)"/>
+          <rect x="34" y="114" width="292" height="156" rx="14" fill="url(#fluoroScreen)"/>
+
+          <g clip-path="url(#clipFluoroTop)">
+            <!-- Bone outer contour -->
+            <path d="M 30 140 Q 170 138 250 147 Q 290 153 306 192 Q 290 231 250 237 Q 170 246 30 244 Z"
+                  fill="url(#boneOuter)" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Intramedullary nail -->
+            <rect x="30" y="164" width="234" height="56" rx="22" fill="url(#nailMetal)"/>
+            <rect x="30" y="170" width="228" height="6" rx="3" fill="#475569" opacity="0.5"/>
+            <!-- Two Distal Holes (ellipse rx animated in Scene 4 from oval -> circle!) -->
+            <ellipse id="splitHole1" cx="136" cy="192" rx="18" ry="18" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <ellipse id="splitHole2" cx="212" cy="192" rx="18" ry="18" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <ellipse id="holeGlow" cx="212" cy="192" rx="23" ry="23" fill="none" stroke="#10b981" stroke-width="2.6" opacity="0"/>
+
+            <!-- Horizontal Steinmann Pin seen on C-arm (Scenes 5 & 6) -->
+            <g id="fluoroPinH" opacity="0">
+              <rect id="fluoroPinShaft" x="196" y="187" width="132" height="10" rx="3" fill="#0f172a"/>
+              <polygon id="fluoroPinTip" points="196,187 183,192 196,197" fill="#0f172a"/>
+              <!-- Crisp target dot on tip -->
+              <circle id="fluoroTipDot" cx="183" cy="192" r="5" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0"/>
+            </g>
+
+            <!-- Vertical Pin seen end-on on C-arm (Scenes 6 & 7) -->
+            <g id="fluoroPinEndOn" opacity="0">
+              <circle cx="212" cy="192" r="18" fill="#cbd5e1" stroke="#10b981" stroke-width="2.4"/>
+              <circle cx="212" cy="192" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+            </g>
+
+            <!-- Label chip inside C-arm -->
+            <rect id="fluoroBadgeBg" x="112" y="242" width="136" height="20" rx="10" fill="rgba(15,23,42,0.82)"/>
+            <text id="fluoroBadgeText" x="180" y="256" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">Perfect round hole</text>
+          </g>
+
+          <!-- Bottom Card: Anatomical Cross-Section OR Woodpecker Drill -->
+          <text x="42" y="310" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.6" id="bottomPanelLabel">BONE &amp; NAIL CROSS-SECTION</text>
+          <rect x="30" y="314" width="300" height="194" rx="16" fill="#334155" filter="url(#softShadow)"/>
+          <rect x="34" y="318" width="292" height="186" rx="14" fill="#1e1512"/>
+
+          <!-- Cross-section View (Scenes 4, 5, 6, 7-hammer) -->
+          <g id="crossSectionView" clip-path="url(#clipCross)">
+            <!-- Soft tissue / muscle background -->
+            <rect x="34" y="318" width="292" height="186" fill="url(#softTissue)"/>
+            <!-- Skin surface line -->
+            <path d="M 34 388 Q 180 374 326 388 L 326 504 L 34 504 Z" fill="#4f2c1f"/>
+            <path d="M 34 388 Q 180 374 326 388" fill="none" stroke="#eab693" stroke-width="5"/>
+
+            <!-- Dashed X-ray beam column -->
+            <rect x="160" y="318" width="40" height="186" fill="rgba(253,224,71,0.08)"/>
+            <line x1="160" y1="318" x2="160" y2="504" stroke="#fde047" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.8"/>
+            <line x1="200" y1="318" x2="200" y2="504" stroke="#fde047" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.8"/>
+            <text x="180" y="336" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="700">X-RAY BEAM</text>
+
+            <!-- Bone cortex ring -->
+            <circle cx="180" cy="442" r="56" fill="url(#cortexCream)" stroke="#c29e70" stroke-width="2"/>
+            <!-- Marrow canal -->
+            <circle cx="180" cy="442" r="42" fill="url(#marrowBrown)"/>
+            <!-- Intramedullary Nail cross-section -->
+            <circle cx="180" cy="442" r="24" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+            <circle cx="180" cy="442" r="10" fill="#1e293b"/>
+            <!-- Central locking hole channel line -->
+            <line x1="180" y1="386" x2="180" y2="498" stroke="#0f172a" stroke-width="6" opacity="0.6"/>
+            <line x1="180" y1="386" x2="180" y2="498" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+            <!-- Labels -->
+            <text x="64" y="424" fill="#fde68a" font-size="10.5" font-weight="700">Bone cortex</text>
+            <line x1="120" y1="422" x2="132" y2="428" stroke="#fde68a" stroke-width="1"/>
+            <text x="242" y="446" fill="#cbd5e1" font-size="10.5" font-weight="700">Nail hole</text>
+            <line x1="238" y1="443" x2="205" y2="443" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- Animated Steinmann Pin pivoting from HORIZONTAL (0°) -> VERTICAL (90°) around tip (180,382)! -->
+            <g id="crossPinPivot" transform="translate(180, 382) rotate(0)">
+              <!-- Pin shaft extending right when flat, up when rotated -90 -->
+              <rect id="crossPinShaft" x="0" y="-3.2" width="110" height="6.4" rx="2" fill="url(#steelPinH)"/>
+              <polygon points="0,-3.2 -8,0 0,3.2" fill="#ffffff"/>
+              <!-- Handle cue -->
+              <rect x="106" y="-5.5" width="14" height="11" rx="3" fill="#475569"/>
+            </g>
+
+            <!-- Impact ring when hammering -->
+            <circle id="hammerRing" cx="180" cy="382" r="8" fill="none" stroke="#facc15" stroke-width="2.5" opacity="0"/>
+
+            <!-- Animated Mallet for Scene 7a -->
+            <g id="crossMallet" transform="translate(180, 260)" opacity="0">
+              <rect x="10" y="-6" width="52" height="10" rx="4" fill="#94a3b8"/>
+              <rect x="-24" y="-12" width="44" height="22" rx="6" fill="#475569" stroke="#e2e8f0" stroke-width="1.4"/>
+            </g>
+          </g>
+
+          <!-- Woodpecker Drill Technique View (Scene 7b) -->
+          <g id="woodpeckerView" clip-path="url(#clipWood)" opacity="0">
+            <rect x="34" y="318" width="292" height="186" fill="#0f172a"/>
+            <!-- Soft tissue top -->
+            <rect x="34" y="318" width="292" height="58" fill="#3a231c"/>
+            <!-- Near cortex -->
+            <rect x="34" y="376" width="292" height="32" fill="url(#cortexCream)"/>
+            <text x="50" y="396" fill="#5a3620" font-size="11" font-weight="800">NEAR CORTEX</text>
+            <!-- Nail / Marrow channel -->
+            <rect x="34" y="408" width="292" height="44" fill="url(#marrowBrown)"/>
+            <rect x="34" y="418" width="292" height="24" fill="#334155"/>
+            <text x="50" y="434" fill="#cbd5e1" font-size="10.5" font-weight="700">NAIL HOLE</text>
+            <!-- Far cortex -->
+            <rect x="34" y="452" width="292" height="32" fill="url(#cortexCream)"/>
+            <text x="50" y="472" fill="#5a3620" font-size="11" font-weight="800">FAR CORTEX</text>
+            <!-- Soft tissue bottom -->
+            <rect x="34" y="484" width="292" height="20" fill="#281611"/>
+
+            <!-- Pre-drilled dark channel behind bit -->
+            <rect id="drillChannel" x="174" y="376" width="12" height="0" fill="#0f172a" opacity="0.65"/>
+
+            <!-- Animated Fluted Drill Bit -->
+            <g id="drillBitGroup" transform="translate(180, 360)">
+              <rect x="-6" y="-82" width="12" height="86" rx="2" fill="url(#steelPin)"/>
+              <!-- Helical flute stripes -->
+              <g stroke="#334155" stroke-width="2.4" opacity="0.85">
+                <line x1="-6" y1="-10" x2="6" y2="-18"/>
+                <line x1="-6" y1="-24" x2="6" y2="-32"/>
+                <line x1="-6" y1="-38" x2="6" y2="-46"/>
+                <line x1="-6" y1="-52" x2="6" y2="-60"/>
+                <line x1="-6" y1="-66" x2="6" y2="-74"/>
+              </g>
+              <polygon points="-6,4 6,4 0,14" fill="#f8fafc"/>
+            </g>
+
+            <!-- Up/Down pecking arrows -->
+            <g id="peckArrowDown" transform="translate(226, 392)">
+              <path d="M 0 -10 L 0 12 M -7 5 L 0 12 L 7 5" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g id="peckArrowUp" transform="translate(254, 392)" opacity="0.4">
+              <path d="M 0 12 L 0 -10 M -7 -3 L 0 -10 L 7 -3" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Callout tag -->
+            <rect x="66" y="328" width="228" height="32" rx="10" fill="rgba(15,23,42,0.88)" stroke="rgba(250,204,21,0.55)" stroke-width="1.2"/>
+            <text x="180" y="348" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800">WOODPECKER: In, back, in — small pecks</text>
+          </g>
+
+          <!-- Bottom Step Takeaway Caption Card -->
+          <g transform="translate(30, 520)">
+            <rect x="0" y="0" width="300" height="72" rx="14" fill="rgba(15,23,42,0.75)" stroke="rgba(34,211,238,0.35)" stroke-width="1.2"/>
+            <text id="stepCalloutTitle" x="150" y="27" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Rotate C-arm until perfectly round</text>
+            <text id="stepCalloutSub" x="150" y="49" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">Perfect circle = X-ray beam goes straight through.</text>
+          </g>
+        </g>
+
+        <!-- Custom End Card Overlay (Scene 8 bottom) -->
+        <g id="endCardTag" opacity="0">
+          <rect x="44" y="544" width="272" height="54" rx="14" fill="rgba(6,78,59,0.9)" stroke="#34d399" stroke-width="1.5"/>
+          <text id="endCardHeadline" x="180" y="568" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800">Flat First. Then Vertical.</text>
+          <text id="endCardSub" x="180" y="586" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">Save this for your next distal locking case</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Transport Controls -->
+    <div class="transport">
+      <div class="scrub-row">
+        <span id="timeCur">0:00</span>
+        <input type="range" min="0" max="48" step="0.05" value="0" class="scrubber" id="scrubber" aria-label="Timeline scrubber"/>
+        <span id="timeTot">0:48</span>
+      </div>
+      <div class="btn-row">
+        <button class="ctrl" id="prevBtn" type="button" title="Previous step">⏮</button>
+        <button class="ctrl primary" id="playBtn" type="button">⏸ Pause</button>
+        <button class="ctrl" id="nextBtn" type="button" title="Next step">⏭</button>
+        <button class="ctrl" id="restartBtn" type="button" title="Restart">↺</button>
+        <button class="ctrl" id="captureBtn" type="button" title="Hide controls for screen recording">⛶ Clean View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO CONTROL PANEL -->
+  <div class="studio">
+    <div class="studio-header">
+      <div>
+        <div class="eyebrow">Original 9:16 Explainer Studio</div>
+        <h1>Flat Pin First — Distal Locking</h1>
+        <p class="subtitle">Face-free, brand-clean cartoon explainer built as your own core concept. Use <strong>Clean View</strong> to screen-record directly for Reels or Shorts.</p>
+      </div>
+    </div>
+
+    <div class="scene-list" id="sceneList"></div>
+
+    <div class="script-box">
+      <div class="script-label">Voiceover Script (Active Scene)</div>
+      <div class="script-text" id="scriptText"></div>
+    </div>
+
+    <div class="custom-row">
+      <div class="field">
+        <label for="brandInput">Watermark / Your Handle</label>
+        <input id="brandInput" type="text" value="Core Concept Series" placeholder="e.g. @yourhandle"/>
+      </div>
+      <div class="field">
+        <label for="endHeadlineInput">End Card Tagline</label>
+        <input id="endHeadlineInput" type="text" value="Flat First. Then Vertical." placeholder="Closing line"/>
+      </div>
+    </div>
+
+    <div class="option-row">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="ctrl" id="sfxBtn" type="button">🔇 SFX Off</button>
+        <button class="ctrl" id="voiceBtn" type="button">🗣️ Voice Off</button>
+      </div>
+      <div class="speed-group" aria-label="Playback speed">
+        <button class="speed-btn" data-speed="0.75" type="button">0.75×</button>
+        <button class="speed-btn active" data-speed="1" type="button">1×</button>
+        <button class="speed-btn" data-speed="1.25" type="button">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // === TIMELINE DEFINITION (48s total across 8 crisp scenes) ===
+  const SCENES = [
+    {
+      id: 0, start: 0, end: 6.5,
+      title: "The Problem: Repeated Misses",
+      desc: "Starting vertical hides the pin tip",
+      script: "Trying to drop the pin straight down vertically? You shoot, miss, move, and shoot again — burning through 10+ C-arm shots."
+    },
+    {
+      id: 1, start: 6.5, end: 10.5,
+      title: "Radiation Hazard",
+      desc: "Every extra shot adds to the dose",
+      script: "Every extra blind shot adds unnecessary radiation dose to both you and the patient. There is a much cleaner way."
+    },
+    {
+      id: 2, start: 10.5, end: 15.5,
+      title: "My Core Concept",
+      desc: "Flat pin first, then vertical",
+      script: "My core concept for freehand distal locking in femoral and tibial nails: lay the pin flat first, then pivot it vertical."
+    },
+    {
+      id: 3, start: 15.5, end: 21.0,
+      title: "Step 1: Perfect Round Circle",
+      desc: "Align the C-arm beam straight through",
+      script: "Step one: adjust the C-arm angle until the distal locking hole shows as a crisp, perfectly round circle."
+    },
+    {
+      id: 4, start: 21.0, end: 27.5,
+      title: "Step 2: Lay the Pin Flat",
+      desc: "Guide only the sharp tip to the centre",
+      script: "Step two: lay your Steinmann pin nearly horizontal over the skin. Now only the sharp tip matters — centre it directly over the hole."
+    },
+    {
+      id: 5, start: 27.5, end: 34.0,
+      title: "Step 3: Swing Pin Vertical",
+      desc: "Tip anchored, shaft aligns with beam",
+      script: "Step three: keeping the tip planted at that exact mark, pivot the pin vertical until it lines up with the X-ray beam — appearing dead centre."
+    },
+    {
+      id: 6, start: 34.0, end: 42.0,
+      title: "Step 4: Tap & Woodpecker Drill",
+      desc: "Seat near cortex, drill in small pecks",
+      script: "Step four: tap lightly with a mallet to get purchase in the near cortex. Then drill using the woodpecker technique — in, back, in, small controlled pecks."
+    },
+    {
+      id: 7, start: 42.0, end: 48.0,
+      title: "Dead Centre & Ready",
+      desc: "Minimal X-rays, confident lock",
+      script: "Tip in the centre, pin vertical, hammer then drill. Fewer X-rays, faster locking, and a clean screw every time."
+    }
+  ];
+
+  const TOTAL = 48.0;
+
+  // === STATE ===
+  let currentTime = 0;
+  let playing = false;
+  let speed = 1;
+  let lastFrame = performance.now();
+  let lastSceneIdx = -1;
+  let sfxOn = false;
+  let voiceOn = false;
+  let audioCtx = null;
+  let lastXrayStep = 0;
+  let lastHammerBeat = -1;
+
+  // === DOM REFS ===
+  const stageBg = document.getElementById('stageBg');
+  const orGrid = document.getElementById('orGrid');
+  const headerPill = document.getElementById('headerPill');
+  const headerTag = document.getElementById('headerTag');
+  const headerTitle1 = document.getElementById('headerTitle1');
+  const headerTitle2 = document.getElementById('headerTitle2');
+
+  const layerOR = document.getElementById('layerOR');
+  const layerRad = document.getElementById('layerRad');
+  const layerConcept = document.getElementById('layerConcept');
+  const layerSplit = document.getElementById('layerSplit');
+  const endCardTag = document.getElementById('endCardTag');
+
+  // Layer OR elements
+  const orMissOverlay = document.getElementById('orMissOverlay');
+  const orMissRing = document.getElementById('orMissRing');
+  const orMissPin = document.getElementById('orMissPin');
+  const orMissLabel = document.getElementById('orMissLabel');
+  const orSuccessOverlay = document.getElementById('orSuccessOverlay');
+  const orSuccessPulse = document.getElementById('orSuccessPulse');
+  const orXrayCone = document.getElementById('orXrayCone');
+  const xrayCounterCard = document.getElementById('xrayCounterCard');
+  const xrayCountNum = document.getElementById('xrayCountNum');
+  const xrayCountSub = document.getElementById('xrayCountSub');
+  const counterBorder = document.getElementById('counterBorder');
+  const surgeonHead = document.getElementById('surgeonHead');
+  const browL = document.getElementById('browL');
+  const browR = document.getElementById('browR');
+  const eyesOpen = document.getElementById('eyesOpen');
+  const eyesHappy = document.getElementById('eyesHappy');
+  const sweatDrop = document.getElementById('sweatDrop');
+  const surgeonMallet = document.getElementById('surgeonMallet');
+  const surgeonThumbsUp = document.getElementById('surgeonThumbsUp');
+  const orPinGroup = document.getElementById('orPinGroup');
+  const monitorLed = document.getElementById('monitorLed');
+
+  // Layer Rad elements
+  const radTrefoil = document.getElementById('radTrefoil');
+  const radRing1 = document.getElementById('radRing1');
+  const radRing2 = document.getElementById('radRing2');
+  const doseBarFill = document.getElementById('doseBarFill');
+
+  // Layer Concept
+  const conceptHeroPin = document.getElementById('conceptHeroPin');
+
+  // Layer Split
+  const splitHole1 = document.getElementById('splitHole1');
+  const splitHole2 = document.getElementById('splitHole2');
+  const holeGlow = document.getElementById('holeGlow');
+  const fluoroPinH = document.getElementById('fluoroPinH');
+  const fluoroPinShaft = document.getElementById('fluoroPinShaft');
+  const fluoroPinTip = document.getElementById('fluoroPinTip');
+  const fluoroTipDot = document.getElementById('fluoroTipDot');
+  const fluoroPinEndOn = document.getElementById('fluoroPinEndOn');
+  const fluoroBadgeText = document.getElementById('fluoroBadgeText');
+  const fluoroBadgeBg = document.getElementById('fluoroBadgeBg');
+  const bottomPanelLabel = document.getElementById('bottomPanelLabel');
+  const crossSectionView = document.getElementById('crossSectionView');
+  const crossPinPivot = document.getElementById('crossPinPivot');
+  const crossMallet = document.getElementById('crossMallet');
+  const hammerRing = document.getElementById('hammerRing');
+  const woodpeckerView = document.getElementById('woodpeckerView');
+  const drillBitGroup = document.getElementById('drillBitGroup');
+  const drillChannel = document.getElementById('drillChannel');
+  const peckArrowDown = document.getElementById('peckArrowDown');
+  const peckArrowUp = document.getElementById('peckArrowUp');
+  const stepCalloutTitle = document.getElementById('stepCalloutTitle');
+  const stepCalloutSub = document.getElementById('stepCalloutSub');
+
+  // Controls
+  const storyBars = document.getElementById('storyBars');
+  const sceneList = document.getElementById('sceneList');
+  const scriptText = document.getElementById('scriptText');
+  const scrubber = document.getElementById('scrubber');
+  const timeCur = document.getElementById('timeCur');
+  const timeTot = document.getElementById('timeTot');
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const captureBtn = document.getElementById('captureBtn');
+  const exitCaptureBtn = document.getElementById('exitCaptureBtn');
+  const tapOverlay = document.getElementById('tapOverlay');
+  const pauseIndicator = document.getElementById('pauseIndicator');
+  const sfxBtn = document.getElementById('sfxBtn');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const brandInput = document.getElementById('brandInput');
+  const brandPill = document.getElementById('brandPill');
+  const endHeadlineInput = document.getElementById('endHeadlineInput');
+  const endCardHeadline = document.getElementById('endCardHeadline');
+
+  // Build story progress bars & clickable scene list
+  const barFills = [];
+  SCENES.forEach((sc, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'story-bar';
+    const fill = document.createElement('span');
+    bar.appendChild(fill);
+    storyBars.appendChild(bar);
+    barFills.push(fill);
+
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'scene-item';
+    item.dataset.idx = i;
+    item.innerHTML = `
+      <span class="scene-num">${i + 1}</span>
+      <span class="scene-meta">
+        <div class="scene-title">${sc.title}</div>
+        <div class="scene-desc">${sc.desc}</div>
+      </span>
+      <span class="scene-time">${fmt(sc.start)}</span>
+    `;
+    item.addEventListener('click', () => {
+      jumpTo(sc.start);
+    });
+    sceneList.appendChild(item);
+  });
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r.toString().padStart(2, '0')}`;
+  }
+
+  function clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t), 3); }
+  function easeInOut(t) {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  // === OPTIONAL WEB AUDIO SFX ===
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function beep(freq, dur = 0.08, type = 'sine', gainVal = 0.06) {
+    if (!sfxOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(gainVal, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function speakScene(sc) {
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(sc.script);
+      u.rate = Math.min(1.3, 1.02 * speed);
+      u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function stopVoice() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  // === DETERMINISTIC FRAME RENDERER ===
+  function getSceneIndex(t) {
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i].start && t < SCENES[i].end) return i;
+    }
+    return SCENES.length - 1;
+  }
+
+  function setHeader(tag, pillColor, pillBorder, tagColor, line1, line2, titleColor = '#ffffff') {
+    headerTag.textContent = tag;
+    headerPill.setAttribute('fill', pillColor);
+    headerPill.setAttribute('stroke', pillBorder);
+    headerTag.setAttribute('fill', tagColor);
+    headerTitle1.textContent = line1;
+    headerTitle2.textContent = line2;
+    headerTitle1.setAttribute('fill', titleColor);
+    headerTitle2.setAttribute('fill', titleColor === '#ffffff' ? '#e2e8f0' : titleColor);
+  }
+
+  const MISS_SPOTS = [
+    { x: 162, y: 214, rot: -28 },
+    { x: 224, y: 181, rot: 22 },
+    { x: 184, y: 196, rot: -12 },
+    { x: 138, y: 209, rot: 35 },
+    { x: 227, y: 211, rot: -40 },
+    { x: 196, y: 182, rot: 14 },
+    { x: 152, y: 182, rot: -20 },
+    { x: 211, y: 218, rot: 26 },
+    { x: 173, y: 202, rot: -8 },
+    { x: 240, y: 186, rot: 18 }
+  ];
+
+  function renderFrame(t) {
+    const idx = getSceneIndex(t);
+    const sc = SCENES[idx];
+    const p = clamp((t - sc.start) / (sc.end - sc.start));
+
+    // Update story progress bars
+    SCENES.forEach((s, i) => {
+      if (i < idx) barFills[i].style.width = '100%';
+      else if (i > idx) barFills[i].style.width = '0%';
+      else barFills[i].style.width = `${(p * 100).toFixed(1)}%`;
+    });
+
+    // Update UI side list on scene change
+    if (idx !== lastSceneIdx) {
+      lastSceneIdx = idx;
+      document.querySelectorAll('.scene-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      scriptText.textContent = sc.script;
+      if (playing) speakScene(sc);
+    }
+
+    // Hide all layers initially
+    layerOR.setAttribute('opacity', '0');
+    layerRad.setAttribute('opacity', '0');
+    layerConcept.setAttribute('opacity', '0');
+    layerSplit.setAttribute('opacity', '0');
+    endCardTag.setAttribute('opacity', '0');
+
+    // === SCENE 0: THE PROBLEM (0 - 6.5s) ===
+    if (idx === 0) {
+      stageBg.setAttribute('fill', 'url(#bgOR)');
+      orGrid.setAttribute('opacity', '0.09');
+      layerOR.setAttribute('opacity', '1');
+      orMissOverlay.setAttribute('opacity', '1');
+      orSuccessOverlay.setAttribute('opacity', '0');
+      surgeonMallet.setAttribute('opacity', '1');
+      surgeonThumbsUp.setAttribute('opacity', '0');
+      eyesOpen.setAttribute('opacity', '1');
+      eyesHappy.setAttribute('opacity', '0');
+      sweatDrop.setAttribute('opacity', p > 0.25 ? '0.9' : '0');
+      browL.setAttribute('d', 'M -15 -5 Q -9 -9 -4 -10');
+      browR.setAttribute('d', 'M 4 -10 Q 9 -9 15 -5');
+      xrayCounterCard.setAttribute('opacity', '1');
+      counterBorder.setAttribute('stroke', 'rgba(239,68,68,0.7)');
+      xrayCountSub.textContent = 'X-RAYS';
+
+      if (p < 0.35) {
+        setHeader('THE PROBLEM', 'rgba(239,68,68,0.2)', 'rgba(248,113,113,0.6)', '#fca5a5',
+          "Can't hit the centre", 'of the distal hole?');
+      } else {
+        setHeader('VERTICAL FIRST', 'rgba(239,68,68,0.25)', 'rgba(248,113,113,0.7)', '#fecaca',
+          'Standing pin hides', 'its own tip');
+      }
+
+      const stepFloat = p * MISS_SPOTS.length;
+      const shotIdx = Math.min(MISS_SPOTS.length - 1, Math.floor(stepFloat));
+      const frac = stepFloat - Math.floor(stepFloat);
+      const count = shotIdx + 1;
+      xrayCountNum.textContent = String(count);
+
+      if (count !== lastXrayStep && playing) {
+        lastXrayStep = count;
+        beep(210, 0.06, 'sawtooth', 0.035);
+      }
+
+      const spot = MISS_SPOTS[shotIdx];
+      orMissPin.setAttribute('transform', `translate(${spot.x}, ${spot.y}) rotate(${spot.rot})`);
+      orMissRing.setAttribute('cx', spot.x);
+      orMissRing.setAttribute('cy', spot.y);
+      orMissRing.setAttribute('rx', lerp(10, 20, frac));
+      orMissRing.setAttribute('ry', lerp(10, 20, frac));
+      orMissRing.setAttribute('opacity', (1 - frac * 0.7).toFixed(2));
+      orMissLabel.setAttribute('opacity', p > 0.12 ? '1' : '0');
+
+      // X-ray cone flashes on each shot
+      const flash = frac < 0.25 ? (1 - frac / 0.25) : 0;
+      orXrayCone.setAttribute('opacity', (flash * 0.95).toFixed(2));
+      monitorLed.setAttribute('fill', flash > 0.3 ? '#facc15' : '#22c55e');
+
+      // Subtle frustrated hand jitter
+      const jit = Math.sin(t * 22) * 3;
+      orPinGroup.setAttribute('transform', `translate(${10 + jit}, -8)`);
+      const headBob = Math.sin(t * 7) * 1.6;
+      surgeonHead.setAttribute('transform', `translate(0, ${headBob})`);
+      const sweatY = (t * 20) % 10;
+      sweatDrop.setAttribute('transform', `translate(0, ${sweatY})`);
+    }
+
+    // === SCENE 1: RADIATION HAZARD (6.5 - 10.5s) ===
+    else if (idx === 1) {
+      stageBg.setAttribute('fill', 'url(#bgRad)');
+      orGrid.setAttribute('opacity', '0');
+      layerRad.setAttribute('opacity', '1');
+      setHeader('RADIATION ALERT', 'rgba(0,0,0,0.35)', 'rgba(254,202,202,0.6)', '#fef08a',
+        'Every extra shot', 'adds to the dose');
+
+      const pulse = Math.sin(t * 6);
+      radTrefoil.setAttribute('transform', `translate(0, 24) scale(${1 + pulse * 0.04})`);
+      radRing1.setAttribute('r', 110 + (p * 30));
+      radRing1.setAttribute('opacity', (0.3 * (1 - p * 0.6)).toFixed(2));
+      radRing2.setAttribute('r', 142 + (p * 36));
+      radRing2.setAttribute('opacity', (0.2 * (1 - p * 0.6)).toFixed(2));
+      doseBarFill.setAttribute('width', lerp(72, 222, easeOutCubic(p)).toFixed(1));
+    }
+
+    // === SCENE 2: CORE CONCEPT TITLE CARD (10.5 - 15.5s) ===
+    else if (idx === 2) {
+      stageBg.setAttribute('fill', 'url(#bgTeal)');
+      orGrid.setAttribute('opacity', '0.05');
+      layerConcept.setAttribute('opacity', '1');
+      setHeader('THE SOLUTION', 'rgba(34,211,238,0.2)', 'rgba(34,211,238,0.6)', '#67e8f9',
+        'There is a cleaner,', 'repeatable way');
+
+      // Hero pin smoothly rotates from horizontal (0°) -> vertical-like (90°)
+      const rot = p < 0.35 ? 0 : p < 0.72 ? easeInOut((p - 0.35) / 0.37) * 90 : 90;
+      const scaleX = p < 0.35 ? 1 : p < 0.72 ? lerp(1, 0.25, easeInOut((p - 0.35) / 0.37)) : 0.25;
+      conceptHeroPin.setAttribute('transform', `rotate(${rot.toFixed(1)}) scale(${scaleX.toFixed(2)}, 1)`);
+    }
+
+    // === SCENE 3: STEP 1 — PERFECT ROUND CIRCLE (15.5 - 21.0s) ===
+    else if (idx === 3) {
+      stageBg.setAttribute('fill', 'url(#bgSplit)');
+      orGrid.setAttribute('opacity', '0.04');
+      layerSplit.setAttribute('opacity', '1');
+      crossSectionView.setAttribute('opacity', '1');
+      woodpeckerView.setAttribute('opacity', '0');
+      bottomPanelLabel.textContent = 'BONE & NAIL CROSS-SECTION';
+      setHeader('STEP 1 OF 4', 'rgba(34,211,238,0.18)', 'rgba(34,211,238,0.55)', '#67e8f9',
+        'Align C-arm for a', 'perfect round hole');
+
+      // Holes morph from distorted oval -> perfect circle!
+      const alignP = easeInOut(clamp(p / 0.65));
+      const rx = lerp(9, 18, alignP);
+      const ry = lerp(22, 18, alignP);
+      splitHole1.setAttribute('rx', rx.toFixed(1));
+      splitHole1.setAttribute('ry', ry.toFixed(1));
+      splitHole2.setAttribute('rx', rx.toFixed(1));
+      splitHole2.setAttribute('ry', ry.toFixed(1));
+
+      const locked = alignP > 0.92;
+      holeGlow.setAttribute('opacity', locked ? (0.6 + 0.4 * Math.sin(t * 8)).toFixed(2) : '0');
+      fluoroBadgeText.textContent = locked ? 'Perfect circle ✓' : 'Adjusting C-arm...';
+      fluoroBadgeBg.setAttribute('fill', locked ? 'rgba(5,150,105,0.92)' : 'rgba(15,23,42,0.82)');
+
+      fluoroPinH.setAttribute('opacity', '0');
+      fluoroPinEndOn.setAttribute('opacity', '0');
+      crossPinPivot.setAttribute('opacity', '0');
+      crossMallet.setAttribute('opacity', '0');
+      hammerRing.setAttribute('opacity', '0');
+
+      stepCalloutTitle.textContent = 'Rotate C-arm until perfectly round';
+      stepCalloutSub.textContent = 'True circle = beam goes straight through';
+    }
+
+    // === SCENE 4: STEP 2 — LAY PIN FLAT (21.0 - 27.5s) ===
+    else if (idx === 4) {
+      stageBg.setAttribute('fill', 'url(#bgSplit)');
+      orGrid.setAttribute('opacity', '0.04');
+      layerSplit.setAttribute('opacity', '1');
+      crossSectionView.setAttribute('opacity', '1');
+      woodpeckerView.setAttribute('opacity', '0');
+      bottomPanelLabel.textContent = 'BONE & NAIL CROSS-SECTION';
+      setHeader('STEP 2 OF 4', 'rgba(34,211,238,0.18)', 'rgba(34,211,238,0.55)', '#67e8f9',
+        'Lay the pin flat —', 'tip over the centre');
+
+      splitHole1.setAttribute('rx', '18'); splitHole1.setAttribute('ry', '18');
+      splitHole2.setAttribute('rx', '18'); splitHole2.setAttribute('ry', '18');
+      holeGlow.setAttribute('opacity', '0');
+
+      // Pin slides horizontally from right edge toward center of hole (x=212)
+      const slide = easeInOut(clamp(p / 0.72));
+      const tipX = lerp(269, 223, slide);
+      fluoroPinH.setAttribute('opacity', '1');
+      fluoroPinEndOn.setAttribute('opacity', '0');
+      fluoroPinShaft.setAttribute('x', tipX.toFixed(1));
+      fluoroPinShaft.setAttribute('width', '132');
+      fluoroPinTip.setAttribute('points', `${tipX.toFixed(1)},187 ${(tipX - 11).toFixed(1)},192 ${tipX.toFixed(1)},197`);
+      fluoroTipDot.setAttribute('cx', (tipX - 11).toFixed(1));
+      fluoroTipDot.setAttribute('opacity', slide > 0.75 ? '1' : '0.4');
+      const aligned = slide > 0.9;
+      fluoroBadgeText.textContent = aligned ? 'Tip centred ✓' : 'Sliding tip to centre';
+      fluoroBadgeBg.setAttribute('fill', aligned ? 'rgba(5,150,105,0.92)' : 'rgba(15,23,42,0.82)');
+
+      // Cross section: flat horizontal pin moves its tip onto x=180
+      crossPinPivot.setAttribute('opacity', '1');
+      const cx = lerp(228, 180, slide);
+      crossPinPivot.setAttribute('transform', `translate(${cx.toFixed(1)}, 382) rotate(0)`);
+      crossMallet.setAttribute('opacity', '0');
+      hammerRing.setAttribute('opacity', '0');
+
+      stepCalloutTitle.textContent = 'Only the sharp tip matters now';
+      stepCalloutSub.textContent = 'Flat pin = the tip is clearly visible';
+    }
+
+    // === SCENE 5: STEP 3 — SWING PIN VERTICAL (27.5 - 34.0s) ===
+    else if (idx === 5) {
+      stageBg.setAttribute('fill', 'url(#bgSplit)');
+      orGrid.setAttribute('opacity', '0.04');
+      layerSplit.setAttribute('opacity', '1');
+      crossSectionView.setAttribute('opacity', '1');
+      woodpeckerView.setAttribute('opacity', '0');
+      bottomPanelLabel.textContent = 'BONE & NAIL CROSS-SECTION';
+      setHeader('STEP 3 OF 4', 'rgba(16,185,129,0.2)', 'rgba(52,211,153,0.6)', '#6ee7b7',
+        'Now swing the pin', 'vertical on the mark');
+
+      splitHole1.setAttribute('rx', '18'); splitHole1.setAttribute('ry', '18');
+      splitHole2.setAttribute('rx', '18'); splitHole2.setAttribute('ry', '18');
+
+      // Rotate pin from 0° (flat right) to -90° (vertical up, aligned with X-ray beam!)
+      const rotP = easeInOut(clamp(p / 0.72));
+      const angle = lerp(0, -90, rotP);
+      crossPinPivot.setAttribute('opacity', '1');
+      crossPinPivot.setAttribute('transform', `translate(180, 382) rotate(${angle.toFixed(1)})`);
+      crossMallet.setAttribute('opacity', '0');
+      hammerRing.setAttribute('opacity', '0');
+
+      // On C-arm, pin foreshortens from horizontal shaft -> crisp end-on bullseye dot!
+      if (rotP < 0.88) {
+        fluoroPinH.setAttribute('opacity', '1');
+        fluoroPinEndOn.setAttribute('opacity', '0');
+        const w = lerp(115, 6, rotP);
+        fluoroPinShaft.setAttribute('x', '223');
+        fluoroPinShaft.setAttribute('width', w.toFixed(1));
+        fluoroPinTip.setAttribute('points', `223,187 212,192 223,197`);
+        fluoroTipDot.setAttribute('cx', '212');
+        fluoroTipDot.setAttribute('opacity', '1');
+        fluoroBadgeText.textContent = 'Pivoting vertical...';
+        fluoroBadgeBg.setAttribute('fill', 'rgba(15,23,42,0.82)');
+        holeGlow.setAttribute('opacity', '0');
+      } else {
+        fluoroPinH.setAttribute('opacity', '0');
+        fluoroPinEndOn.setAttribute('opacity', '1');
+        fluoroBadgeText.textContent = 'Pin seen end-on ✓';
+        fluoroBadgeBg.setAttribute('fill', 'rgba(5,150,105,0.92)');
+        holeGlow.setAttribute('opacity', '1');
+      }
+
+      stepCalloutTitle.textContent = 'Tip stays locked. Shaft matches beam.';
+      stepCalloutSub.textContent = 'Fully vertical = only a dot on screen';
+    }
+
+    // === SCENE 6: STEP 4 — HAMMER & WOODPECKER DRILL (34.0 - 42.0s) ===
+    else if (idx === 6) {
+      stageBg.setAttribute('fill', 'url(#bgSplit)');
+      orGrid.setAttribute('opacity', '0.04');
+      layerSplit.setAttribute('opacity', '1');
+
+      splitHole1.setAttribute('rx', '18'); splitHole1.setAttribute('ry', '18');
+      splitHole2.setAttribute('rx', '18'); splitHole2.setAttribute('ry', '18');
+      fluoroPinH.setAttribute('opacity', '0');
+      fluoroPinEndOn.setAttribute('opacity', '1');
+      holeGlow.setAttribute('opacity', '1');
+
+      if (p < 0.45) {
+        // 6a: Hammer lightly to get near-cortex purchase
+        setHeader('STEP 4 OF 4', 'rgba(245,158,11,0.2)', 'rgba(251,191,36,0.6)', '#fde68a',
+          'Hammer gently to', 'seat the near cortex');
+        bottomPanelLabel.textContent = 'SEAT PIN WITH MALLET';
+        crossSectionView.setAttribute('opacity', '1');
+        woodpeckerView.setAttribute('opacity', '0');
+        fluoroBadgeText.textContent = 'Pin seen end-on';
+        fluoroBadgeBg.setAttribute('fill', 'rgba(15,23,42,0.82)');
+
+        const subP = p / 0.45;
+        const strike = (subP * 3) % 1;
+        const beatIdx = Math.floor(subP * 3);
+        if (beatIdx !== lastHammerBeat && strike < 0.25 && playing) {
+          lastHammerBeat = beatIdx;
+          beep(140, 0.06, 'triangle', 0.08);
+        }
+        const pinDepth = lerp(382, 412, easeOutCubic(subP));
+        crossPinPivot.setAttribute('opacity', '1');
+        crossPinPivot.setAttribute('transform', `translate(180, ${pinDepth.toFixed(1)}) rotate(-90)`);
+
+        // Mallet strikes down onto top of pin
+        const malletY = lerp(242, 272, strike < 0.35 ? strike / 0.35 : 1 - (strike - 0.35) / 0.65);
+        crossMallet.setAttribute('opacity', '1');
+        crossMallet.setAttribute('transform', `translate(180, ${(pinDepth - 114 + (malletY - 242) * 0.4).toFixed(1)})`);
+        hammerRing.setAttribute('cx', '180');
+        hammerRing.setAttribute('cy', (pinDepth - 18).toFixed(1));
+        hammerRing.setAttribute('r', lerp(6, 22, strike).toFixed(1));
+        hammerRing.setAttribute('opacity', (strike > 0.25 && strike < 0.6 ? 0.9 : 0).toString());
+
+        stepCalloutTitle.textContent = 'Gentle taps anchor the pin';
+        stepCalloutSub.textContent = 'Stops the drill slipping on curved bone';
+      } else {
+        // 6b: Woodpecker drill technique
+        setHeader('STEP 4 OF 4', 'rgba(245,158,11,0.22)', 'rgba(251,191,36,0.65)', '#fde68a',
+          'Then drill using the', 'woodpecker technique');
+        bottomPanelLabel.textContent = 'DRILLING CROSS-SECTION';
+        crossSectionView.setAttribute('opacity', '0');
+        woodpeckerView.setAttribute('opacity', '1');
+        fluoroBadgeText.textContent = 'Drill seen end-on';
+        fluoroBadgeBg.setAttribute('fill', 'rgba(15,23,42,0.82)');
+
+        const dp = (p - 0.45) / 0.55; // 0..1
+        // Pecking motion: steadily advances through near cortex -> nail -> far cortex with small retractions
+        const baseDepth = lerp(374, 474, dp);
+        const peckWave = Math.sin(dp * Math.PI * 10);
+        const bitY = baseDepth - Math.max(0, peckWave) * 14;
+        drillBitGroup.setAttribute('transform', `translate(180, ${bitY.toFixed(1)})`);
+        drillChannel.setAttribute('height', Math.max(0, baseDepth - 376).toFixed(1));
+
+        peckArrowDown.setAttribute('opacity', peckWave < 0 ? '1' : '0.35');
+        peckArrowUp.setAttribute('opacity', peckWave >= 0 ? '1' : '0.35');
+
+        stepCalloutTitle.textContent = 'In, back, in — small controlled pecks';
+        stepCalloutSub.textContent = 'Feel the near cortex, then the far cortex';
+      }
+    }
+
+    // === SCENE 7: SUCCESS & CLEAN CLOSE (42.0 - 48.0s) ===
+    else {
+      stageBg.setAttribute('fill', 'url(#bgSuccess)');
+      orGrid.setAttribute('opacity', '0.07');
+      layerOR.setAttribute('opacity', '1');
+      orMissOverlay.setAttribute('opacity', '0');
+      orSuccessOverlay.setAttribute('opacity', '1');
+      surgeonMallet.setAttribute('opacity', '0');
+      surgeonThumbsUp.setAttribute('opacity', '1');
+      eyesOpen.setAttribute('opacity', '0');
+      eyesHappy.setAttribute('opacity', '1');
+      sweatDrop.setAttribute('opacity', '0');
+      browL.setAttribute('d', 'M -15 -9 Q -9 -13 -4 -9');
+      browR.setAttribute('d', 'M 4 -9 Q 9 -13 15 -9');
+      xrayCounterCard.setAttribute('opacity', '1');
+      counterBorder.setAttribute('stroke', 'rgba(16,185,129,0.75)');
+      xrayCountNum.textContent = 'Fewer'; xrayCountNum.setAttribute('font-size','21');
+      xrayCountSub.textContent = 'X-RAYS';
+      orXrayCone.setAttribute('opacity', '0');
+      monitorLed.setAttribute('fill', '#10b981');
+      orPinGroup.setAttribute('transform', 'translate(10, -8)');
+      surgeonHead.setAttribute('transform', `translate(0, ${Math.sin(t * 4) * 1.2})`);
+
+      const pulseR = 19 + Math.sin(t * 6) * 2.5;
+      orSuccessPulse.setAttribute('r', pulseR.toFixed(1));
+
+      setHeader('LOCKED & CLEAN', 'rgba(16,185,129,0.22)', 'rgba(52,211,153,0.65)', '#6ee7b7',
+        'Dead centre with', 'less radiation');
+
+      endCardTag.setAttribute('opacity', '1');
+    }
+
+    scrubber.value = t.toFixed(2);
+    timeCur.textContent = fmt(t);
+  }
+
+  // === PLAYBACK LOOP ===
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (playing) {
+      currentTime += dt * speed;
+      if (currentTime >= TOTAL) {
+        currentTime = 0;
+        lastXrayStep = 0;
+        lastHammerBeat = -1;
+      }
+      renderFrame(currentTime);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPlaying(val) {
+    playing = val;
+    playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    pauseIndicator.classList.toggle('show', !playing);
+    if (!playing) stopVoice();
+    else {
+      ensureAudio();
+      const idx = getSceneIndex(currentTime);
+      speakScene(SCENES[idx]);
+    }
+  }
+
+  function jumpTo(sec) {
+    currentTime = clamp(sec, 0, TOTAL - 0.05);
+    lastXrayStep = 0;
+    lastHammerBeat = -1;
+    lastSceneIdx = -1;
+    renderFrame(currentTime);
+  }
+
+  // === EVENT LISTENERS ===
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  tapOverlay.addEventListener('click', () => setPlaying(!playing));
+  restartBtn.addEventListener('click', () => { jumpTo(0); setPlaying(true); });
+
+  prevBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime);
+    jumpTo(SCENES[Math.max(0, idx - 1)].start);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime);
+    jumpTo(SCENES[Math.min(SCENES.length - 1, idx + 1)].start);
+  });
+
+  scrubber.addEventListener('input', (e) => {
+    currentTime = parseFloat(e.target.value);
+    renderFrame(currentTime);
+  });
+
+  captureBtn.addEventListener('click', () => document.body.classList.add('capture-mode'));
+  exitCaptureBtn.addEventListener('click', () => document.body.classList.remove('capture-mode'));
+
+  sfxBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn;
+    if (sfxOn) ensureAudio();
+    sfxBtn.classList.toggle('active', sfxOn);
+    sfxBtn.textContent = sfxOn ? '🔊 SFX On' : '🔇 SFX Off';
+    if (sfxOn) beep(520, 0.08, 'sine', 0.05);
+  });
+
+  voiceBtn.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    voiceBtn.classList.toggle('active', voiceOn);
+    voiceBtn.textContent = voiceOn ? '🗣️ Voice On' : '🗣️ Voice Off';
+    if (voiceOn && playing) speakScene(SCENES[getSceneIndex(currentTime)]);
+    else stopVoice();
+  });
+
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      speed = parseFloat(btn.dataset.speed);
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  brandInput.addEventListener('input', (e) => {
+    const v = e.target.value.trim();
+    if (v) {
+      brandPill.textContent = v;
+      brandPill.classList.remove('hidden');
+    } else {
+      brandPill.classList.add('hidden');
+    }
+  });
+
+  endHeadlineInput.addEventListener('input', (e) => {
+    const v = e.target.value.trim();
+    endCardHeadline.textContent = v || 'Flat First. Then Vertical.';
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.code === 'ArrowRight') nextBtn.click();
+    else if (e.code === 'ArrowLeft') prevBtn.click();
+    else if (e.code === 'Escape') document.body.classList.remove('capture-mode');
+  });
+
+  window.__seek = (t) => renderFrame(t);
+  // Initial render
+  timeTot.textContent = fmt(TOTAL);
+  renderFrame(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

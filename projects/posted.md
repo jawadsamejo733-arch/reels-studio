@@ -15,3 +15,5 @@
 - 2026-12-27: hand (user hand X-ray, 3 fractures + 2 CC BY cases) built, NOT posted. final/hand.mp4
 
 - 2026-12-27: locking (freehand distal locking, original diagrams) built, NOT posted. final/locking.mp4
+
+- 2026-12-27: flat-pin (user HTML explainer + Urdu voice) built, NOT posted. final/flat_pin.mp4
