@@ -1,7 +1,7 @@
 # Flat pin first, then vertical (user's HTML explainer + Urdu voice)
 
 ## Caption (Urdu)
-🎯 نشانہ بار بار خطا؟ غلطی ہاتھ کی نہیں، پن کے زاویے کی ہے! پہلے پن کو لٹائیں، پھر کھڑا کریں!
+😳 ایک سوراخ، اتنی ساری پنیں... پھر بھی نشانہ خطا! راز ہاتھ میں نہیں، پن کے زاویے میں ہے 🎯
 
 1️⃣ سی آرم گھمائیں، جب تک ہول بالکل گول نہ ہو جائے
 2️⃣ پن کو تقریباً لٹا کر نوک ہول کے عین درمیان لائیں
@@ -10,10 +10,11 @@
 
 📲 محفوظ کریں اور اپنے سرجن دوست کو بھیجیں
 💡 Idea credit: @gauravorthospine
+🖼️ ایکس رے کمپیوٹر سے بنایا گیا خاکہ ہے، کسی مریض کا نہیں
 ⚠️ صرف تعلیمی ویڈیو، تربیت یافتہ سرجنز کے لیے
 
 ## Caption (English)
-🎯 Keep missing the distal hole? It's not your hand, it's the pin's angle! Lay it flat first, then stand it up.
+😳 One hole, so many pins... and still a miss! The secret isn't your hand, it's the pin's angle 🎯
 
 1️⃣ Turn the C-arm until the hole is perfectly round
 2️⃣ Pin nearly flat, tip on the centre of the hole
@@ -22,6 +23,7 @@
 
 📲 Save it and send it to a surgeon friend
 💡 Idea credit: @gauravorthospine
+🖼️ The X-ray is a computer-made illustration, not a patient's
 ⚠️ Educational only, for trained surgeons
 
 ## Pinned comment

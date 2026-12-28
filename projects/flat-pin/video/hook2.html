@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#000}
+#w{position:absolute;inset:0;transform-origin:0 0}#w img{position:absolute;width:360px;height:640px}svg{position:absolute;inset:0;overflow:visible}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,transparent 45%,rgba(0,0,0,.8) 100%)}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,transparent 25%,rgba(255,20,45,.75) 100%);opacity:0}
+#chip{position:absolute;left:0;right:0;top:90px;display:flex;justify-content:center}
+#chip div{font-family:'Noto Nastaliq Urdu',serif;font-weight:800;direction:rtl;line-height:1.95;padding:0 18px 8px;border-radius:18px;border:3px solid #1a0508;box-shadow:0 8px 24px rgba(0,0,0,.7);white-space:nowrap}
+#h{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:600 10.5px Inter,sans-serif;color:rgba(241,241,241,.8);background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);padding:4px 12px;border-radius:99px;white-space:nowrap}
+#R{position:absolute;left:30px;top:492px;font:800 34px Inter,sans-serif;color:#eee}
+</style></head><body><div id="w"><img src="femur.jpg"><svg width="360" height="640" viewBox="0 0 360 640"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8d8d"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f3f3f3"/><stop offset="1" stop-color="#777"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a00016"/><stop offset=".4" stop-color="#ff6b7a"/><stop offset="1" stop-color="#b0001a"/></linearGradient></defs>
+<g id="hole" fill="none" stroke="#ff2a3d" style="filter:drop-shadow(0 0 4px #ff2a3d)"><circle cx="182" cy="454.4" r="11.6" stroke-width="2.2"/><circle id="ring" cx="182" cy="454.4" r="15" stroke-width="1.2"/></g>
+<g id="pins"></g></svg></div><div id="vig"></div><div id="red"></div><div id="R">R</div><div id="chip"><div id="c"></div></div><div id="h">@jawadsamejo · Illustration, educational only</div><script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*(3-2*x)},bk=x=>{x=cl(x);return 1+2.9*(x-1)**3+1.9*(x-1)**2},L=(a,b,u)=>a+(b-a)*u;
+const HX=182,HY=454.4;
+// [direction the pin comes from (deg, 0=up), tip distance from hole centre, sideways miss, impact time]
+const P=[[-52,27,5,-9],[38,30,-7,-9],[118,25,6,-9],[-128,31,-4,-9],[74,22,8,-9],[-18,40,9,-9],[158,34,-6,-9],[-88,24,-7,.1],[14,24,-9,.38],[96,40,-9,.68],[-150,42,8,.98],[-68,44,-10,1.26],[52,46,10,1.5],[136,46,10,1.74]];
+const pin=(id,L=330)=>`<g id="${id}"><rect x="-3.1" y="${-L}" width="6.2" height="${L-9}" fill="url(#st)" stroke="#000" stroke-width="1"/><path d="M-3.1-9.5H3.1L0 0Z" fill="#fff" stroke="#000" stroke-width=".8"/><g id="${id}r"><rect x="-3.1" y="${-L}" width="6.2" height="${L-9}" fill="url(#rd)"/><path d="M-3.1-9.5H3.1L0 0Z" fill="#ff4a5c"/></g></g>`;
+$('pins').innerHTML=P.map((_,i)=>pin('p'+i)).join('')+pin('q');
+const C=[[0,1.95,'ایک سوراخ، اتنی پنیں؟! 😳',27,'#ffb53a','#1a0508'],[1.95,3.65,'پھر بھی نشانہ خطا! 😬',32,'#ff2a3d','#fff'],[3.65,4.85,'راز ہاتھ میں نہیں...',32,'#ffffff','#1a0508'],[4.85,9,'پن کے زاویے میں ہے! 🎯',28,'#ffb53a','#1a0508']];
+window.__seek=t=>{let sh=0;
+ P.forEach((p,i)=>{const d=t-p[3],a=p[0]*Math.PI/180;const out=3.7+.02*i,o=cl((t-out)/.35);
+  let r=p[1]+(d<0?320*cl(-d/.16):0)+460*o*o;const tx=HX+r*Math.sin(a)+p[2]*Math.cos(a),ty=HY-r*Math.cos(a)+p[2]*Math.sin(a);
+  const w=d>0?5*Math.exp(-d*9)*Math.sin(d*60):0;if(d>=0)sh+=5*Math.exp(-d*12);
+  $('p'+i).setAttribute('transform',`translate(${tx},${ty}) rotate(${p[0]+w})`);$('p'+i).setAttribute('opacity',(d<-.16||o>=1)?0:1);
+  let red=d>=0?Math.exp(-d*2.6):1;if(t>2.7&&t<3.75)red=Math.max(red,.85*io((t-2.7)/.12));$('p'+i+'r').setAttribute('opacity',red);});
+ const u=io((t-4.55)/.95),qa=80*Math.PI/180,qr=L(230,0,u)+(t>5.5?0:0);
+ $('q').setAttribute('opacity',t>4.5?1:0);$('q').setAttribute('transform',`translate(${HX+qr*Math.sin(qa)},${HY-qr*Math.cos(qa)}) rotate(80)`);$('qr').setAttribute('opacity',0);
+ const lk=cl((t-5.5)/.12);const mp=t>2.7&&t<3.7?1:0;
+ $('ring').setAttribute('r',lk?14+((t*26)%13):14+2.5*Math.sin(t*8));$('ring').setAttribute('opacity',lk?1-((t*26)%13)/16:.8);
+ $('red').style.opacity=mp?.9*Math.exp(-(t-2.7)*2.2):.22*cl(sh/5);
+ let z=L(1.32,2.15,io(t/2.3))+.12*Math.max(0,t-2.3)*(t<3.7?1:0);if(t>=3.7)z=L(2.318,1.75,io((t-3.7)/.7))+.55*io((t-4.5)/1.1);
+ if(mp)z+=.18*Math.exp(-(t-2.7)*9);z*=1+11*Math.pow(cl((t-6.12)/.48),2.6);
+ const cx=L(182,HX,io(t/2.3)),cy=L(405,HY-6,io(t/2.3)),sy=335;
+ $('w').style.transform=`translate(${180-cx*z+sh*Math.sin(t*90)}px,${sy-(t>6.12?L(cy,HY,cl((t-6.12)/.2)):cy)*z+sh*Math.cos(t*77)}px) scale(${z})`;
+ $('R').style.opacity=.9*(1-cl((t-6.1)/.2));
+ const c=C.find(c=>t<c[1]),e=$('c');e.textContent=c[2];e.style.cssText=`font-size:${c[3]}px;background:${c[4]};color:${c[5]};transform:scale(${c[0]?.6+.4*bk((t-c[0])/.22):1})`;};
+</script></body></html>

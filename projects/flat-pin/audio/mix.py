@@ -2,7 +2,7 @@
 Usage: python3 mix.py -> mix.wav (48 kHz stereo, 73.0 s, -14 LUFS) + stems."""
 import subprocess, numpy as np
 from scipy.io import wavfile
-SR, DUR = 48000, 64.0
+SR, DUR = 48000, 65.2
 N = int(SR * DUR); D = "/home/user/reels-studio/projects/flat-pin"; A = "/home/user/reels-studio/assets"
 def load(path):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
@@ -24,15 +24,15 @@ sfx = np.zeros((N, 2))
 def ev(n, at, gdb, maxlen=None):
     x = S(n); x = x[:int(maxlen * SR)] if maxlen else x; x = x / (np.sqrt(np.mean(x ** 2)) * 8 + 1e-9); add(sfx, x, at, db(gdb))
 MISS = [np.interp(0.65 * k, [0, 2.28, 6.5], [0, 2.5, 9.3]) for k in range(10)]  # each on-screen miss
-SHIFT = 2.8  # new 5.4 s hook replaces the first 2.6 s
+SHIFT = 4.0  # new 6.6 s hook replaces the first 2.6 s
 for at in MISS[3:]: ev("blip", at + SHIFT, -15)
 for at in [9.3, 14.35, 18.5, 23.75, 30.55, 41.2, 47.0, 53.75]: ev("whoosh", at + SHIFT - 0.1, -14)
 for at in [22.4, 29.2, 38.6, 53.85]: ev("ding", at + SHIFT, -9)   # circle, tip centred, end-on dot, success
 for at in [41.88, 43.81, 45.74]: ev("click", at + SHIFT, -8)      # mallet strikes
 ev("boom", 9.3 + SHIFT, -12)
-# hook: three slams, angle swing, lock
-for at in [0.35, 1.05, 1.65]: ev("boom", at, -7, 0.6); ev("crack", at, -12)
-ev("whoosh", 3.8, -9); ev("ding", 4.72, -4); ev("whoosh", 5.3, -12)
+# hook: pins slamming in, all miss, fly out, one lands
+for at in [0.1, 0.38, 0.68, 0.98, 1.26, 1.5, 1.74]: ev("crack", at, -10, 0.35); ev("click", at, -8)
+ev("boom", 2.72, -4); ev("whoosh", 3.65, -6); ev("whoosh", 4.6, -12); ev("ding", 5.5, -4); ev("whoosh", 6.15, -6)
 sfx = np.clip(sfx, -1.5, 1.5)
 mix = voice * db(6) + music + sfx * db(-7)  # louder voice (user asked)
 mix /= max(1.0, np.abs(mix).max() / db(-1))
