@@ -1,0 +1,320 @@
+1
+00:00:00,350 --> 00:00:04,160
+Welcome to this detailed walkthrough of Proximal Femoral Nail surgery.
+
+2
+00:00:04,570 --> 00:00:07,440
+Start with preoperative AP and lateral templating:
+
+3
+00:00:07,770 --> 00:00:11,440
+identify whether the fracture is an unstable intertrochanteric or
+
+4
+00:00:11,700 --> 00:00:15,210
+subtrochanteric pattern, confirm your neck-shaft angle, typically
+
+5
+00:00:15,230 --> 00:00:19,530
+130 degrees, and estimate canal diameter and nail length before
+
+6
+00:00:19,550 --> 00:00:21,060
+entering the operating room.
+
+7
+00:00:22,050 --> 00:00:25,300
+Position the patient supine on a fracture traction table with a
+
+8
+00:00:25,400 --> 00:00:28,490
+well-padded perineal post to protect the pudendal nerve.
+
+9
+00:00:28,510 --> 00:00:32,990
+Place the injured foot in boot traction with mild adduction to open
+
+10
+00:00:33,010 --> 00:00:34,920
+space around the greater trochanter.
+
+11
+00:00:35,190 --> 00:00:38,890
+Keep the contralateral leg in a well-leg holder so the C-arm can
+
+12
+00:00:38,910 --> 00:00:41,680
+smoothly sweep between AP and lateral views.
+
+13
+00:00:42,730 --> 00:00:46,820
+Before making any incision, achieve an anatomical closed reduction.
+
+14
+00:00:47,110 --> 00:00:50,870
+Apply gentle longitudinal traction and ten to fifteen degrees of
+
+15
+00:00:50,890 --> 00:00:54,370
+internal rotation to correct shortening and external rotation.
+
+16
+00:00:54,390 --> 00:00:59,750
+On the AP view, confirm smooth medial calcar continuity with slight
+
+17
+00:00:59,770 --> 00:01:03,180
+valgus or neutral alignment, never accept varus.
+
+18
+00:01:03,590 --> 00:01:06,880
+Check the lateral view to ensure there is no posterior sag.
+
+19
+00:01:07,990 --> 00:01:11,470
+With the reduction confirmed, mark the tip of the greater trochanter
+
+20
+00:01:11,490 --> 00:01:14,310
+and extend the femoral shaft line proximally.
+
+21
+00:01:14,670 --> 00:01:18,330
+Make a three to five centimeter longitudinal skin incision two to
+
+22
+00:01:18,350 --> 00:01:20,910
+four centimeters proximal to the trochanteric tip.
+
+23
+00:01:20,930 --> 00:01:25,690
+Divide the fascia and split the gluteus maximus fibers inline to
+
+24
+00:01:25,710 --> 00:01:27,380
+preserve the hip abductors.
+
+25
+00:01:27,510 --> 00:01:31,280
+Now define the critical entry point under fluoroscopy.
+
+26
+00:01:31,690 --> 00:01:36,110
+For a trochanteric-entry PFN, enter at the tip of the greater trochanter,
+
+27
+00:01:36,130 --> 00:01:39,580
+or just slightly medial, never on the lateral slope,
+
+28
+00:01:39,970 --> 00:01:41,960
+which forces the fracture into varus.
+
+29
+00:01:42,410 --> 00:01:45,090
+Confirm on the lateral view that you are centered with the shaft
+
+30
+00:01:45,110 --> 00:01:48,030
+axis, open the cortex with a curved awl,
+
+31
+00:01:48,050 --> 00:01:50,350
+and pass the guide wire down the medullary canal.
+
+32
+00:01:50,370 --> 00:01:55,230
+Slide the soft-tissue protection sleeve cleanly over the guide wire
+
+33
+00:01:55,250 --> 00:01:57,900
+until it rests flush on the greater trochanter,
+
+34
+00:01:58,210 --> 00:02:01,640
+this shields the gluteus medius tendon and abductor musculature.
+
+35
+00:02:02,210 --> 00:02:05,590
+Ream the proximal femur to approximately seven to eight centimeters
+
+36
+00:02:05,610 --> 00:02:10,010
+using the seventeen millimeter proximal reamer while an assistant
+
+37
+00:02:10,030 --> 00:02:11,320
+steadies the reduction.
+
+38
+00:02:11,450 --> 00:02:15,850
+Double-check outside the patient that the nail is tightly bolted
+
+39
+00:02:15,870 --> 00:02:19,650
+to the carbon-fiber aiming jig and that the guide sleeves line up
+
+40
+00:02:19,670 --> 00:02:20,530
+with the nail holes.
+
+41
+00:02:20,550 --> 00:02:24,340
+Insert the nail manually with gentle oscillating pushes,
+
+42
+00:02:24,650 --> 00:02:27,730
+do not hammer forcefully, as that risks blowing out the lateral
+
+43
+00:02:27,750 --> 00:02:28,340
+wall.
+
+44
+00:02:28,630 --> 00:02:32,210
+On the lateral view, dial in ten to fifteen degrees of anteversion
+
+45
+00:02:32,230 --> 00:02:33,920
+aligned with the femoral neck.
+
+46
+00:02:34,890 --> 00:02:38,150
+Make a lateral stab incision through the jig sleeve and seat the
+
+47
+00:02:38,170 --> 00:02:40,700
+tissue protector straight against the lateral cortex.
+
+48
+00:02:41,290 --> 00:02:44,370
+Advance the head-neck guide wire up to five millimeters from the
+
+49
+00:02:44,390 --> 00:02:45,480
+subchondral bone.
+
+50
+00:02:45,850 --> 00:02:49,750
+On the AP view, aim central or slightly inferior; on the lateral
+
+51
+00:02:49,770 --> 00:02:51,220
+view, aim dead center.
+
+52
+00:02:51,570 --> 00:02:55,210
+Confirm the combined Tip-Apex Distance is strictly under twenty-five
+
+53
+00:02:55,230 --> 00:02:55,780
+millimeters.
+
+54
+00:02:57,030 --> 00:03:00,830
+With the guide wire verified, place the superior six point four
+
+55
+00:03:00,850 --> 00:03:05,190
+millimeter antirotation pin first to lock rotational control of
+
+56
+00:03:05,210 --> 00:03:06,120
+the femoral head.
+
+57
+00:03:06,430 --> 00:03:10,160
+Measure the inferior lag screw length off the guide wire ruler,
+
+58
+00:03:10,510 --> 00:03:13,730
+ream with the stepped reamer, and advance the eleven millimeter
+
+59
+00:03:13,750 --> 00:03:14,620
+lag screw.
+
+60
+00:03:14,950 --> 00:03:18,710
+Release longitudinal traction briefly while performing final compression
+
+61
+00:03:18,730 --> 00:03:20,860
+so the fracture gap closes tightly.
+
+62
+00:03:21,970 --> 00:03:23,840
+Next, perform distal locking.
+
+63
+00:03:24,290 --> 00:03:28,070
+For a standard short PFN, place the locking bolt directly through
+
+64
+00:03:28,090 --> 00:03:29,750
+the distal hole of the aiming jig,
+
+65
+00:03:29,770 --> 00:03:33,550
+using a woodpecker drilling technique to feel both near and far
+
+66
+00:03:33,570 --> 00:03:34,200
+cortices.
+
+67
+00:03:34,770 --> 00:03:38,500
+For long nails, switch to freehand perfect-circle locking.
+
+68
+00:03:38,910 --> 00:03:42,130
+Select static locking for axial and rotational control,
+
+69
+00:03:42,150 --> 00:03:45,290
+or dynamic when controlled impaction is desired.
+
+70
+00:03:45,310 --> 00:03:50,610
+Remove the aiming jig and optionally seat a proximal end cap to
+
+71
+00:03:50,630 --> 00:03:53,100
+prevent bony ingrowth into the nail threads.
+
+72
+00:03:53,510 --> 00:03:58,120
+Perform a final pair of AP and lateral fluoroscopy shots confirming
+
+73
+00:03:58,240 --> 00:04:01,930
+neutral-to-valgus alignment, intact screw threads without joint
+
+74
+00:04:01,950 --> 00:04:04,680
+cutout, and bicortical distal locking.
+
+75
+00:04:05,130 --> 00:04:09,040
+Irrigate thoroughly and close fascia and skin in clean layers.
+
+76
+00:04:10,250 --> 00:04:14,010
+To recap the five golden rules of Proximal Femoral Nail surgery:
+
+77
+00:04:14,030 --> 00:04:18,590
+reduce anatomically before starting, enter at or slightly medial
+
+78
+00:04:18,610 --> 00:04:22,570
+to the trochanteric tip, keep Tip-Apex Distance under twenty-five
+
+79
+00:04:22,590 --> 00:04:27,180
+millimeters, release traction to compress cleanly, and verify bicortical
+
+80
+00:04:27,230 --> 00:04:28,940
+distal locking on both views.
+

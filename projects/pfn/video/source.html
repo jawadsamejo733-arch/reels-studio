@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proximal Femoral Nail (PFN) Surgery — Detailed 5:30 Animated Explainer</title>
+<style>
+  :root {
+    --bg: #070e1b;
+    --panel: #0f1a2e;
+    --panel-2: #14223b;
+    --border: #1f3152;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background:
+      radial-gradient(1100px 600px at 10% 0%, #102442 0%, transparent 60%),
+      radial-gradient(900px 600px at 95% 100%, #092c34 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Left main video column */
+  .video-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .top-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-live {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: var(--cyan);
+  }
+  .top-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .runtime-pill {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 16:9 Cinema Stage */
+  .stage-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #081220;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(148, 163, 184, 0.2);
+    user-select: none;
+  }
+  .stage-box svg#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .progress-segments {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .seg {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .seg > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    border-radius: 99px;
+  }
+
+  .tap-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pause-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: rgba(8, 18, 32, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.86);
+    transition: opacity 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .pause-badge.show { opacity: 1; transform: scale(1); }
+
+  .watermark {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    z-index: 8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(241, 245, 249, 0.78);
+    background: rgba(8, 18, 32, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+  }
+  .watermark.hidden { display: none; }
+
+  /* Transport Bar */
+  .controls {
+    background: rgba(15, 26, 46, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"].scrubber {
+    flex: 1;
+    accent-color: var(--cyan);
+    height: 6px;
+    cursor: pointer;
+  }
+  .btn-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  button.btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button.btn:hover { background: #1c2f52; border-color: #324f82; }
+  button.btn.primary {
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+    border-color: transparent;
+    color: #fff;
+    padding: 7px 16px;
+  }
+  button.btn.primary:hover { background: linear-gradient(135deg, #22d3ee, #0284c7); }
+  button.btn.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.12);
+  }
+  .speed-seg {
+    display: inline-flex;
+    background: #0a1426;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .speed-seg button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .speed-seg button.active {
+    background: #1e3357;
+    color: #fff;
+  }
+
+  /* Active Narration Script Box */
+  .narration-card {
+    background: rgba(15, 26, 46, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+  }
+  .narr-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+  .narr-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .narr-chapter {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .narr-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  /* Right Side Chapters & Customization Drawer */
+  .sidebar {
+    background: rgba(15, 26, 46, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100vh - 30px);
+    position: sticky;
+    top: 14px;
+  }
+  .side-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    padding-right: 4px;
+    flex: 1;
+  }
+  .ch-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(9, 17, 32, 0.65);
+    border: 1px solid transparent;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+    width: 100%;
+  }
+  .ch-item:hover { background: rgba(24, 40, 68, 0.72); }
+  .ch-item.active {
+    background: rgba(34, 211, 238, 0.12);
+    border-color: rgba(34, 211, 238, 0.55);
+  }
+  .ch-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ch-item.active .ch-num { background: var(--cyan); color: #06283d; }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ch-sub {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ch-time {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .custom-brand {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .custom-brand label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .custom-brand input {
+    background: #091324;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+  }
+  .custom-brand input:focus { border-color: var(--cyan); }
+
+  /* Clean View / Screen Recording Mode */
+  body.clean-mode .app {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 0;
+    height: 100vh;
+    align-items: center;
+  }
+  body.clean-mode .top-meta,
+  body.clean-mode .controls,
+  body.clean-mode .narration-card,
+  body.clean-mode .sidebar { display: none; }
+  body.clean-mode .stage-box {
+    border-radius: 0;
+    max-height: 100vh;
+    margin: 0 auto;
+    box-shadow: none;
+  }
+  .exit-clean {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 60;
+    background: rgba(8, 18, 32, 0.78);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  body.clean-mode .exit-clean { display: inline-flex; }
+
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .chapter-list { max-height: 290px; }
+  }
+
+  .ch-toast {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translate(-50%, -14px);
+    background: rgba(8, 22, 42, 0.92);
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .ch-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .xray-flash-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 99px;
+    background: #10b981;
+    margin-right: 5px;
+    box-shadow: 0 0 8px #10b981;
+  }
+  .shortcut-hint {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 2px;
+  }
+  .shortcut-hint kbd {
+    background: #0a1426;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<button class="exit-clean" id="exitCleanBtn" type="button">✕ Exit Clean View</button>
+
+<div class="app">
+  <!-- LEFT MAIN COLUMN -->
+  <div class="video-col">
+    <div class="top-meta">
+      <div class="top-title">
+        <span class="badge-live">12 Chapters · 5:30</span>
+        <h1>Proximal Femoral Nail (PFN) Surgery</h1>
+      </div>
+      <span class="runtime-pill">Interactive Animated Surgical Guide</span>
+    </div>
+
+    <!-- 16:9 STAGE (960x540 internal SVG coordinate space) -->
+    <div class="stage-box" id="stageBox">
+      <div class="progress-segments" id="progressSegs"></div>
+      <div class="tap-layer" id="tapLayer" title="Click to play/pause">
+        <div class="pause-badge" id="pauseBadge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="ch-toast" id="chToast"><span class="xray-flash-dot"></span><span id="chToastText">Chapter 1</span></div>
+      <div class="watermark" id="watermark">Core Surgical Series</div>
+
+      <svg id="stage" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#071324"/>
+            <stop offset="55%" stop-color="#0c2038"/>
+            <stop offset="100%" stop-color="#071829"/>
+          </linearGradient>
+          <radialGradient id="topGlow" cx="35%" cy="15%" r="65%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e7d3b0"/>
+            <stop offset="50%" stop-color="#f5e7cb"/>
+            <stop offset="100%" stop-color="#d2b488"/>
+          </linearGradient>
+          <linearGradient id="boneDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9b7250"/>
+            <stop offset="100%" stop-color="#69452d"/>
+          </linearGradient>
+          <linearGradient id="titanium" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="32%" stop-color="#cbd5e1"/>
+            <stop offset="68%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="45%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="fluoroBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="50%" stop-color="#b4beca"/>
+            <stop offset="100%" stop-color="#8d99a6"/>
+          </linearGradient>
+          <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c7a4"/>
+            <stop offset="100%" stop-color="#c98e68"/>
+          </linearGradient>
+          <linearGradient id="drapeBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#172554"/>
+          </linearGradient>
+          <linearGradient id="scrubTeal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+          <linearGradient id="xrayCone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="carbonJig" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="50%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.38"/>
+          </filter>
+          <clipPath id="clipRightFluoro">
+            <rect x="614" y="122" width="312" height="236" rx="14"/>
+          </clipPath>
+          <clipPath id="clipLatFluoro">
+            <rect x="614" y="376" width="312" height="92" rx="12"/>
+          </clipPath>
+        
+          <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="1" fill="#0f172a" opacity="0.1"/>
+          </pattern>
+          <radialGradient id="fluoroVig" cx="50%" cy="50%" r="65%">
+            <stop offset="65%" stop-color="#0f172a" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.28"/>
+          </radialGradient>
+          <linearGradient id="sweepGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#10b981" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+
+          <radialGradient id="headSphere" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#fff8ea"/>
+            <stop offset="48%" stop-color="#f0d9b5"/>
+            <stop offset="82%" stop-color="#d4b07e"/>
+            <stop offset="100%" stop-color="#b48c58"/>
+          </radialGradient>
+          <linearGradient id="shaftSculpt" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b89262"/>
+            <stop offset="12%" stop-color="#f7ead2"/>
+            <stop offset="28%" stop-color="#edd6b0"/>
+            <stop offset="50%" stop-color="#d9ba8c"/>
+            <stop offset="76%" stop-color="#f2e1c4"/>
+            <stop offset="92%" stop-color="#cfa977"/>
+            <stop offset="100%" stop-color="#9e784c"/>
+          </linearGradient>
+          <linearGradient id="canalGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6b4429" stop-opacity="0.45"/>
+            <stop offset="50%" stop-color="#8c5c39" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#5d381e" stop-opacity="0.48"/>
+          </linearGradient>
+</defs>
+
+        <!-- Background & Subtle Grid -->
+        <rect x="0" y="0" width="960" height="540" fill="url(#bgMain)"/>
+        <rect x="0" y="0" width="960" height="540" fill="url(#topGlow)"/>
+        <g opacity="0.055" stroke="#7dd3fc" stroke-width="1">
+          <line x1="0" y1="90" x2="960" y2="90"/>
+          <line x1="0" y1="180" x2="960" y2="180"/>
+          <line x1="0" y1="270" x2="960" y2="270"/>
+          <line x1="0" y1="360" x2="960" y2="360"/>
+          <line x1="0" y1="450" x2="960" y2="450"/>
+          <line x1="160" y1="0" x2="160" y2="540"/>
+          <line x1="320" y1="0" x2="320" y2="540"/>
+          <line x1="480" y1="0" x2="480" y2="540"/>
+          <line x1="640" y1="0" x2="640" y2="540"/>
+          <line x1="800" y1="0" x2="800" y2="540"/>
+        </g>
+
+        <!-- TOP HEADER BAR -->
+        <g id="hdr">
+          <rect id="hdrPill" x="30" y="24" width="138" height="24" rx="12" fill="rgba(34,211,238,0.16)" stroke="rgba(34,211,238,0.55)" stroke-width="1"/>
+          <text id="hdrTag" x="99" y="40" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="800" letter-spacing="1">CHAPTER 1 / 12</text>
+          <text id="hdrTitle" x="182" y="43" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="-0.2">Indications &amp; Pre-Op Planning</text>
+          <text id="hdrSub" x="30" y="72" fill="#94a3b8" font-size="13.5" font-weight="500">Unstable intertrochanteric &amp; subtrochanteric femur fractures (AO 31-A2 / A3)</text>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- SCENE GROUP 1: MAIN FEMUR + PFN ANATOMICAL WORKSPACE (Ch 1,3,5-11) -->
+        <!-- Left canvas panel x:30..588, y:92..474                        -->
+        <!-- ============================================================= -->
+        <g id="layerMainSurg">
+          <!-- Main anatomical frame -->
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(10,22,40,0.72)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" filter="url(#shadow)"/>
+          <text x="48" y="114" fill="#7dd3fc" font-size="10.5" font-weight="800" letter-spacing="0.8" id="leftPanelLabel">PROXIMAL FEMUR — ANTEROPOSTERIOR (AP) VIEW</text>
+
+          <!-- Soft-tissue subtle envelope -->
+          <path id="softEnvelope" d="M 150 96 C 142 180 120 265 130 470 L 385 470 C 392 310 385 180 370 96 Z"
+                fill="rgba(240,199,164,0.06)" stroke="rgba(240,199,164,0.16)" stroke-width="1.2" stroke-dasharray="5,5"/>
+
+          <!-- Skin Incision Overlay (Ch 4 & visible subtly after) -->
+          <g id="incisionOverlay" opacity="0">
+            <line x1="252" y1="108" x2="252" y2="162" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="252" y1="108" x2="252" y2="162" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <rect x="306" y="112" width="176" height="44" rx="10" fill="rgba(15,23,42,0.9)" stroke="#f43f5e" stroke-width="1.2"/>
+            <text x="394" y="131" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700">3–5 cm INCISION</text>
+            <text x="394" y="147" text-anchor="middle" fill="#e2e8f0" font-size="10.5">2–4 cm proximal to GT tip</text>
+            <line x1="306" y1="134" x2="258" y2="134" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
+          </g>
+
+          <!-- Femur Group (sculpted textbook anatomical proximal femur) -->
+          <g id="femurAssembly">
+            <!-- Proximal Head + Concave Neck + Sculpted Greater Trochanter -->
+            <g id="proxFragment" transform="translate(0, 0) rotate(0, 260, 260)">
+              <!-- Continuous organic contour: GT crest -> fossa -> concave neck -> spherical head -> calcar arch -->
+              <path d="M 218 274
+                       C 212 246 206 218 214 198
+                       C 221 182 244 176 258 186
+                       C 268 193 274 202 284 202
+                       C 306 202 328 194 346 182
+                       C 356 164 374 155 394 157
+                       C 420 160 436 183 433 209
+                       C 430 236 408 254 382 252
+                       C 368 251 356 244 348 238
+                       C 332 246 312 258 302 288
+                       L 218 274 Z"
+                    fill="url(#shaftSculpt)" stroke="#9e784c" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Spherical femoral head 3D shading -->
+              <circle cx="388" cy="204" r="46" fill="url(#headSphere)" stroke="#9e784c" stroke-width="1.6"/>
+              <!-- Hyaline articular cartilage glossy crescent -->
+              <path d="M 358 168 A 46 46 0 0 1 431 214 A 49 49 0 0 0 364 166 Z"
+                    fill="#e0f2fe" opacity="0.52"/>
+              <path d="M 352 178 A 42 42 0 0 1 424 196"
+                    fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+              <!-- Fovea capitis dimple (ligamentum teres attachment) -->
+              <ellipse cx="425" cy="196" rx="4.5" ry="6.5" transform="rotate(-18, 425, 196)"
+                       fill="#b08452" opacity="0.55"/>
+              <!-- Subchondral zone subtle arc -->
+              <circle cx="388" cy="204" r="39" fill="none" stroke="#c29a68" stroke-width="1" stroke-dasharray="3,4" opacity="0.45"/>
+
+              <!-- Sculpted Greater Trochanter ridge & shading -->
+              <path d="M 221 200 C 228 186 246 183 257 194 C 266 203 262 222 252 240"
+                    fill="none" stroke="#fff7e6" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+              <path d="M 218 214 Q 236 226 246 256"
+                    fill="none" stroke="#b58957" stroke-width="1.6" opacity="0.38"/>
+
+              <!-- Primary compressive & tensile trabecular bone arcs (cancellous pattern!) -->
+              <g stroke="#a07446" fill="none" stroke-linecap="round" opacity="0.28">
+                <path d="M 392 168 C 358 192 324 226 298 280" stroke-width="1.2"/>
+                <path d="M 402 174 C 368 198 334 232 302 284" stroke-width="1.1"/>
+                <path d="M 412 182 C 378 206 342 238 304 286" stroke-width="1"/>
+                <path d="M 382 164 C 344 176 300 198 262 246" stroke-width="1.1"/>
+                <path d="M 398 212 C 362 198 310 194 248 216" stroke-width="1"/>
+                <path d="M 392 224 C 354 210 302 208 242 232" stroke-width="1"/>
+              </g>
+
+              <!-- Medial calcar femorale reinforced ivory arch -->
+              <path d="M 350 236 C 328 248 310 264 298 288"
+                    fill="none" stroke="#fff5df" stroke-width="3.8" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 350 237 C 328 249 310 265 298 289"
+                    fill="none" stroke="#8f6538" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+
+              <!-- Intertrochanteric ridge contour line -->
+              <path d="M 244 202 Q 268 238 296 286"
+                    fill="none" stroke="#b58b59" stroke-width="1.4" stroke-dasharray="4,3" opacity="0.45"/>
+            </g>
+
+            <!-- Distal Femoral Shaft Fragment (flared metaphysis + thick cortex + lesser trochanter) -->
+            <g id="distalShaft">
+              <!-- Outer shaft with smooth organic taper and rounded lesser trochanter boss -->
+              <path d="M 218 268
+                       L 216 294
+                       C 218 332 224 385 224 470
+                       L 292 470
+                       C 292 390 296 348 302 322
+                       C 312 319 322 312 320 300
+                       C 318 290 306 286 298 282
+                       L 218 268 Z"
+                    fill="url(#shaftSculpt)" stroke="#9e784c" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Medullary Canal (translucent realistic inner cavity) -->
+              <path d="M 236 272
+                       L 234 316
+                       C 235 360 238 408 238 470
+                       L 278 470
+                       C 278 408 281 360 282 316
+                       L 280 282 Z"
+                    fill="url(#canalGrad)"/>
+
+              <!-- Thick ivory medial & lateral cortical walls -->
+              <path d="M 222 274 L 222 294 C 224 334 230 388 230 468"
+                    fill="none" stroke="#fff7e6" stroke-width="5.5" opacity="0.52"/>
+              <path d="M 294 292 C 292 346 286 392 286 468"
+                    fill="none" stroke="#fff7e6" stroke-width="4.5" opacity="0.4"/>
+              <!-- Lesser trochanter specular rounding -->
+              <ellipse cx="309" cy="303" rx="8" ry="6" transform="rotate(-14, 309, 303)"
+                       fill="#fff3da" opacity="0.55"/>
+            </g>
+
+            <!-- Intertrochanteric Fracture Line (crisp oblique jagged line) -->
+            <path id="fractureLine" d="M 215 266 L 236 274 L 254 270 L 274 282 L 298 286"
+                  fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Subtrochanteric dashed variant (Ch 1) -->
+            <path id="subtrochLine" d="M 220 340 L 246 346 L 272 336 L 296 348"
+                  fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5,4" opacity="0"/>
+          </g>
+
+          <!-- CCD 130° Angle Overlay (Ch 1) -->
+          <g id="ccdOverlay" opacity="0">
+            <line x1="258" y1="180" x2="258" y2="410" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="258" y1="258" x2="404" y2="196" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6,4"/>
+            <path d="M 258 294 A 36 36 0 0 0 288 245" fill="none" stroke="#facc15" stroke-width="2.5"/>
+            <rect x="318" y="276" width="112" height="24" rx="8" fill="rgba(15,23,42,0.9)" stroke="#facc15" stroke-width="1"/>
+            <text x="374" y="292" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">CCD ≈ 130°</text>
+          </g>
+
+          <!-- Entry Point Target & Awl / Guide Wire (Ch 5) -->
+          <g id="entryGroup" opacity="0">
+            <!-- Ideal entry dot (tip/slightly medial GT) -->
+            <circle cx="249" cy="192" r="10" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2.2" id="entryRing"/>
+            <circle cx="249" cy="192" r="3.5" fill="#10b981"/>
+            <!-- Wrong lateral dot warning -->
+            <g id="wrongEntryDot">
+              <circle cx="222" cy="198" r="7" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="1.8"/>
+              <text x="222" y="201" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="900">✕</text>
+            </g>
+            <!-- Callout -->
+            <rect x="46" y="156" width="150" height="44" rx="10" fill="rgba(15,23,42,0.9)" stroke="#ef4444" stroke-width="1"/>
+            <text x="121" y="174" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="800">AVOID TOO LATERAL</text>
+            <text x="121" y="190" text-anchor="middle" fill="#cbd5e1" font-size="10">Causes varus malalignment</text>
+            <!-- Entry Guide Wire sliding in -->
+            <g id="entryWire" transform="translate(249, 100)">
+              <rect x="-2.5" y="0" width="5" height="220" rx="2" fill="url(#steel)"/>
+              <polygon points="-2.5,220 2.5,220 0,228" fill="#ffffff"/>
+            </g>
+          </g>
+
+          <!-- Soft-Tissue Protection Sleeve + 17mm Proximal Reamer (Ch 6) -->
+          <g id="reamerGroup" opacity="0">
+            <!-- Protective outer sleeve -->
+            <rect x="234" y="102" width="32" height="94" rx="4" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="224" y="96" width="52" height="10" rx="3" fill="#0284c7"/>
+            <!-- 17mm Fluted Reamer -->
+            <g id="reamerBit" transform="translate(250, 128)">
+              <rect x="-11" y="0" width="22" height="96" rx="3" fill="url(#steel)"/>
+              <line x1="-11" y1="16" x2="11" y2="28" stroke="#1e293b" stroke-width="3"/>
+              <line x1="-11" y1="36" x2="11" y2="48" stroke="#1e293b" stroke-width="3"/>
+              <line x1="-11" y1="56" x2="11" y2="68" stroke="#1e293b" stroke-width="3"/>
+              <line x1="-11" y1="76" x2="11" y2="88" stroke="#1e293b" stroke-width="3"/>
+            </g>
+            <!-- Depth label -->
+            <rect x="304" y="196" width="166" height="44" rx="10" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="387" y="214" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800">17 mm PROXIMAL REAMER</text>
+            <text x="387" y="230" text-anchor="middle" fill="#e2e8f0" font-size="10">Ream ~7–8 cm inside sleeve</text>
+          </g>
+
+          <!-- PFN Nail Implant (Ch 7–11) -->
+          <g id="pfnNailGroup" transform="translate(0, -140)" opacity="0">
+            <!-- Nail shaft with proximal 6° valgus bend -->
+            <path d="M 241 190 L 269 190 L 269 278 L 266 426 Q 258 438 250 426 L 247 278 L 241 278 Z"
+                  fill="url(#titanium)" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Proximal end cap thread (Ch 11) -->
+            <rect id="endCap" x="242" y="180" width="26" height="11" rx="3" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1" opacity="0"/>
+            <!-- Proximal Antirotation Pin slot -->
+            <ellipse cx="258" cy="236" rx="5.5" ry="4" fill="#0f172a"/>
+            <!-- Proximal Lag Screw slot -->
+            <ellipse cx="258" cy="264" rx="8" ry="6" fill="#0f172a"/>
+            <!-- Distal Static & Dynamic Locking slots -->
+            <circle cx="258" cy="380" r="4.5" fill="#0f172a"/>
+            <rect x="253.5" y="401" width="9" height="14" rx="4.5" fill="#0f172a"/>
+          </g>
+
+          <!-- Carbon-Fiber Aiming Jig (Ch 7–10) -->
+          <g id="aimingJigGroup" transform="translate(0, -140)" opacity="0">
+            <!-- Top bridge arm -->
+            <path d="M 255 186 L 255 128 L 88 128 L 88 414 L 116 414"
+                  fill="none" stroke="url(#carbonJig)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 255 186 L 255 128 L 88 128 L 88 414"
+                  fill="none" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+            <!-- Proximal screw targeting sleeve (aims straight at 130° up into head!) -->
+            <line x1="88" y1="336" x2="220" y2="278" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+            <line x1="88" y1="336" x2="220" y2="278" stroke="#94a3b8" stroke-width="2" opacity="0.5"/>
+            <!-- Connecting bolt visual -->
+            <rect x="247" y="168" width="16" height="16" rx="3" fill="#eab308" stroke="#1e293b" stroke-width="1"/>
+            <!-- Label -->
+            <text x="165" y="121" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">AIMING JIG</text>
+          </g>
+
+          <!-- Neck Guide Wire + TAD Measurement (Ch 8) -->
+          <g id="neckWireGroup" opacity="0">
+            <g id="neckWireInner" transform="translate(258, 264) rotate(-23.5)">
+              <rect x="-130" y="-2" width="130" height="4" rx="1.5" fill="#94a3b8" opacity="0.6"/>
+              <rect id="neckWireShaft" x="0" y="-2.2" width="132" height="4.4" rx="1.5" fill="url(#steel)"/>
+              <polygon id="neckWireTip" points="132,-2.2 140,0 132,2.2" fill="#facc15"/>
+            </g>
+            <!-- Subchondral 5mm clearance ring -->
+            <circle cx="386" cy="204" r="38" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+            <rect x="332" y="114" width="150" height="42" rx="10" fill="rgba(6,78,59,0.9)" stroke="#34d399" stroke-width="1.2"/>
+            <text x="407" y="131" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">TAD RULE: &lt; 25 mm</text>
+            <text x="407" y="147" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" id="tadReadout">AP: 9 mm + LAT: 8 mm = 17 mm ✓</text>
+          </g>
+
+          <!-- Dual Screws: Antirotation Pin (6.4mm) & Lag Screw (11mm) (Ch 9–11) -->
+          <g id="proxScrewsGroup" opacity="0">
+            <!-- Superior Antirotation Pin -->
+            <g transform="translate(258, 236) rotate(-23.5)">
+              <g id="arPinSlide" transform="translate(-140, 0)">
+                <rect x="0" y="-3.2" width="122" height="6.4" rx="2" fill="url(#steel)"/>
+                <rect x="92" y="-4.5" width="28" height="9" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+                <polygon points="120,-3.2 128,0 120,3.2" fill="#fff"/>
+              </g>
+            </g>
+            <!-- Inferior Lag Screw (11mm) -->
+            <g transform="translate(258, 264) rotate(-23.5)">
+              <g id="lagScrewSlide" transform="translate(-140, 0)">
+                <rect x="0" y="-5.5" width="134" height="11" rx="2.5" fill="url(#titanium)" stroke="#1e293b" stroke-width="1"/>
+                <!-- Lag threads -->
+                <g stroke="#e2e8f0" stroke-width="2" opacity="0.8">
+                  <line x1="98" y1="-7" x2="101" y2="7"/>
+                  <line x1="106" y1="-7" x2="109" y2="7"/>
+                  <line x1="114" y1="-7" x2="117" y2="7"/>
+                  <line x1="122" y1="-7" x2="125" y2="7"/>
+                  <line x1="130" y1="-6" x2="133" y2="6"/>
+                </g>
+              </g>
+            </g>
+            <!-- Compression arrows (Ch 9) -->
+            <g id="compressArrows" opacity="0">
+              <path d="M 326 270 L 298 258" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#arr)"/>
+              <rect x="336" y="294" width="184" height="42" rx="10" fill="rgba(120,53,15,0.9)" stroke="#facc15" stroke-width="1.2"/>
+              <text x="428" y="311" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800">RELEASE TRACTION FIRST</text>
+              <text x="428" y="327" text-anchor="middle" fill="#fff" font-size="10.5">Compress fracture gap cleanly</text>
+            </g>
+          </g>
+
+          <!-- Distal Locking Bolts (Static & Dynamic) (Ch 10–11) -->
+          <g id="distalLockGroup" opacity="0">
+            <!-- Static screw -->
+            <g id="staticBolt" transform="translate(150, 380)">
+              <rect x="0" y="-3.8" width="166" height="7.6" rx="2" fill="url(#steel)" stroke="#1e293b" stroke-width="0.9"/>
+              <rect x="-6" y="-6" width="8" height="12" rx="2" fill="#334155"/>
+            </g>
+            <!-- Dynamic slot callout -->
+            <g id="dynamicHint" opacity="0">
+              <rect x="328" y="364" width="218" height="66" rx="12" fill="rgba(15,23,42,0.92)" stroke="#22d3ee" stroke-width="1.2"/>
+              <text x="437" y="384" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">STATIC vs DYNAMIC LOCK</text>
+              <text x="437" y="402" text-anchor="middle" fill="#e2e8f0" font-size="10">• Static: full rotational + length lock</text>
+              <text x="437" y="418" text-anchor="middle" fill="#cbd5e1" font-size="10">• Dynamic: controlled axial impaction</text>
+            </g>
+          </g>
+
+          
+          <!-- Live Implant Telemetry HUD (top-right inside anatomical canvas) -->
+          <g id="telemetryHud" transform="translate(410, 100)">
+            <rect x="0" y="0" width="164" height="24" rx="12" fill="rgba(15,23,42,0.82)" stroke="rgba(34,211,238,0.4)" stroke-width="1"/>
+            <text id="hudText" x="82" y="15.5" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="800" letter-spacing="0.4">CCD 130° · Ø11 LAG</text>
+          </g>
+
+          <!-- Toggleable Anatomical Leader Labels -->
+          <g id="anatomyLabels" opacity="1">
+            <!-- Femoral Head -->
+            <line x1="422" y1="184" x2="458" y2="162" stroke="#cbd5e1" stroke-width="1" opacity="0.8"/>
+            <circle cx="422" cy="184" r="2.5" fill="#22d3ee"/>
+            <text x="462" y="165" fill="#e2e8f0" font-size="9.5" font-weight="700">Femoral Head</text>
+
+            <!-- Greater Trochanter -->
+            <line x1="220" y1="196" x2="172" y2="206" stroke="#cbd5e1" stroke-width="1" opacity="0.8"/>
+            <circle cx="220" cy="196" r="2.5" fill="#22d3ee"/>
+            <text x="168" y="209" text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="700">Greater Trochanter</text>
+
+            <!-- Medial Calcar -->
+            <line x1="300" y1="274" x2="438" y2="256" stroke="#f59e0b" stroke-width="1" opacity="0.85"/>
+            <circle cx="300" cy="274" r="2.5" fill="#f59e0b"/>
+            <text x="442" y="259" fill="#fde68a" font-size="9.5" font-weight="700">Medial Calcar</text>
+
+            <!-- Lesser Trochanter -->
+            <line x1="316" y1="306" x2="362" y2="318" stroke="#cbd5e1" stroke-width="1" opacity="0.8"/>
+            <circle cx="316" cy="306" r="2.5" fill="#22d3ee"/>
+            <text x="366" y="321" fill="#e2e8f0" font-size="9.5" font-weight="700">Lesser Trochanter</text>
+
+            <!-- Medullary Canal -->
+            <line x1="258" y1="348" x2="188" y2="348" stroke="#cbd5e1" stroke-width="1" opacity="0.8"/>
+            <circle cx="258" cy="348" r="2.5" fill="#22d3ee"/>
+            <text x="184" y="351" text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="700">Medullary Canal</text>
+          </g>
+
+          <!-- Animated Scalpel (Chapter 4: Incision) -->
+          <g id="scalpelAnim" transform="translate(252, 108)" opacity="0">
+            <g transform="rotate(-38)">
+              <rect x="-4" y="-58" width="8" height="46" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M -3 -12 L 4 -12 L 0 4 Z" fill="#f8fafc"/>
+            </g>
+          </g>
+
+          <!-- Animated Bone Debris Shimmer (Chapter 6: Reaming) -->
+          <g id="reamDebris" opacity="0">
+            <circle cx="238" cy="186" r="2.2" fill="#fde68a"/>
+            <circle cx="262" cy="180" r="1.8" fill="#fef3c7"/>
+            <circle cx="244" cy="174" r="2" fill="#f59e0b"/>
+            <circle cx="258" cy="192" r="2.4" fill="#fde68a"/>
+          </g>
+
+          <!-- Animated Distal Locking Drill Bit (Chapter 10) -->
+          <g id="distalDrillBit" transform="translate(150, 380)" opacity="0">
+            <rect x="-72" y="-3" width="128" height="6" rx="1.5" fill="url(#steel)"/>
+            <line x1="-54" y1="-3" x2="-46" y2="3" stroke="#1e293b" stroke-width="2"/>
+            <line x1="-38" y1="-3" x2="-30" y2="3" stroke="#1e293b" stroke-width="2"/>
+            <line x1="-22" y1="-3" x2="-14" y2="3" stroke="#1e293b" stroke-width="2"/>
+            <line x1="-6" y1="-3" x2="2" y2="3" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="56,-3 64,0 56,3" fill="#facc15"/>
+          </g>
+
+          <!-- Anteversion Dial Badge (Chapter 7) -->
+          <g id="anteversionDial" transform="translate(390, 260)" opacity="0">
+            <rect x="0" y="0" width="150" height="58" rx="12" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="75" y="18" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">FEMORAL ANTEVERSION</text>
+            <text id="anteText" x="75" y="42" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">12°</text>
+          </g>
+
+          <!-- Compression Gap Readout (Chapter 9) -->
+          <g id="gapBadge" transform="translate(342, 344)" opacity="0">
+            <rect x="0" y="0" width="172" height="24" rx="12" fill="rgba(6,78,59,0.92)" stroke="#34d399" stroke-width="1.1"/>
+            <text id="gapText" x="86" y="15.5" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">FRACTURE GAP: 0.0 mm ✓</text>
+          </g>
+<!-- Bottom Pearl Strip inside main canvas -->
+          <rect x="44" y="446" width="530" height="20" rx="6" fill="rgba(15,23,42,0.75)"/>
+          <text id="mainCanvasPearl" x="309" y="460" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Measure canal diameter, CCD angle (130°), and proximal screw length before scrubbing.</text>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- SCENE GROUP 2: TRACTION TABLE & PATIENT POSITIONING (Ch 2)    -->
+        <!-- ============================================================= -->
+        <g id="layerPositioning" opacity="0">
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(10,22,40,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" filter="url(#shadow)"/>
+          <text x="48" y="116" fill="#7dd3fc" font-size="10.5" font-weight="800" letter-spacing="0.8">FRACTURE / TRACTION TABLE SETUP (TOP-DOWN &amp; SIDE VIEW)</text>
+
+          <!-- Table Base -->
+          <rect x="76" y="218" width="290" height="26" rx="8" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+          <rect x="190" y="244" width="44" height="122" rx="6" fill="#1e293b"/>
+          <rect x="148" y="362" width="128" height="16" rx="6" fill="#475569"/>
+
+          <!-- Padded Perineal Post -->
+          <rect x="278" y="176" width="14" height="44" rx="5" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+          <text x="285" y="168" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800">PERINEAL POST</text>
+
+          <!-- Patient Supine Silhouette -->
+          <circle cx="118" cy="196" r="18" fill="url(#skinTone)"/>
+          <rect x="138" y="182" width="142" height="36" rx="14" fill="url(#scrubTeal)"/>
+          <!-- Injured Leg (straight in traction boot) -->
+          <line x1="278" y1="200" x2="472" y2="210" stroke="#e9be9b" stroke-width="20" stroke-linecap="round"/>
+          <!-- Traction Boot -->
+          <rect x="466" y="192" width="28" height="42" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="480" y="252" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800">TRACTION BOOT</text>
+          <!-- Animated longitudinal traction arrow -->
+          <g id="tractionArrow">
+            <line x1="504" y1="210" x2="554" y2="210" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="552,202 568,210 552,218" fill="#facc15"/>
+            <text x="534" y="198" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="800">TRACTION</text>
+          </g>
+
+          <!-- Well-leg holder (contralateral leg flexed/abducted) -->
+          <path d="M 278 202 Q 338 242 362 318" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+          <text x="394" y="314" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">Well leg in holder</text>
+          <text x="394" y="328" text-anchor="middle" fill="#94a3b8" font-size="9.5">(clears C-arm arc)</text>
+
+          <!-- C-Arm sweeping gently between legs -->
+          <g id="posCArm" transform="translate(310, 326)">
+            <path d="M 0 0 C -36 -56 26 -104 68 -86" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="10" fill="#64748b"/>
+            <rect x="52" y="-98" width="42" height="18" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+            <text x="72" y="-108" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="800">C-ARM</text>
+          </g>
+
+          <!-- Key positioning checklist pills -->
+          <g transform="translate(54, 396)">
+            <rect x="0" y="0" width="164" height="54" rx="10" fill="rgba(15,23,42,0.88)" stroke="rgba(34,211,238,0.45)" stroke-width="1"/>
+            <text x="82" y="20" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">1. PAD POST WELL</text>
+            <text x="82" y="38" text-anchor="middle" fill="#cbd5e1" font-size="10">Protect pudendal nerve</text>
+
+            <rect x="176" y="0" width="164" height="54" rx="10" fill="rgba(15,23,42,0.88)" stroke="rgba(34,211,238,0.45)" stroke-width="1"/>
+            <text x="258" y="20" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">2. SLIGHT ADDUCTION</text>
+            <text x="258" y="38" text-anchor="middle" fill="#cbd5e1" font-size="10">Clears GT entry path</text>
+
+            <rect x="352" y="0" width="164" height="54" rx="10" fill="rgba(15,23,42,0.88)" stroke="rgba(34,211,238,0.45)" stroke-width="1"/>
+            <text x="434" y="20" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">3. TEST C-ARM FIRST</text>
+            <text x="434" y="38" text-anchor="middle" fill="#cbd5e1" font-size="10">Verify clean AP + Lateral</text>
+          </g>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- SCENE GROUP 3: SUMMARY CHECKLIST (Ch 12)                      -->
+        <!-- ============================================================= -->
+        <g id="layerSummary" opacity="0">
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(6,40,36,0.82)" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" filter="url(#shadow)"/>
+          <text x="309" y="132" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" letter-spacing="1.4">INTRA-OPERATIVE GOLD CHECKLIST</text>
+
+          <g transform="translate(60, 158)">
+            <rect x="0" y="0" width="498" height="44" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="20" y="27" fill="#10b981" font-size="15" font-weight="900">✓</text>
+            <text x="44" y="27" fill="#ffffff" font-size="13.5" font-weight="700">1. Anatomical Reduction First — No Varus</text>
+
+            <rect x="0" y="54" width="498" height="44" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="20" y="81" fill="#10b981" font-size="15" font-weight="900">✓</text>
+            <text x="44" y="81" fill="#ffffff" font-size="13.5" font-weight="700">2. Trochanteric Entry — Tip or Slightly Medial</text>
+
+            <rect x="0" y="108" width="498" height="44" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="20" y="135" fill="#10b981" font-size="15" font-weight="900">✓</text>
+            <text x="44" y="135" fill="#ffffff" font-size="13.5" font-weight="700">3. Femoral Head Wire — TAD &lt; 25 mm (AP + Lat)</text>
+
+            <rect x="0" y="162" width="498" height="44" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="20" y="189" fill="#10b981" font-size="15" font-weight="900">✓</text>
+            <text x="44" y="189" fill="#ffffff" font-size="13.5" font-weight="700">4. Release Traction Before Final Lag Compression</text>
+
+            <rect x="0" y="216" width="498" height="44" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="20" y="243" fill="#10b981" font-size="15" font-weight="900">✓</text>
+            <text x="44" y="243" fill="#ffffff" font-size="13.5" font-weight="700">5. Bicortical Distal Lock + Final AP/Lat Confirm</text>
+          </g>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- RIGHT SIDEBAR: LIVE DUAL C-ARM MONITORS (AP & LATERAL)        -->
+        <!-- Always grounded & synchronized with every surgical step!      -->
+        <!-- ============================================================= -->
+        <g id="rightMonitors" filter="url(#shadow)">
+          <!-- AP Monitor -->
+          <rect x="606" y="92" width="328" height="272" rx="18" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+          <text x="622" y="114" fill="#cbd5e1" font-size="10.5" font-weight="800" letter-spacing="0.8">LIVE C-ARM — AP VIEW</text>
+          <circle cx="916" cy="110" r="4" fill="#10b981" id="apLed"/>
+          <rect x="614" y="122" width="312" height="236" rx="14" fill="url(#fluoroBg)"/>
+          <g clip-path="url(#clipRightFluoro)">
+            <!-- Simplified crisp X-ray AP proximal femur -->
+            <g transform="translate(620, 124) scale(0.55)">
+              <path d="M 146 420 L 146 220 C 142 184 140 156 156 144 C 170 134 190 138 202 152 C 228 154 260 144 282 128 C 296 106 320 96 344 102 C 378 110 398 144 390 178 C 382 212 348 232 314 224 C 298 220 286 212 278 204 C 260 214 242 232 238 258 C 254 266 258 282 246 296 L 242 420 Z"
+                    fill="#73808f" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Subtle radiographic marrow channel -->
+              <rect x="172" y="210" width="44" height="210" rx="18" fill="#94a3b8" opacity="0.32"/>
+              <circle cx="332" cy="162" r="56" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.4"/>
+              <!-- Nail shadow on fluoro -->
+              <rect id="fluoroNailAP" x="178" y="160" width="34" height="252" rx="10" fill="#1e293b" opacity="0"/>
+              <!-- Head screw shadow on fluoro -->
+              <line id="fluoroScrewAP" x1="194" y1="248" x2="342" y2="162" stroke="#0f172a" stroke-width="16" stroke-linecap="round" opacity="0"/>
+              <line id="fluoroPinAP" x1="194" y1="218" x2="322" y2="146" stroke="#0f172a" stroke-width="9" stroke-linecap="round" opacity="0"/>
+              <!-- Live entry dot -->
+              <circle id="fluoroEntryDot" cx="195" cy="162" r="10" fill="none" stroke="#10b981" stroke-width="5" opacity="0"/>
+            </g>
+            <!-- Subtle fluoroscopy scanlines & vignette -->
+            <rect x="614" y="122" width="312" height="236" fill="url(#scanlines)"/>
+            <rect x="614" y="122" width="312" height="236" fill="url(#fluoroVig)"/>
+            <!-- Dynamic targeting crosshair -->
+            <g id="apCrosshair" transform="translate(770, 224)" opacity="0">
+              <line x1="-18" y1="0" x2="-6" y2="0" stroke="#10b981" stroke-width="1.8"/>
+              <line x1="6" y1="0" x2="18" y2="0" stroke="#10b981" stroke-width="1.8"/>
+              <line x1="0" y1="-18" x2="0" y2="-6" stroke="#10b981" stroke-width="1.8"/>
+              <line x1="0" y1="6" x2="0" y2="18" stroke="#10b981" stroke-width="1.8"/>
+              <circle cx="0" cy="0" r="10" fill="none" stroke="#10b981" stroke-width="1.5"/>
+            </g>
+            <!-- Emerald verification scanline sweep (Ch 11 & 12) -->
+            <rect id="apSweep" x="614" y="100" width="312" height="28" fill="url(#sweepGlow)" opacity="0"/>
+            <!-- Status badge inside AP monitor -->
+            <rect x="630" y="324" width="280" height="24" rx="12" fill="rgba(15,23,42,0.82)"/>
+            <text id="apStatusText" x="770" y="340" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Pre-op AP templating</text>
+          </g>
+
+          <!-- Lateral Monitor -->
+          <rect x="606" y="372" width="328" height="102" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+          <rect x="614" y="376" width="312" height="92" rx="12" fill="url(#fluoroBg)"/>
+          <g clip-path="url(#clipLatFluoro)">
+            <text x="626" y="394" fill="#1e293b" font-size="9.5" font-weight="800">LATERAL VIEW</text>
+            <!-- Lateral head-neck-shaft midline -->
+            <path d="M 642 406 C 690 406 735 412 778 413 C 802 414 818 402 838 398 C 858 394 876 408 876 424 C 876 440 858 454 838 450 C 818 446 802 434 778 435 C 735 436 690 442 642 442 Z"
+                  fill="#6e7c8b" stroke="#475569" stroke-width="1.6"/>
+            <path d="M 646 416 L 784 419 L 784 429 L 646 432 Z" fill="#94a3b8" opacity="0.3"/>
+            <line id="fluoroLatAxis" x1="650" y1="424" x2="862" y2="424" stroke="#0f172a" stroke-width="8" stroke-linecap="round" opacity="0"/>
+            <circle id="fluoroLatDot" cx="848" cy="424" r="8" fill="none" stroke="#10b981" stroke-width="3" opacity="0"/>
+            <text id="latStatusText" x="770" y="460" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Center-center check</text>
+          </g>
+        </g>
+
+        <!-- BOTTOM KEY-METRIC TICKER BAR -->
+        <rect x="30" y="488" width="904" height="34" rx="10" fill="rgba(15,23,42,0.86)" stroke="rgba(34,211,238,0.28)" stroke-width="1"/>
+        <text id="bottomStepBadge" x="48" y="509" fill="#22d3ee" font-size="11" font-weight="800">KEY STEP</text>
+        <text id="bottomTicker" x="128" y="509" fill="#e2e8f0" font-size="12" font-weight="600">Select any chapter on the right or press Play for the full 5:30 animated walkthrough.</text>
+      </svg>
+    </div>
+
+    <!-- Transport Controls -->
+    <div class="controls">
+      <div class="scrub-row">
+        <span id="timeCur">0:00</span>
+        <input type="range" min="0" max="330" step="0.1" value="0" class="scrubber" id="scrubber" aria-label="Timeline scrubber"/>
+        <span id="timeTot">5:30</span>
+      </div>
+      <div class="btn-bar">
+        <div class="btn-group">
+          <button class="btn" id="prevBtn" type="button">⏮ Prev</button>
+          <button class="btn primary" id="playBtn" type="button">⏸ Pause</button>
+          <button class="btn" id="nextBtn" type="button">Next ⏭</button>
+          <button class="btn" id="restartBtn" type="button">↺</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="sfxBtn" type="button">🔇 SFX Off</button>
+          <button class="btn" id="voiceBtn" type="button">🗣️ Voice Off</button>
+          <div class="speed-seg">
+            <button type="button" data-speed="0.75">0.75×</button>
+            <button type="button" data-speed="1" class="active">1×</button>
+            <button type="button" data-speed="1.25">1.25×</button>
+            <button type="button" data-speed="1.5">1.5×</button>
+          </div>
+          <button class="btn active" id="labelsBtn" type="button" title="Toggle anatomy labels (L)">🏷 Labels</button>
+          <button class="btn" id="cleanBtn" type="button" title="Screen record mode (C)">⛶ Clean View</button>
+        </div>
+      </div>
+      <div class="shortcut-hint">Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Chapter · <kbd>L</kbd> Labels · <kbd>C</kbd> Clean View</div>
+    </div>
+
+    <!-- Active Narration Script -->
+    <div class="narration-card">
+      <div class="narr-head">
+        <span class="narr-label">Voiceover Script — Current Chapter</span>
+        <span class="narr-chapter" id="narrTime">0:00 – 0:28</span>
+      </div>
+      <div class="narr-text" id="narrText"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR: CHAPTERS -->
+  <aside class="sidebar">
+    <div class="side-head">
+      <span>12 Surgical Chapters</span>
+      <span>5:30 total</span>
+    </div>
+    <div class="chapter-list" id="chapterList"></div>
+    <div class="custom-brand">
+      <label for="wmInput">Custom Watermark / Your Handle</label>
+      <input id="wmInput" type="text" value="Core Surgical Series" placeholder="e.g. @yourhandle"/>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  // === 12 DETAILED SURGICAL CHAPTERS — 330 SECONDS (5:30) ===
+  const CHAPTERS = [
+    {
+      start: 0, end: 28,
+      title: "Indications & Pre-Op Planning",
+      sub: "AO 31-A2 / A3 patterns & templating",
+      ap: "Pre-op AP templating", lat: "Confirm lateral cortex wall",
+      pearl: "Template nail diameter, 130° CCD angle, and proximal lag length before scrubbing.",
+      ticker: "Indications: unstable intertrochanteric, reverse obliquity, and subtrochanteric fractures.",
+      script: "Welcome to this detailed walkthrough of Proximal Femoral Nail surgery. Start with preoperative AP and lateral templating: identify whether the fracture is an unstable intertrochanteric or subtrochanteric pattern, confirm your neck-shaft angle—typically 130 degrees—and estimate canal diameter and nail length before entering the operating room."
+    },
+    {
+      start: 28, end: 56,
+      title: "Positioning & Traction Table",
+      sub: "Perineal post, well leg & C-arm arc",
+      ap: "Verify AP clearance", lat: "Verify lateral sweep",
+      pearl: "Pad the perineal post well, adduct slightly, and test C-arm arcs before draping.",
+      ticker: "Supine on fracture table — ipsilateral foot in boot traction, contralateral leg abducted/flexed.",
+      script: "Position the patient supine on a fracture traction table with a well-padded perineal post to protect the pudendal nerve. Place the injured foot in boot traction with mild adduction to open space around the greater trochanter. Keep the contralateral leg in a well-leg holder so the C-arm can smoothly sweep between AP and lateral views."
+    },
+    {
+      start: 56, end: 86,
+      title: "Closed Reduction & C-Arm Check",
+      sub: "Restore calcar continuity; avoid varus",
+      ap: "Restoring calcar alignment", lat: "Checking anteversion & sag",
+      pearl: "Never accept varus reduction — nail insertion will NOT correct a bad reduction.",
+      ticker: "Apply longitudinal traction + 10–15° internal rotation until medial calcar aligns smoothly.",
+      script: "Before making any incision, achieve an anatomical closed reduction. Apply gentle longitudinal traction and ten to fifteen degrees of internal rotation to correct shortening and external rotation. On the AP view, confirm smooth medial calcar continuity with slight valgus or neutral alignment—never accept varus. Check the lateral view to ensure there is no posterior sag."
+    },
+    {
+      start: 86, end: 112,
+      title: "Landmarks & Skin Incision",
+      sub: "3–5 cm incision proximal to GT tip",
+      ap: "Mark GT tip & shaft axis", lat: "Check posterior-anterior line",
+      pearl: "Make incision 2–4 cm proximal to the greater trochanter tip along the femoral shaft axis.",
+      ticker: "3–5 cm longitudinal incision — split gluteus maximus fibers inline with minimal trauma.",
+      script: "With the reduction confirmed, mark the tip of the greater trochanter and extend the femoral shaft line proximally. Make a three to five centimeter longitudinal skin incision two to four centimeters proximal to the trochanteric tip. Divide the fascia and split the gluteus maximus fibers inline to preserve the hip abductors."
+    },
+    {
+      start: 112, end: 144,
+      title: "Entry Point & Guide Wire",
+      sub: "Tip / slightly medial GT — never lateral",
+      ap: "Entry: medial-to-tip of GT", lat: "Centered in neck-shaft axis",
+      pearl: "Too lateral an entry pushes the proximal fragment into varus during nail insertion.",
+      ticker: "Open cortex with curved awl → pass 2.8–3.2 mm guide wire smoothly down medullary canal.",
+      script: "Now define the critical entry point under fluoroscopy. For a trochanteric-entry PFN, enter at the tip of the greater trochanter—or just slightly medial—never on the lateral slope, which forces the fracture into varus. Confirm on the lateral view that you are centered with the shaft axis, open the cortex with a curved awl, and pass the guide wire down the medullary canal."
+    },
+    {
+      start: 144, end: 170,
+      title: "Proximal Reaming & Sleeve",
+      sub: "17 mm reamer through tissue protector",
+      ap: "Ream 7–8 cm inside sleeve", lat: "Maintain midline track",
+      pearl: "Always keep the soft-tissue protector flush to bone to shield gluteus medius.",
+      ticker: "Ream proximal metaphysis over guide wire with 17 mm reamer while holding fracture reduction.",
+      script: "Slide the soft-tissue protection sleeve cleanly over the guide wire until it rests flush on the greater trochanter—this shields the gluteus medius tendon and abductor musculature. Ream the proximal femur to approximately seven to eight centimeters using the seventeen millimeter proximal reamer while an assistant steadies the reduction."
+    },
+    {
+      start: 170, end: 204,
+      title: "Nail Insertion & Anteversion",
+      sub: "Manual push + 10–15° anteversion",
+      ap: "Check screw axis height", lat: "Set 10–15° anteversion",
+      pearl: "Advance manually with gentle oscillation — avoid aggressive hammering.",
+      ticker: "Assemble nail firmly onto carbon-fiber aiming jig & test alignment outside patient before insertion.",
+      script: "Double-check outside the patient that the nail is tightly bolted to the carbon-fiber aiming jig and that the guide sleeves line up with the nail holes. Insert the nail manually with gentle oscillating pushes—do not hammer forcefully, as that risks blowing out the lateral wall. On the lateral view, dial in ten to fifteen degrees of anteversion aligned with the femoral neck."
+    },
+    {
+      start: 204, end: 238,
+      title: "Neck Guide Wire & TAD Rule",
+      sub: "Center-inferior AP, center lateral",
+      ap: "TAD_AP + TAD_LAT < 25 mm", lat: "Dead center in femoral head",
+      pearl: "Stop guide wire ~5 mm short of the subchondral bone to prevent joint penetration.",
+      ticker: "Target inferior-central head on AP and dead-center on lateral — keep Tip-Apex Distance under 25 mm.",
+      script: "Make a lateral stab incision through the jig sleeve and seat the tissue protector straight against the lateral cortex. Advance the head-neck guide wire up to five millimeters from the subchondral bone. On the AP view, aim central or slightly inferior; on the lateral view, aim dead center. Confirm the combined Tip-Apex Distance is strictly under twenty-five millimeters."
+    },
+    {
+      start: 238, end: 268,
+      title: "Antirotation Pin & Lag Screw",
+      sub: "Release traction before compressing",
+      ap: "Confirm fracture compression", lat: "Verify screw depth & axis",
+      pearl: "Insert the 6.4 mm antirotation pin first to stop the head from spinning while lagging.",
+      ticker: "Measure wire depth (-5 mm), step-ream, seat 11 mm lag screw, and release traction for compression.",
+      script: "With the guide wire verified, place the superior six point four millimeter antirotation pin first to lock rotational control of the femoral head. Measure the inferior lag screw length off the guide wire ruler, ream with the stepped reamer, and advance the eleven millimeter lag screw. Release longitudinal traction briefly while performing final compression so the fracture gap closes tightly."
+    },
+    {
+      start: 268, end: 294,
+      title: "Distal Locking (Static / Dynamic)",
+      sub: "Aiming jig for short nails; bicortical",
+      ap: "Confirm bicortical engagement", lat: "Check screw length",
+      pearl: "Short nails lock directly through the aiming jig; long nails use freehand flat-pin-first.",
+      ticker: "Drill both cortices with woodpecker technique — choose static lock for stability or dynamic for micromotion.",
+      script: "Next, perform distal locking. For a standard short PFN, place the locking bolt directly through the distal hole of the aiming jig—using a woodpecker drilling technique to feel both near and far cortices. For long nails, switch to freehand perfect-circle locking. Select static locking for axial and rotational control, or dynamic when controlled impaction is desired."
+    },
+    {
+      start: 294, end: 314,
+      title: "End Cap, Final Checks & Closure",
+      sub: "Irrigate, verify AP/Lat, layered close",
+      ap: "Final AP verification ✓", lat: "Final Lateral verification ✓",
+      pearl: "Remove the aiming jig, insert an optional end cap, irrigate well, and close in layers.",
+      ticker: "Final check: zero varus, TAD < 25 mm, intact medial calcar, and bicortical distal bolt.",
+      script: "Remove the aiming jig and optionally seat a proximal end cap to prevent bony ingrowth into the nail threads. Perform a final pair of AP and lateral fluoroscopy shots confirming neutral-to-valgus alignment, intact screw threads without joint cutout, and bicortical distal locking. Irrigate thoroughly and close fascia and skin in clean layers."
+    },
+    {
+      start: 314, end: 330,
+      title: "Gold Checklist & Post-Op",
+      sub: "5 pearls for every PFN case",
+      ap: "Case Complete ✓", lat: "Ready for early rehab",
+      pearl: "Early protected mobilization when stable reduction and fixation targets are achieved.",
+      ticker: "Save this checklist: Reduction first • Tip/medial entry • TAD < 25 mm • Compress • Bicortical lock.",
+      script: "To recap the five golden rules of Proximal Femoral Nail surgery: reduce anatomically before starting, enter at or slightly medial to the trochanteric tip, keep Tip-Apex Distance under twenty-five millimeters, release traction to compress cleanly, and verify bicortical distal locking on both views."
+    }
+  ];
+
+  const TOTAL = 330.0; // 5:30
+
+  // === STATE ===
+  let currentTime = 0;
+  let playing = true;
+  let speed = 1;
+  let lastFrame = performance.now();
+  let lastChIdx = -1;
+  let sfxOn = false;
+  let voiceOn = false;
+  let audioCtx = null;
+  let labelsOn = true;
+  let toastTimer = null;
+
+  // === DOM REFS ===
+  const progressSegs = document.getElementById('progressSegs');
+  const chapterList = document.getElementById('chapterList');
+  const scrubber = document.getElementById('scrubber');
+  const timeCur = document.getElementById('timeCur');
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const sfxBtn = document.getElementById('sfxBtn');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const cleanBtn = document.getElementById('cleanBtn');
+  const exitCleanBtn = document.getElementById('exitCleanBtn');
+  const tapLayer = document.getElementById('tapLayer');
+  const pauseBadge = document.getElementById('pauseBadge');
+  const wmInput = document.getElementById('wmInput');
+  const watermark = document.getElementById('watermark');
+  const narrText = document.getElementById('narrText');
+  const narrTime = document.getElementById('narrTime');
+
+  // SVG Refs
+  const hdrTag = document.getElementById('hdrTag');
+  const hdrTitle = document.getElementById('hdrTitle');
+  const hdrSub = document.getElementById('hdrSub');
+  const layerMainSurg = document.getElementById('layerMainSurg');
+  const layerPositioning = document.getElementById('layerPositioning');
+  const layerSummary = document.getElementById('layerSummary');
+  const mainCanvasPearl = document.getElementById('mainCanvasPearl');
+  const bottomTicker = document.getElementById('bottomTicker');
+  const apStatusText = document.getElementById('apStatusText');
+  const latStatusText = document.getElementById('latStatusText');
+  const apLed = document.getElementById('apLed');
+  const chToast = document.getElementById('chToast');
+  const chToastText = document.getElementById('chToastText');
+  const anatomyLabels = document.getElementById('anatomyLabels');
+  const labelsBtn = document.getElementById('labelsBtn');
+  const hudText = document.getElementById('hudText');
+  const scalpelAnim = document.getElementById('scalpelAnim');
+  const reamDebris = document.getElementById('reamDebris');
+  const distalDrillBit = document.getElementById('distalDrillBit');
+  const anteversionDial = document.getElementById('anteversionDial');
+  const anteText = document.getElementById('anteText');
+  const gapBadge = document.getElementById('gapBadge');
+  const gapText = document.getElementById('gapText');
+  const tadReadout = document.getElementById('tadReadout');
+  const apCrosshair = document.getElementById('apCrosshair');
+  const apSweep = document.getElementById('apSweep');
+
+  // Surgical element refs
+  const proxFragment = document.getElementById('proxFragment');
+  const fractureLine = document.getElementById('fractureLine');
+  const subtrochLine = document.getElementById('subtrochLine');
+  const ccdOverlay = document.getElementById('ccdOverlay');
+  const incisionOverlay = document.getElementById('incisionOverlay');
+  const entryGroup = document.getElementById('entryGroup');
+  const entryWire = document.getElementById('entryWire');
+  const entryRing = document.getElementById('entryRing');
+  const reamerGroup = document.getElementById('reamerGroup');
+  const reamerBit = document.getElementById('reamerBit');
+  const pfnNailGroup = document.getElementById('pfnNailGroup');
+  const endCap = document.getElementById('endCap');
+  const aimingJigGroup = document.getElementById('aimingJigGroup');
+  const neckWireGroup = document.getElementById('neckWireGroup');
+  const neckWireShaft = document.getElementById('neckWireShaft');
+  const neckWireTip = document.getElementById('neckWireTip');
+  const proxScrewsGroup = document.getElementById('proxScrewsGroup');
+  const arPinSlide = document.getElementById('arPinSlide');
+  const lagScrewSlide = document.getElementById('lagScrewSlide');
+  const compressArrows = document.getElementById('compressArrows');
+  const distalLockGroup = document.getElementById('distalLockGroup');
+  const staticBolt = document.getElementById('staticBolt');
+  const dynamicHint = document.getElementById('dynamicHint');
+  const posCArm = document.getElementById('posCArm');
+  const tractionArrow = document.getElementById('tractionArrow');
+
+  // Fluoro refs
+  const fluoroNailAP = document.getElementById('fluoroNailAP');
+  const fluoroScrewAP = document.getElementById('fluoroScrewAP');
+  const fluoroPinAP = document.getElementById('fluoroPinAP');
+  const fluoroEntryDot = document.getElementById('fluoroEntryDot');
+  const fluoroLatAxis = document.getElementById('fluoroLatAxis');
+  const fluoroLatDot = document.getElementById('fluoroLatDot');
+
+  // Build segments & sidebar chapters
+  const segFills = [];
+  CHAPTERS.forEach((ch, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    const sp = document.createElement('span');
+    seg.appendChild(sp);
+    progressSegs.appendChild(seg);
+    segFills.push(sp);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ch-item';
+    btn.innerHTML = `
+      <span class="ch-num">${i + 1}</span>
+      <span class="ch-info">
+        <div class="ch-title">${ch.title}</div>
+        <div class="ch-sub">${ch.sub}</div>
+      </span>
+      <span class="ch-time">${fmt(ch.start)}</span>
+    `;
+    btn.addEventListener('click', () => jumpTo(ch.start));
+    chapterList.appendChild(btn);
+  });
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    return `${m}:${(s % 60).toString().padStart(2, '0')}`;
+  }
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOut = t => {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+
+  // === AUDIO ===
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function beep(freq = 540, dur = 0.08, type = 'sine', vol = 0.04) {
+    if (!sfxOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+  function speak(text) {
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = Math.min(1.4, 1.0 * speed);
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+  function stopVoice() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  function getChapterIdx(t) {
+    for (let i = 0; i < CHAPTERS.length; i++) {
+      if (t >= CHAPTERS[i].start && t < CHAPTERS[i].end) return i;
+    }
+    return CHAPTERS.length - 1;
+  }
+
+  // === DETERMINISTIC RENDERER ===
+  function render(t) {
+    const idx = getChapterIdx(t);
+    const ch = CHAPTERS[idx];
+    const p = clamp((t - ch.start) / (ch.end - ch.start));
+
+    CHAPTERS.forEach((_, i) => {
+      if (i < idx) segFills[i].style.width = '100%';
+      else if (i > idx) segFills[i].style.width = '0%';
+      else segFills[i].style.width = `${(p * 100).toFixed(1)}%`;
+    });
+
+    if (idx !== lastChIdx) {
+      lastChIdx = idx;
+      hdrTag.textContent = `CHAPTER ${idx + 1} / 12`;
+      hdrTitle.textContent = ch.title;
+      hdrSub.textContent = ch.sub;
+      apStatusText.textContent = ch.ap;
+      latStatusText.textContent = ch.lat;
+      mainCanvasPearl.textContent = ch.pearl;
+      chToastText.textContent = `Ch ${idx + 1}: ${ch.title}`;
+      chToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => chToast.classList.remove('show'), 2200);
+      bottomTicker.textContent = ch.ticker;
+      narrText.textContent = ch.script;
+      narrTime.textContent = `${fmt(ch.start)} – ${fmt(ch.end)}`;
+      document.querySelectorAll('.ch-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+      if (playing) {
+        beep(520 + idx * 18, 0.06, 'sine', 0.03);
+        speak(ch.script);
+      }
+    }
+
+    // Reset default visibility
+    layerMainSurg.setAttribute('opacity', '1');
+    layerPositioning.setAttribute('opacity', '0');
+    layerSummary.setAttribute('opacity', '0');
+
+    ccdOverlay.setAttribute('opacity', '0');
+    subtrochLine.setAttribute('opacity', '0');
+    incisionOverlay.setAttribute('opacity', '0');
+    entryGroup.setAttribute('opacity', '0');
+    reamerGroup.setAttribute('opacity', '0');
+    pfnNailGroup.setAttribute('opacity', '0');
+    endCap.setAttribute('opacity', '0');
+    aimingJigGroup.setAttribute('opacity', '0');
+    neckWireGroup.setAttribute('opacity', '0');
+    proxScrewsGroup.setAttribute('opacity', '0');
+    compressArrows.setAttribute('opacity', '0');
+    distalLockGroup.setAttribute('opacity', '0');
+    dynamicHint.setAttribute('opacity', '0');
+    scalpelAnim.setAttribute('opacity', '0');
+    reamDebris.setAttribute('opacity', '0');
+    distalDrillBit.setAttribute('opacity', '0');
+    anteversionDial.setAttribute('opacity', '0');
+    gapBadge.setAttribute('opacity', '0');
+    apCrosshair.setAttribute('opacity', '0');
+    apSweep.setAttribute('opacity', '0');
+    anatomyLabels.setAttribute('opacity', labelsOn && (idx !== 1 && idx !== 11) ? '0.92' : '0');
+
+    // Reset fluoro overlays
+    fluoroNailAP.setAttribute('opacity', '0');
+    fluoroScrewAP.setAttribute('opacity', '0');
+    fluoroPinAP.setAttribute('opacity', '0');
+    fluoroEntryDot.setAttribute('opacity', '0');
+    fluoroLatAxis.setAttribute('opacity', '0');
+    fluoroLatDot.setAttribute('opacity', '0');
+    apLed.setAttribute('fill', '#10b981');
+
+    // Default bone alignment (reduced)
+    proxFragment.setAttribute('transform', 'translate(0, 0) rotate(0, 260, 260)');
+    fractureLine.setAttribute('stroke', '#ef4444');
+    fractureLine.setAttribute('opacity', '0.75');
+
+    // === CH 0: Indications & Pre-Op Planning ===
+    if (idx === 0) {
+      ccdOverlay.setAttribute('opacity', '1');
+      subtrochLine.setAttribute('opacity', (0.4 + 0.4 * Math.sin(t * 2.5)).toFixed(2));
+      pfnNailGroup.setAttribute('opacity', '0.35');
+      pfnNailGroup.setAttribute('transform', 'translate(0, 0)');
+    }
+    // === CH 1: Positioning & Traction Table ===
+    else if (idx === 1) {
+      layerMainSurg.setAttribute('opacity', '0');
+      layerPositioning.setAttribute('opacity', '1');
+      const arc = Math.sin(t * 1.4) * 14;
+      posCArm.setAttribute('transform', `translate(310, 326) rotate(${arc.toFixed(1)})`);
+      tractionArrow.setAttribute('transform', `translate(${(Math.sin(t * 3) * 6).toFixed(1)}, 0)`);
+    }
+    // === CH 2: Closed Reduction & C-Arm Check ===
+    else if (idx === 2) {
+      const red = easeInOut(clamp(p / 0.75));
+      const varusRot = lerp(18, 0, red);
+      const liftY = lerp(-20, 0, red);
+      const shiftX = lerp(-12, 0, red);
+      proxFragment.setAttribute('transform', `translate(${shiftX.toFixed(1)}, ${liftY.toFixed(1)}) rotate(${varusRot.toFixed(1)}, 260, 260)`);
+      fractureLine.setAttribute('stroke', red > 0.85 ? '#10b981' : '#ef4444');
+      apLed.setAttribute('fill', Math.sin(t * 8) > 0 ? '#facc15' : '#10b981');
+      fluoroLatAxis.setAttribute('opacity', red > 0.7 ? '0.9' : '0.25');
+    }
+    // === CH 3: Landmarks & Skin Incision ===
+    else if (idx === 3) {
+      incisionOverlay.setAttribute('opacity', easeOut(clamp(p / 0.35)).toFixed(2));
+      const cutY = lerp(108, 162, easeInOut(clamp(p / 0.65)));
+      scalpelAnim.setAttribute('opacity', p < 0.85 ? '1' : '0');
+      scalpelAnim.setAttribute('transform', `translate(252, ${cutY.toFixed(1)})`);
+      fluoroEntryDot.setAttribute('opacity', '0.9');
+      hudText.textContent = 'INCISION: 3–5 cm';
+    }
+    // === CH 4: Entry Point & Guide Wire ===
+    else if (idx === 4) {
+      entryGroup.setAttribute('opacity', '1');
+      const wireP = easeInOut(clamp((p - 0.15) / 0.7));
+      entryWire.setAttribute('transform', `translate(249, ${lerp(50, 148, wireP).toFixed(1)})`);
+      entryRing.setAttribute('r', (9 + Math.sin(t * 6) * 2).toFixed(1));
+      fluoroEntryDot.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', '1');
+      apCrosshair.setAttribute('opacity', '0.9');
+      apCrosshair.setAttribute('transform', 'translate(727, 213)');
+      hudText.textContent = 'ENTRY: MEDIAL-TO-TIP GT';
+    }
+    // === CH 5: Proximal Reaming ===
+    else if (idx === 5) {
+      reamerGroup.setAttribute('opacity', '1');
+      const rp = easeInOut(clamp(p / 0.8));
+      const ry = lerp(108, 178, rp) + Math.sin(t * 28) * 1.4;
+      reamerBit.setAttribute('transform', `translate(250, ${ry.toFixed(1)})`);
+      reamDebris.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 16)).toFixed(2));
+      reamDebris.setAttribute('transform', `translate(0, ${((t * 18) % 12 - 6).toFixed(1)})`);
+      fluoroEntryDot.setAttribute('opacity', '1');
+      hudText.textContent = 'REAMER: Ø17 mm SLEEVE';
+    }
+    // === CH 6: Nail Insertion & Anteversion ===
+    else if (idx === 6) {
+      const np = easeInOut(clamp(p / 0.72));
+      const ny = lerp(-150, 0, np);
+      pfnNailGroup.setAttribute('opacity', '1');
+      pfnNailGroup.setAttribute('transform', `translate(0, ${ny.toFixed(1)})`);
+      aimingJigGroup.setAttribute('opacity', '1');
+      aimingJigGroup.setAttribute('transform', `translate(0, ${ny.toFixed(1)})`);
+      fluoroNailAP.setAttribute('opacity', np > 0.25 ? '0.92' : '0.3');
+      fluoroLatAxis.setAttribute('opacity', '0.9');
+      anteversionDial.setAttribute('opacity', '1');
+      anteText.textContent = `${Math.round(lerp(0, 12, easeOut(np)))}°`;
+      hudText.textContent = 'ANTEVERSION: 10–15°';
+    }
+    // === CH 7: Neck Guide Wire & TAD Rule ===
+    else if (idx === 7) {
+      pfnNailGroup.setAttribute('opacity', '1');
+      pfnNailGroup.setAttribute('transform', 'translate(0, 0)');
+      aimingJigGroup.setAttribute('opacity', '0.88');
+      aimingJigGroup.setAttribute('transform', 'translate(0, 0)');
+      neckWireGroup.setAttribute('opacity', '1');
+      const wp = easeInOut(clamp(p / 0.72));
+      const wLen = lerp(24, 132, wp);
+      neckWireShaft.setAttribute('width', wLen.toFixed(1));
+      neckWireTip.setAttribute('points', `${wLen.toFixed(1)},-2.2 ${(wLen + 8).toFixed(1)},0 ${wLen.toFixed(1)},2.2`);
+      fluoroNailAP.setAttribute('opacity', '0.92');
+      fluoroScrewAP.setAttribute('opacity', wp > 0.4 ? '0.6' : '0.15');
+      fluoroLatAxis.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', wp > 0.8 ? '1' : '0.3');
+      const liveTad = Math.round(lerp(38, 17, wp));
+      const apPart = Math.round(liveTad * 0.53);
+      const latPart = liveTad - apPart;
+      tadReadout.textContent = `AP: ${apPart} + LAT: ${latPart} = ${liveTad} mm ${liveTad < 25 ? '✓' : ''}`;
+      apCrosshair.setAttribute('opacity', '0.9');
+      apCrosshair.setAttribute('transform', `translate(${lerp(752, 800, wp).toFixed(1)}, ${lerp(248, 212, wp).toFixed(1)})`);
+      hudText.textContent = `LIVE TAD: ${liveTad} mm`;
+    }
+    // === CH 8: Antirotation Pin & Lag Screw ===
+    else if (idx === 8) {
+      pfnNailGroup.setAttribute('opacity', '1');
+      pfnNailGroup.setAttribute('transform', 'translate(0, 0)');
+      aimingJigGroup.setAttribute('opacity', '0.82');
+      aimingJigGroup.setAttribute('transform', 'translate(0, 0)');
+      proxScrewsGroup.setAttribute('opacity', '1');
+
+      const arP = easeInOut(clamp(p / 0.4));
+      const lagP = easeInOut(clamp((p - 0.35) / 0.5));
+      arPinSlide.setAttribute('transform', `translate(${lerp(-140, 0, arP).toFixed(1)}, 0)`);
+      lagScrewSlide.setAttribute('transform', `translate(${lerp(-140, 0, lagP).toFixed(1)}, 0)`);
+      compressArrows.setAttribute('opacity', p > 0.65 ? '1' : '0');
+      const compP = easeInOut(clamp((p - 0.6) / 0.35));
+      const gapMm = lerp(3.2, 0.0, compP);
+      gapBadge.setAttribute('opacity', p > 0.55 ? '1' : '0');
+      gapText.textContent = `FRACTURE GAP: ${gapMm.toFixed(1)} mm ${gapMm < 0.3 ? '✓' : ''}`;
+      hudText.textContent = 'Ø6.4 AR + Ø11 mm LAG';
+
+      fluoroNailAP.setAttribute('opacity', '0.95');
+      fluoroPinAP.setAttribute('opacity', arP > 0.25 ? '0.9' : '0');
+      fluoroScrewAP.setAttribute('opacity', lagP > 0.2 ? '0.95' : '0');
+      fluoroLatAxis.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', '1');
+    }
+    // === CH 9: Distal Locking ===
+    else if (idx === 9) {
+      pfnNailGroup.setAttribute('opacity', '1');
+      pfnNailGroup.setAttribute('transform', 'translate(0, 0)');
+      aimingJigGroup.setAttribute('opacity', '0.78');
+      aimingJigGroup.setAttribute('transform', 'translate(0, 0)');
+      proxScrewsGroup.setAttribute('opacity', '1');
+      arPinSlide.setAttribute('transform', 'translate(0, 0)');
+      lagScrewSlide.setAttribute('transform', 'translate(0, 0)');
+      distalLockGroup.setAttribute('opacity', '1');
+      if (p < 0.45) {
+        staticBolt.setAttribute('opacity', '0');
+        distalDrillBit.setAttribute('opacity', '1');
+        const dp = p / 0.45;
+        const peck = Math.sin(dp * Math.PI * 8) * 10;
+        distalDrillBit.setAttribute('transform', `translate(${(lerp(130, 240, dp) - Math.max(0, peck)).toFixed(1)}, 380)`);
+      } else {
+        distalDrillBit.setAttribute('opacity', '0');
+        staticBolt.setAttribute('opacity', '1');
+        const bp = easeInOut(clamp((p - 0.45) / 0.45));
+        staticBolt.setAttribute('transform', `translate(${lerp(80, 150, bp).toFixed(1)}, 380)`);
+      }
+      hudText.textContent = 'DISTAL LOCK: BICORTICAL';
+      dynamicHint.setAttribute('opacity', p > 0.3 ? '1' : '0');
+
+      fluoroNailAP.setAttribute('opacity', '0.95');
+      fluoroPinAP.setAttribute('opacity', '0.92');
+      fluoroScrewAP.setAttribute('opacity', '0.95');
+      fluoroLatAxis.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', '1');
+    }
+    // === CH 10: End Cap, Final AP/Lat & Closure ===
+    else if (idx === 10) {
+      pfnNailGroup.setAttribute('opacity', '1');
+      pfnNailGroup.setAttribute('transform', 'translate(0, 0)');
+      endCap.setAttribute('opacity', easeOut(clamp(p / 0.45)).toFixed(2));
+      proxScrewsGroup.setAttribute('opacity', '1');
+      arPinSlide.setAttribute('transform', 'translate(0, 0)');
+      lagScrewSlide.setAttribute('transform', 'translate(0, 0)');
+      distalLockGroup.setAttribute('opacity', '1');
+      staticBolt.setAttribute('transform', 'translate(150, 380)');
+      fractureLine.setAttribute('stroke', '#10b981');
+      apSweep.setAttribute('opacity', '0.85');
+      apSweep.setAttribute('y', lerp(120, 336, (t * 0.45) % 1).toFixed(1));
+      hudText.textContent = 'VERIFIED: AP + LAT ✓';
+
+      fluoroNailAP.setAttribute('opacity', '0.98');
+      fluoroPinAP.setAttribute('opacity', '0.95');
+      fluoroScrewAP.setAttribute('opacity', '0.98');
+      fluoroLatAxis.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', '1');
+    }
+    // === CH 11: Gold Checklist Summary ===
+    else {
+      layerMainSurg.setAttribute('opacity', '0');
+      layerSummary.setAttribute('opacity', '1');
+      fluoroNailAP.setAttribute('opacity', '0.98');
+      fluoroPinAP.setAttribute('opacity', '0.95');
+      fluoroScrewAP.setAttribute('opacity', '0.98');
+      fluoroLatAxis.setAttribute('opacity', '1');
+      fluoroLatDot.setAttribute('opacity', '1');
+    }
+
+    scrubber.value = t.toFixed(1);
+    timeCur.textContent = fmt(t);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (playing) {
+      currentTime += dt * speed;
+      if (currentTime >= TOTAL) {
+        currentTime = 0;
+        lastChIdx = -1;
+      }
+      render(currentTime);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPlaying(v) {
+    playing = v;
+    playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    pauseBadge.classList.toggle('show', !playing);
+    if (!playing) stopVoice();
+    else { ensureAudio(); speak(CHAPTERS[getChapterIdx(currentTime)].script); }
+  }
+
+  function jumpTo(sec) {
+    currentTime = clamp(sec, 0, TOTAL - 0.1);
+    lastChIdx = -1;
+    render(currentTime);
+  }
+
+  // Events
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  tapLayer.addEventListener('click', () => setPlaying(!playing));
+  restartBtn.addEventListener('click', () => { jumpTo(0); setPlaying(true); });
+  prevBtn.addEventListener('click', () => jumpTo(CHAPTERS[Math.max(0, getChapterIdx(currentTime) - 1)].start));
+  nextBtn.addEventListener('click', () => jumpTo(CHAPTERS[Math.min(CHAPTERS.length - 1, getChapterIdx(currentTime) + 1)].start));
+  scrubber.addEventListener('input', e => { currentTime = parseFloat(e.target.value); render(currentTime); });
+
+  sfxBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn;
+    if (sfxOn) ensureAudio();
+    sfxBtn.classList.toggle('active', sfxOn);
+    sfxBtn.textContent = sfxOn ? '🔊 SFX On' : '🔇 SFX Off';
+    if (sfxOn) beep(620, 0.08, 'sine', 0.05);
+  });
+
+  voiceBtn.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    voiceBtn.classList.toggle('active', voiceOn);
+    voiceBtn.textContent = voiceOn ? '🗣️ Voice On' : '🗣️ Voice Off';
+    if (voiceOn && playing) speak(CHAPTERS[getChapterIdx(currentTime)].script);
+    else stopVoice();
+  });
+
+  document.querySelectorAll('.speed-seg button').forEach(b => {
+    b.addEventListener('click', () => {
+      speed = parseFloat(b.dataset.speed);
+      document.querySelectorAll('.speed-seg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  labelsBtn.addEventListener('click', () => {
+    labelsOn = !labelsOn;
+    labelsBtn.classList.toggle('active', labelsOn);
+    render(currentTime);
+  });
+  cleanBtn.addEventListener('click', () => document.body.classList.add('clean-mode'));
+  exitCleanBtn.addEventListener('click', () => document.body.classList.remove('clean-mode'));
+
+  wmInput.addEventListener('input', e => {
+    const val = e.target.value.trim();
+    watermark.textContent = val;
+    watermark.classList.toggle('hidden', !val);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.code === 'ArrowRight') nextBtn.click();
+    else if (e.code === 'ArrowLeft') prevBtn.click();
+    else if (e.key === 'l' || e.key === 'L') labelsBtn.click();
+    else if (e.key === 'c' || e.key === 'C') document.body.classList.toggle('clean-mode');
+    else if (e.code === 'Escape') document.body.classList.remove('clean-mode');
+  });
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
