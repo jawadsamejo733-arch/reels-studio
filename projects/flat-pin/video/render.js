@@ -7,7 +7,7 @@ const CUT=[0,9.3,14.35,18.5,23.75,30.55,41.2,53.75,61.2];
 const warp=t=>{for(let i=1;i<M.length;i++)if(t<M[i][0]){const[a,b]=M[i-1],[c,d]=M[i];return b+(d-b)*(t-a)/(c-a);}return 47.99;};
 (async()=>{const[mode,a,b,c]=process.argv.slice(2);
  const br=await chromium.launch();const pg=await br.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});
- await pg.goto('file://'+__dirname+'/render.html');await pg.evaluate(()=>{document.body.classList.add('capture-mode');return document.fonts.ready;});
+ await pg.goto('file://'+__dirname+'/'+(process.env.PAGE||'render_bw.html'));await pg.evaluate(()=>{document.body.classList.add('capture-mode');return document.fonts.ready;});
  const shot=async(t,p)=>{let i=CUT.findIndex((x,k)=>t<CUT[k+1]);if(i<0)i=7;const u=(t-CUT[i])/(CUT[i+1]-CUT[i]);
   await pg.evaluate(([s,z])=>{window.__seek(s);document.getElementById('stage').style.transformOrigin='50% 5%';document.getElementById('stage').style.transform=`scale(${z})`;},[warp(t),1+0.012*u]);
   await pg.screenshot({path:p,type:'jpeg',quality:95});};
