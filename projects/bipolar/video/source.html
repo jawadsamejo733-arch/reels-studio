@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bipolar Hip Hemiarthroplasty — Posterolateral Approach (5:30 Explainer)</title>
+<style>
+  :root {
+    --bg: #070e1b;
+    --panel: #0f1a2e;
+    --panel-2: #14223b;
+    --border: #1f3152;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background:
+      radial-gradient(1100px 600px at 10% 0%, #102442 0%, transparent 60%),
+      radial-gradient(900px 600px at 95% 100%, #092c34 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
+    align-items: start;
+  }
+  .video-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .top-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .top-title { display: flex; align-items: center; gap: 10px; }
+  .badge-live {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45); color: var(--cyan);
+  }
+  .top-title h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .runtime-pill { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .stage-box {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #081220; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.58), 0 0 0 1px rgba(148,163,184,0.2);
+    user-select: none;
+  }
+  .stage-box svg#stage { width: 100%; height: 100%; display: block; }
+
+  .progress-segments {
+    position: absolute; top: 8px; left: 12px; right: 12px;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; z-index: 8; pointer-events: none;
+  }
+  .seg { height: 3px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+  .seg > span { display: block; height: 100%; width: 0%; background: #38bdf8; border-radius: 99px; }
+
+  .tap-layer {
+    position: absolute; inset: 0; z-index: 7; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pause-badge {
+    width: 72px; height: 72px; border-radius: 999px;
+    background: rgba(8,18,32,0.72); border: 1.5px solid rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    opacity: 0; transform: scale(0.86); transition: opacity 0.2s, transform 0.2s; backdrop-filter: blur(8px);
+  }
+  .pause-badge.show { opacity: 1; transform: scale(1); }
+
+  .ch-toast {
+    position: absolute; top: 18px; left: 50%; transform: translate(-50%, -14px);
+    background: rgba(8,22,42,0.92); border: 1px solid rgba(34,211,238,0.55);
+    color: #fff; padding: 6px 14px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    z-index: 10; pointer-events: none; opacity: 0; transition: opacity 0.25s, transform 0.25s;
+    backdrop-filter: blur(8px); box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+  }
+  .ch-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 99px;
+    background: #10b981; margin-right: 6px; box-shadow: 0 0 8px #10b981;
+  }
+
+  .watermark {
+    position: absolute; top: 22px; right: 18px; z-index: 8;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    color: rgba(241,245,249,0.78); background: rgba(8,18,32,0.56);
+    border: 1px solid rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px;
+    pointer-events: none; backdrop-filter: blur(6px);
+  }
+  .watermark.hidden { display: none; }
+
+  .controls {
+    background: rgba(15,26,46,0.88); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .scrub-row {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  input[type="range"].scrubber { flex: 1; accent-color: var(--cyan); height: 6px; cursor: pointer; }
+  .btn-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button.btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 7px 11px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s, border-color 0.15s;
+  }
+  button.btn:hover { background: #1c2f52; border-color: #324f82; }
+  button.btn.primary {
+    background: linear-gradient(135deg, #06b6d4, #0284c7); border-color: transparent; color: #fff; padding: 7px 16px;
+  }
+  button.btn.primary:hover { background: linear-gradient(135deg, #22d3ee, #0284c7); }
+  button.btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(34,211,238,0.12); }
+  .speed-seg {
+    display: inline-flex; background: #0a1426; border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .speed-seg button {
+    background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+    padding: 5px 8px; border-radius: 7px; cursor: pointer;
+  }
+  .speed-seg button.active { background: #1e3357; color: #fff; }
+  .shortcut-hint { font-size: 10.5px; color: var(--muted); text-align: center; }
+  .shortcut-hint kbd {
+    background: #0a1426; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; color: #cbd5e1;
+  }
+
+  .narration-card {
+    background: rgba(15,26,46,0.85); border: 1px solid var(--border); border-radius: 14px; padding: 12px 15px;
+  }
+  .narr-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+  .narr-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); }
+  .narr-chapter { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .narr-text { font-size: 13.5px; line-height: 1.55; color: #e2e8f0; }
+
+  .sidebar {
+    background: rgba(15,26,46,0.9); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    max-height: calc(100vh - 30px); position: sticky; top: 14px;
+  }
+  .side-head {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .chapter-list { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; padding-right: 4px; flex: 1; }
+  .ch-item {
+    display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(9,17,32,0.65); border: 1px solid transparent; color: var(--text);
+    cursor: pointer; text-align: left; transition: background 0.15s, border-color 0.15s; width: 100%;
+  }
+  .ch-item:hover { background: rgba(24,40,68,0.72); }
+  .ch-item.active { background: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.55); }
+  .ch-num {
+    width: 22px; height: 22px; border-radius: 6px; background: rgba(148,163,184,0.16); color: var(--muted);
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ch-item.active .ch-num { background: var(--cyan); color: #06283d; }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .custom-brand { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .custom-brand label { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .custom-brand input {
+    background: #091324; border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; color: var(--text); font-size: 12px; outline: none;
+  }
+  .custom-brand input:focus { border-color: var(--cyan); }
+
+  body.clean-mode .app { grid-template-columns: 1fr; max-width: 100%; padding: 0; height: 100vh; align-items: center; }
+  body.clean-mode .top-meta, body.clean-mode .controls, body.clean-mode .narration-card, body.clean-mode .sidebar { display: none; }
+  body.clean-mode .stage-box { border-radius: 0; max-height: 100vh; margin: 0 auto; box-shadow: none; }
+  .exit-clean {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 60;
+    background: rgba(8,18,32,0.78); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px);
+  }
+  body.clean-mode .exit-clean { display: inline-flex; }
+
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .chapter-list { max-height: 290px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="exit-clean" id="exitCleanBtn" type="button">✕ Exit Clean View</button>
+
+<div class="app">
+  <div class="video-col">
+    <div class="top-meta">
+      <div class="top-title">
+        <span class="badge-live">12 Chapters · 5:30</span>
+        <h1>Bipolar Hemiarthroplasty — Posterolateral Approach</h1>
+      </div>
+      <span class="runtime-pill">Southern / Moore Route</span>
+    </div>
+
+    <div class="stage-box" id="stageBox">
+      <div class="progress-segments" id="progressSegs"></div>
+      <div class="tap-layer" id="tapLayer" title="Click to play/pause">
+        <div class="pause-badge" id="pauseBadge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="ch-toast" id="chToast"><span class="toast-dot"></span><span id="chToastText">Chapter 1</span></div>
+      <div class="watermark" id="watermark">Core Surgical Series</div>
+
+      <svg id="stage" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#071324"/>
+            <stop offset="55%" stop-color="#0c2038"/>
+            <stop offset="100%" stop-color="#071829"/>
+          </linearGradient>
+          <radialGradient id="topGlow" cx="35%" cy="15%" r="65%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="headSphere" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#fff8ea"/>
+            <stop offset="48%" stop-color="#f0d9b5"/>
+            <stop offset="82%" stop-color="#d4b07e"/>
+            <stop offset="100%" stop-color="#b48c58"/>
+          </radialGradient>
+          <linearGradient id="shaftSculpt" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b89262"/>
+            <stop offset="12%" stop-color="#f7ead2"/>
+            <stop offset="28%" stop-color="#edd6b0"/>
+            <stop offset="50%" stop-color="#d9ba8c"/>
+            <stop offset="76%" stop-color="#f2e1c4"/>
+            <stop offset="92%" stop-color="#cfa977"/>
+            <stop offset="100%" stop-color="#9e784c"/>
+          </linearGradient>
+          <linearGradient id="pelvisGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e9d2ad"/>
+            <stop offset="60%" stop-color="#cfa978"/>
+            <stop offset="100%" stop-color="#a8804f"/>
+          </linearGradient>
+          <linearGradient id="canalGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6b4429" stop-opacity="0.48"/>
+            <stop offset="50%" stop-color="#8c5c39" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#5d381e" stop-opacity="0.48"/>
+          </linearGradient>
+          <linearGradient id="cobaltChrome" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="35%" stop-color="#cbd5e1"/>
+            <stop offset="70%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+          <radialGradient id="bipolarOuter" cx="36%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="40%" stop-color="#cbd5e1"/>
+            <stop offset="78%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </radialGradient>
+          <radialGradient id="bipolarInner" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </radialGradient>
+          <linearGradient id="muscleRed" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#991b1b"/>
+            <stop offset="50%" stop-color="#dc2626"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </linearGradient>
+          <linearGradient id="fluoroBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="50%" stop-color="#b4beca"/>
+            <stop offset="100%" stop-color="#8d99a6"/>
+          </linearGradient>
+          <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c7a4"/>
+            <stop offset="100%" stop-color="#c98e68"/>
+          </linearGradient>
+          <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="1" fill="#0f172a" opacity="0.1"/>
+          </pattern>
+          <radialGradient id="fluoroVig" cx="50%" cy="50%" r="65%">
+            <stop offset="65%" stop-color="#0f172a" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.28"/>
+          </radialGradient>
+          <linearGradient id="sweepGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#10b981" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.38"/>
+          </filter>
+          <clipPath id="clipRightAP">
+            <rect x="614" y="122" width="312" height="218" rx="14"/>
+          </clipPath>
+        
+          <radialGradient id="acetCavity" cx="42%" cy="48%" r="60%">
+            <stop offset="0%" stop-color="#1e293b" stop-opacity="0.58"/>
+            <stop offset="70%" stop-color="#475569" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pelvisRealistic" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6e7ca"/>
+            <stop offset="40%" stop-color="#e2c291"/>
+            <stop offset="78%" stop-color="#bf935c"/>
+            <stop offset="100%" stop-color="#8f663a"/>
+          </linearGradient>
+          <linearGradient id="nerveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b45309"/>
+            <stop offset="32%" stop-color="#fde047"/>
+            <stop offset="68%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+          <linearGradient id="tendonWhite" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e2e8f0"/>
+            <stop offset="50%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+</defs>
+
+        <!-- Background & Subtle Grid -->
+        <rect x="0" y="0" width="960" height="540" fill="url(#bgMain)"/>
+        <rect x="0" y="0" width="960" height="540" fill="url(#topGlow)"/>
+        <g opacity="0.055" stroke="#7dd3fc" stroke-width="1">
+          <line x1="0" y1="90" x2="960" y2="90"/><line x1="0" y1="180" x2="960" y2="180"/>
+          <line x1="0" y1="270" x2="960" y2="270"/><line x1="0" y1="360" x2="960" y2="360"/>
+          <line x1="0" y1="450" x2="960" y2="450"/><line x1="160" y1="0" x2="160" y2="540"/>
+          <line x1="320" y1="0" x2="320" y2="540"/><line x1="480" y1="0" x2="480" y2="540"/>
+          <line x1="640" y1="0" x2="640" y2="540"/><line x1="800" y1="0" x2="800" y2="540"/>
+        </g>
+
+        <!-- HEADER -->
+        <g id="hdr">
+          <rect x="30" y="24" width="138" height="24" rx="12" fill="rgba(34,211,238,0.16)" stroke="rgba(34,211,238,0.55)" stroke-width="1"/>
+          <text id="hdrTag" x="99" y="40" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="800" letter-spacing="1">CHAPTER 1 / 12</text>
+          <text id="hdrTitle" x="182" y="43" fill="#ffffff" font-size="21.5" font-weight="800" letter-spacing="-0.2">Indications &amp; Pre-Op Planning</text>
+          <text id="hdrSub" x="30" y="72" fill="#94a3b8" font-size="13.5" font-weight="500">Displaced femoral neck fracture (Garden III / IV) — preserve native acetabulum</text>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- MAIN SURGICAL ANATOMY CANVAS (x:30..588, y:92..474)           -->
+        <!-- ============================================================= -->
+        <g id="layerMainHip">
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(10,22,40,0.74)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" filter="url(#shadow)"/>
+          <text x="48" y="114" fill="#7dd3fc" font-size="10.5" font-weight="800" letter-spacing="0.8">POSTEROLATERAL HIP ANATOMY (RIGHT HIP VIEW)</text>
+
+          <!-- Telemetry HUD -->
+          <g transform="translate(46, 126)">
+            <rect x="0" y="0" width="184" height="24" rx="12" fill="rgba(15,23,42,0.88)" stroke="rgba(34,211,238,0.45)" stroke-width="1"/>
+            <text id="hudText" x="92" y="15.5" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="800" letter-spacing="0.4">GARDEN III/IV · BIPOLAR</text>
+          </g>
+
+          <!-- PELVIS / ACETABULUM (sculpted organic ilium, labrum & ischial rim) -->
+          <g id="pelvisGroup">
+            <!-- Outer sculpted pelvic wall (ilium wing -> posterior acetabular wall -> ischial tuberosity) -->
+            <path d="M 340 128
+                     C 368 112 424 106 472 122
+                     C 496 130 508 158 506 198
+                     C 504 236 488 268 462 292
+                     C 442 310 416 312 400 296
+                     C 386 282 384 268 394 260
+                     C 418 250 434 226 436 196
+                     C 438 164 416 144 384 142
+                     C 364 141 350 148 340 156
+                     C 332 146 332 136 340 128 Z"
+                  fill="url(#pelvisRealistic)" stroke="#855f34" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Subtle pelvic rim & iliac trabeculae -->
+            <path d="M 354 128 C 392 118 440 118 476 134" fill="none" stroke="#fff7e6" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/>
+            <path d="M 488 154 C 498 188 494 232 474 268" fill="none" stroke="#7c542b" stroke-width="1.6" opacity="0.35"/>
+            <path d="M 366 134 C 402 128 448 136 468 166" fill="none" stroke="#a07446" stroke-width="1.1" opacity="0.28"/>
+            <path d="M 472 188 C 474 222 462 254 440 278" fill="none" stroke="#a07446" stroke-width="1.1" opacity="0.28"/>
+            <!-- Deep acetabular socket concavity -->
+            <path d="M 346 156 C 374 142 418 148 430 188 C 440 222 422 254 390 264 Z"
+                  fill="url(#acetCavity)"/>
+            <!-- Smooth native hyaline articular cartilage rim + labrum -->
+            <path d="M 344 156 C 368 140 420 146 434 188 C 444 224 426 258 394 268"
+                  fill="none" stroke="#bae6fd" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+            <path d="M 346 156 C 370 142 418 148 432 188 C 442 222 424 256 394 266"
+                  fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+            <!-- Acetabular rim lip highlight -->
+            <path d="M 340 156 L 348 162" stroke="#e2e8f0" stroke-width="2" opacity="0.5"/>
+          </g>
+
+          <!-- SCIATIC NERVE (multi-fascicle anatomical nerve trunk) -->
+          <g id="sciaticNerve" opacity="0.94">
+            <!-- Soft protective halo -->
+            <path d="M 482 132 C 502 194 506 270 486 356 L 470 442"
+                  fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round" opacity="0.16"/>
+            <!-- Main shaded epineurium trunk -->
+            <path d="M 482 132 C 502 194 506 270 486 356 L 470 442"
+                  fill="none" stroke="url(#nerveGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <!-- Longitudinal nerve fascicle striations -->
+            <path d="M 480 132 C 500 194 504 270 484 356 L 468 442"
+                  fill="none" stroke="#fef9c3" stroke-width="1.1" opacity="0.72"/>
+            <path d="M 484 132 C 504 194 508 270 488 356 L 472 442"
+                  fill="none" stroke="#a16207" stroke-width="1" opacity="0.55"/>
+          </g>
+
+          <!-- HYPER-REALISTIC SCULPTED PROXIMAL FEMUR -->
+          <g id="femurBase">
+            <!-- Organic shaft + flared metaphysis + rounded GT + posteromedial LT -->
+            <path d="M 218 272
+                     C 210 242 206 214 216 196
+                     C 226 180 250 176 262 188
+                     C 272 198 282 204 300 202
+                     L 326 248
+                     C 314 264 306 276 304 288
+                     C 318 292 328 300 326 312
+                     C 324 324 310 330 298 328
+                     C 292 358 290 402 290 470
+                     L 222 470
+                     C 222 396 218 332 218 272 Z"
+                  fill="url(#shaftSculpt)" stroke="#855f34" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Medullary canal cavity -->
+            <path d="M 238 258 L 236 318 C 237 364 238 412 238 470 L 276 470 C 276 412 278 364 278 318 L 276 266 Z"
+                  fill="url(#canalGrad)"/>
+            <!-- Dual thick ivory cortical bone walls -->
+            <path d="M 224 272 C 224 328 228 390 228 468" fill="none" stroke="#fff7e6" stroke-width="5.2" opacity="0.54"/>
+            <path d="M 290 328 C 286 382 284 420 284 468" fill="none" stroke="#fff7e6" stroke-width="4.2" opacity="0.4"/>
+            <!-- Sculpted GT crest highlight & intertrochanteric line -->
+            <path d="M 222 198 C 230 185 248 183 258 193 C 266 202 262 222 250 242"
+                  fill="none" stroke="#fff8e8" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+            <path d="M 244 202 Q 270 240 296 286" fill="none" stroke="#a87c4b" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.42"/>
+            <!-- Medial calcar femorale reinforced ivory arch -->
+            <path d="M 326 248 C 314 262 306 274 300 288" fill="none" stroke="#fff5df" stroke-width="3.5" opacity="0.72"/>
+            <!-- Lesser trochanter specular boss -->
+            <ellipse cx="312" cy="308" rx="8.5" ry="6" transform="rotate(-14, 312, 308)" fill="#fff3da" opacity="0.6"/>
+          </g>
+
+          <!-- Fractured Femoral Neck + Head (realistic spherical head + trabecular pattern!) -->
+          <g id="nativeHeadGroup" transform="translate(0, 0)">
+            <!-- Concave hourglass neck bridge -->
+            <path id="nativeNeckBridge" d="M 296 202 C 318 196 336 188 352 178 L 352 242 C 338 248 326 254 316 258 Z"
+                  fill="url(#shaftSculpt)" stroke="#855f34" stroke-width="1.6"/>
+            <!-- Spherical Femoral Head -->
+            <circle cx="386" cy="206" r="46" fill="url(#headSphere)" stroke="#855f34" stroke-width="1.8"/>
+            <!-- Hyaline cartilage glossy crescent -->
+            <path d="M 358 172 A 44 44 0 0 1 428 214 A 48 48 0 0 0 364 170 Z" fill="#e0f2fe" opacity="0.58"/>
+            <path d="M 352 180 A 40 40 0 0 1 422 198" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.58"/>
+            <!-- Fovea capitis dimple -->
+            <ellipse cx="422" cy="198" rx="4.5" ry="6.5" transform="rotate(-16, 422, 198)" fill="#a87c4b" opacity="0.58"/>
+            <!-- Primary compressive & tensile trabecular bone arcs -->
+            <g stroke="#9a6e3e" fill="none" stroke-linecap="round" opacity="0.28">
+              <path d="M 392 170 C 360 194 332 222 310 256" stroke-width="1.2"/>
+              <path d="M 402 176 C 370 200 340 228 318 258" stroke-width="1.1"/>
+              <path d="M 382 168 C 350 182 322 200 302 228" stroke-width="1.05"/>
+              <path d="M 396 216 C 364 202 332 198 302 212" stroke-width="1"/>
+            </g>
+            <!-- Displaced Subcapital / Transcervical Fracture Line (Garden III/IV) -->
+            <path id="neckFractureLine" d="M 332 184 L 340 202 L 333 218 L 344 234 L 338 248"
+                  fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Corkscrew Head Extractor (Ch 6) -->
+          <g id="corkscrewGroup" transform="translate(386, 150)" opacity="0">
+            <rect x="-4" y="-58" width="8" height="46" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="-26" y="-64" width="52" height="10" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+            <path d="M 0 -12 C 6 -4 -6 4 0 12 C 6 20 -6 28 0 36" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Sizing Caliper Ring (Ch 6) -->
+          <g id="caliperGroup" transform="translate(386, 206)" opacity="0">
+            <circle cx="0" cy="0" r="50" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <rect x="-44" y="-76" width="88" height="22" rx="11" fill="rgba(15,23,42,0.92)" stroke="#22d3ee" stroke-width="1.2"/>
+            <text x="0" y="-61.5" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">HEAD Ø 47 mm</text>
+          </g>
+
+          <!-- Neck Osteotomy Line & Oscillating Saw (Ch 7) -->
+          <g id="osteotomyGroup" opacity="0">
+            <line x1="286" y1="202" x2="328" y2="256" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4"/>
+            <g id="sawBlade" transform="translate(274, 186) rotate(48)">
+              <rect x="-12" y="-52" width="24" height="54" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+              <path d="M -12 2 L -8 8 L -4 2 L 0 8 L 4 2 L 8 8 L 12 2" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            </g>
+            <rect x="64" y="294" width="144" height="36" rx="9" fill="rgba(15,23,42,0.9)" stroke="#facc15" stroke-width="1"/>
+            <text x="136" y="310" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="800">NECK CUT (~45°)</text>
+            <text x="136" y="324" text-anchor="middle" fill="#e2e8f0" font-size="9.5">1–1.5 cm above LT</text>
+          </g>
+
+          <!-- Short External Rotators + Stay Sutures (Ch 4, 5, 11) -->
+          <g id="rotatorsGroup" opacity="0">
+            <!-- Piriformis + Gemelli / Obturator internus bands -->
+            <!-- Muscle bellies -->
+            <path id="rotBand1" d="M 268 212 Q 366 194 468 184" fill="none" stroke="url(#muscleRed)" stroke-width="13" stroke-linecap="round"/>
+            <path id="rotBand2" d="M 276 232 Q 370 218 468 214" fill="none" stroke="url(#muscleRed)" stroke-width="12" stroke-linecap="round" opacity="0.94"/>
+            <path id="rotBand3" d="M 284 252 Q 374 242 466 244" fill="none" stroke="url(#muscleRed)" stroke-width="11" stroke-linecap="round" opacity="0.9"/>
+            <!-- Striated muscle fibers -->
+            <path d="M 286 210 Q 372 194 460 184" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.35"/>
+            <path d="M 294 230 Q 376 218 460 214" fill="none" stroke="#fca5a5" stroke-width="1.1" opacity="0.35"/>
+            <!-- Crisp white tendinous insertions at posterior GT -->
+            <path d="M 250 214 L 278 210" fill="none" stroke="url(#tendonWhite)" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M 258 235 L 284 231" fill="none" stroke="url(#tendonWhite)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 268 255 L 292 251" fill="none" stroke="url(#tendonWhite)" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- Stay suture blue loops -->
+            <g id="staySutures" opacity="0">
+              <circle cx="292" cy="208" r="5" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <line x1="287" y1="208" x2="230" y2="188" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="296" cy="230" r="5" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <line x1="291" y1="230" x2="232" y2="220" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="150" y="182" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">TAGGED STAY SUTURES</text>
+            </g>
+          </g>
+
+          <!-- Skin Incision Curved Posterolateral (Ch 3) -->
+          <g id="incisionGroup" opacity="0">
+            <path d="M 326 130 C 282 178 248 216 248 274 L 248 378"
+                  fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 326 130 C 282 178 248 216 248 274 L 248 378"
+                  fill="none" stroke="#fecdd3" stroke-width="1.8" stroke-dasharray="6,5"/>
+            <g id="scalpelCurved" transform="translate(326, 130)">
+              <g transform="rotate(-38)">
+                <rect x="-4" y="-56" width="8" height="44" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+                <path d="M -3 -12 L 4 -12 L 0 4 Z" fill="#f8fafc"/>
+              </g>
+            </g>
+            <rect x="64" y="148" width="166" height="42" rx="10" fill="rgba(15,23,42,0.9)" stroke="#f43f5e" stroke-width="1.2"/>
+            <text x="147" y="166" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="800">CURVED 10–15 cm</text>
+            <text x="147" y="181" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Posterior GT toward PSIS</text>
+          </g>
+
+          <!-- Sequential Broach / Rasp (Ch 8) -->
+          <g id="broachGroup" transform="translate(0, -90)" opacity="0">
+            <path d="M 244 218 L 284 226 L 266 404 Q 257 416 248 404 L 242 268 Z"
+                  fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
+            <g stroke="#0f172a" stroke-width="2" opacity="0.75">
+              <line x1="244" y1="248" x2="278" y2="254"/>
+              <line x1="245" y1="272" x2="276" y2="278"/>
+              <line x1="246" y1="296" x2="274" y2="302"/>
+              <line x1="247" y1="320" x2="272" y2="326"/>
+              <line x1="248" y1="344" x2="270" y2="350"/>
+            </g>
+            <rect x="256" y="154" width="8" height="64" rx="2" fill="#94a3b8"/>
+            <rect x="234" y="144" width="52" height="12" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+          </g>
+
+          <!-- Final Bipolar Prosthesis (Stem + Inner 28mm Ball + Outer Shell!) (Ch 9–11) -->
+          <g id="bipolarImplant" transform="translate(0, -100)" opacity="0">
+            <!-- Tapered cemented/press-fit femoral stem -->
+            <path d="M 244 224 L 284 232 L 266 410 Q 257 422 248 410 L 242 272 Z"
+                  fill="url(#cobaltChrome)" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Collar / trunnion neck angled at 132° -->
+            <polygon points="274,234 294,254 358,214 344,194" fill="url(#cobaltChrome)" stroke="#1e293b" stroke-width="1.3"/>
+            <!-- Bipolar Outer Stainless Shell (47mm) -->
+            <circle cx="386" cy="206" r="44" fill="url(#bipolarOuter)" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Polyethylene liner ring (subtle ivory cutaway!) -->
+            <circle cx="386" cy="206" r="35" fill="none" stroke="#f8fafc" stroke-width="6" opacity="0.55" stroke-dasharray="14,4"/>
+            <!-- Inner 28mm Articulating Head (dual bearing!) -->
+            <circle cx="386" cy="206" r="24" fill="url(#bipolarInner)" stroke="#e0f2fe" stroke-width="1.6"/>
+            <circle cx="378" cy="198" r="6" fill="#ffffff" opacity="0.45"/>
+          </g>
+
+          <!-- Posterior Repair Green Transosseous Sutures (Ch 11) -->
+          <g id="repairSutures" opacity="0">
+            <path d="M 262 214 L 314 204 M 264 236 L 316 228 M 268 256 L 316 250"
+                  stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4,3"/>
+            <circle cx="262" cy="214" r="4" fill="#10b981"/>
+            <circle cx="264" cy="236" r="4" fill="#10b981"/>
+            <circle cx="268" cy="256" r="4" fill="#10b981"/>
+            <rect x="64" y="346" width="166" height="44" rx="10" fill="rgba(6,78,59,0.9)" stroke="#34d399" stroke-width="1.2"/>
+            <text x="147" y="364" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">POSTERIOR REPAIR ✓</text>
+            <text x="147" y="379" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Cuts dislocation risk sharply</text>
+          </g>
+
+          <!-- Toggleable Anatomy Labels -->
+          <g id="anatomyLabels" opacity="0.94">
+            <line x1="454" y1="142" x2="494" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="454" cy="142" r="2.5" fill="#22d3ee"/>
+            <text x="498" y="125" fill="#e2e8f0" font-size="9.5" font-weight="700">Acetabulum</text>
+
+            <line x1="498" y1="242" x2="520" y2="242" stroke="#facc15" stroke-width="1"/>
+            <circle cx="498" cy="242" r="2.5" fill="#facc15"/>
+            <text x="524" y="239" fill="#fde047" font-size="9.5" font-weight="800">Sciatic</text>
+            <text x="524" y="250" fill="#fde047" font-size="9.5" font-weight="800">Nerve</text>
+
+            <line x1="222" y1="196" x2="176" y2="206" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="222" cy="196" r="2.5" fill="#22d3ee"/>
+            <text x="172" y="209" text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="700">Greater Troch.</text>
+
+            <line x1="316" y1="308" x2="366" y2="322" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="316" cy="308" r="2.5" fill="#22d3ee"/>
+            <text x="370" y="325" fill="#e2e8f0" font-size="9.5" font-weight="700">Lesser Trochanter</text>
+
+            <line x1="256" y1="364" x2="188" y2="364" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="256" cy="364" r="2.5" fill="#22d3ee"/>
+            <text x="184" y="367" text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="700">Medullary Canal</text>
+          </g>
+
+          <!-- Bottom Pearl Strip inside main canvas -->
+          <rect x="44" y="446" width="530" height="20" rx="6" fill="rgba(15,23,42,0.75)"/>
+          <text id="mainCanvasPearl" x="309" y="460" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Template head diameter, stem offset, and leg length before scrubbing.</text>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- LATERAL DECUBITUS POSITIONING VIEW (Ch 2)                     -->
+        <!-- ============================================================= -->
+        <g id="layerPositioning" opacity="0">
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(10,22,40,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" filter="url(#shadow)"/>
+          <text x="48" y="116" fill="#7dd3fc" font-size="10.5" font-weight="800" letter-spacing="0.8">LATERAL DECUBITUS POSITIONING (AFFECTED HIP UP)</text>
+          <!-- Table -->
+          <rect x="74" y="268" width="440" height="22" rx="7" fill="#334155" stroke="#64748b" stroke-width="1.4"/>
+          <rect x="196" y="290" width="40" height="82" rx="5" fill="#1e293b"/>
+          <rect x="348" y="290" width="40" height="82" rx="5" fill="#1e293b"/>
+          <!-- Side-lying patient silhouette -->
+          <circle cx="132" cy="232" r="22" fill="url(#skinTone)"/>
+          <rect x="156" y="210" width="184" height="58" rx="22" fill="#0f766e" stroke="#14b8a6" stroke-width="1.5"/>
+          <line x1="336" y1="234" x2="478" y2="234" stroke="#e9be9b" stroke-width="22" stroke-linecap="round"/>
+          <!-- Anterior & Posterior Bolsters -->
+          <rect x="272" y="182" width="22" height="88" rx="6" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+          <text x="283" y="172" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="800">PUBIC BOLSTER</text>
+          <rect x="210" y="182" width="22" height="88" rx="6" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+          <text x="221" y="172" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">SACRAL BOLSTER</text>
+          <!-- Affected hip highlight ring -->
+          <circle cx="314" cy="232" r="18" fill="rgba(244,63,94,0.22)" stroke="#f43f5e" stroke-width="2.4"/>
+          <text x="380" y="216" fill="#fda4af" font-size="10" font-weight="800">AFFECTED HIP UP</text>
+          <!-- 3 cards -->
+          <g transform="translate(52, 392)">
+            <rect x="0" y="0" width="164" height="56" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(34,211,238,0.45)"/>
+            <text x="82" y="22" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">1. LEVEL PELVIS</text>
+            <text x="82" y="40" text-anchor="middle" fill="#cbd5e1" font-size="10">Lock bolsters squarely</text>
+            <rect x="176" y="0" width="164" height="56" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(34,211,238,0.45)"/>
+            <text x="258" y="22" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">2. AXILLARY ROLL</text>
+            <text x="258" y="40" text-anchor="middle" fill="#cbd5e1" font-size="10">Protect brachial plexus</text>
+            <rect x="352" y="0" width="164" height="56" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(34,211,238,0.45)"/>
+            <text x="434" y="22" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="800">3. PAD FIBULA</text>
+            <text x="434" y="40" text-anchor="middle" fill="#cbd5e1" font-size="10">Spare peroneal nerve</text>
+          </g>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- SUMMARY CHECKLIST + POSTERIOR PRECAUTIONS (Ch 12)             -->
+        <!-- ============================================================= -->
+        <g id="layerSummary" opacity="0">
+          <rect x="30" y="92" width="558" height="382" rx="18" fill="rgba(6,40,36,0.84)" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" filter="url(#shadow)"/>
+          <text x="309" y="130" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" letter-spacing="1.4">POSTEROLATERAL BIPOLAR — GOLD CHECKLIST</text>
+          <g transform="translate(56, 152)">
+            <rect x="0" y="0" width="506" height="42" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="18" y="26" fill="#10b981" font-size="14" font-weight="900">✓</text>
+            <text x="40" y="26" fill="#fff" font-size="13" font-weight="700">1. Protect Sciatic Nerve — Hip Extended, Knee Flexed</text>
+            <rect x="0" y="52" width="506" height="42" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="18" y="78" fill="#10b981" font-size="14" font-weight="900">✓</text>
+            <text x="40" y="78" fill="#fff" font-size="13" font-weight="700">2. Tag Rotators &amp; Capsule Before Detachment</text>
+            <rect x="0" y="104" width="506" height="42" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="18" y="130" fill="#10b981" font-size="14" font-weight="900">✓</text>
+            <text x="40" y="130" fill="#fff" font-size="13" font-weight="700">3. Exact Head Sizing + 15–20° Stem Anteversion</text>
+            <rect x="0" y="156" width="506" height="42" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(52,211,153,0.35)"/>
+            <text x="18" y="182" fill="#10b981" font-size="14" font-weight="900">✓</text>
+            <text x="40" y="182" fill="#fff" font-size="13" font-weight="700">4. Robust Posterior Capsule + Rotator Repair</text>
+            <rect x="0" y="212" width="506" height="58" rx="10" fill="rgba(120,53,15,0.65)" stroke="#f59e0b" stroke-width="1.2"/>
+            <text x="253" y="234" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">EARLY POSTERIOR HIP PRECAUTIONS</text>
+            <text x="253" y="255" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Avoid: Flexion &gt; 90°  •  Adduction past midline  •  Internal Rotation</text>
+          </g>
+        </g>
+
+        <!-- ============================================================= -->
+        <!-- RIGHT PANEL: BIPOLAR DUAL-BEARING CUTAWAY + ANTEVERSION DIAL  -->
+        <!-- ============================================================= -->
+        <g id="rightPanel" filter="url(#shadow)">
+          <!-- Top Right: Dual-Articulation / AP Check Card -->
+          <rect x="606" y="92" width="328" height="256" rx="18" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+          <text x="622" y="114" fill="#cbd5e1" font-size="10.5" font-weight="800" letter-spacing="0.8">BIPOLAR DUAL-BEARING VIEW</text>
+          <rect x="614" y="122" width="312" height="218" rx="14" fill="url(#fluoroBg)"/>
+          <g clip-path="url(#clipRightAP)">
+            <!-- Zoomed Bipolar Cross-Section -->
+            <g transform="translate(770, 218)">
+              <!-- Native acetabulum cup arc -->
+              <path d="M -68 -14 A 72 72 0 0 1 68 -14" fill="none" stroke="#475569" stroke-width="14" stroke-linecap="round"/>
+              <path d="M -64 -14 A 66 66 0 0 1 64 -14" fill="none" stroke="#bae6fd" stroke-width="4" opacity="0.85"/>
+              <!-- Outer Metal Shell (Ø47mm) -->
+              <circle cx="0" cy="0" r="52" fill="url(#bipolarOuter)" stroke="#0f172a" stroke-width="2"/>
+              <!-- Polyethylene Inner Liner -->
+              <circle cx="0" cy="0" r="41" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+              <!-- Inner 28mm Ball (rotates subtly!) -->
+              <g id="innerBallSpin">
+                <circle cx="0" cy="0" r="24" fill="url(#bipolarInner)" stroke="#0369a1" stroke-width="1.5"/>
+                <rect x="-8" y="18" width="16" height="44" rx="3" fill="#475569"/>
+              </g>
+              <text x="0" y="-76" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">OUTER: NATIVE CARTILAGE</text>
+              <text x="0" y="76" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">INNER: 28 mm / POLYETHYLENE</text>
+            </g>
+            <rect x="614" y="122" width="312" height="218" fill="url(#scanlines)"/>
+            <rect x="614" y="122" width="312" height="218" fill="url(#fluoroVig)"/>
+            <rect id="apSweep" x="614" y="122" width="312" height="26" fill="url(#sweepGlow)" opacity="0"/>
+            <rect x="630" y="308" width="280" height="24" rx="12" fill="rgba(15,23,42,0.85)"/>
+            <text id="apStatusText" x="770" y="324" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">Pre-op head templating</text>
+          </g>
+
+          <!-- Bottom Right: Live Anteversion & Stability Dial -->
+          <rect x="606" y="356" width="328" height="118" rx="16" fill="#0f1a2e" stroke="#334155" stroke-width="1.5"/>
+          <text x="624" y="378" fill="#7dd3fc" font-size="10" font-weight="800" letter-spacing="0.8">STEM ANTEVERSION &amp; STABILITY</text>
+          <g transform="translate(678, 424)">
+            <circle cx="0" cy="0" r="32" fill="#091324" stroke="#334155" stroke-width="3"/>
+            <line x1="-26" y1="0" x2="26" y2="0" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line id="anteNeedle" x1="0" y1="0" x2="24" y2="-10" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="4" fill="#fff"/>
+          </g>
+          <text x="734" y="408" fill="#ffffff" font-size="22" font-weight="900" id="anteReadout">15°</text>
+          <text x="734" y="426" fill="#94a3b8" font-size="10.5" font-weight="600">Target: 15–20° anteversion</text>
+          <text x="734" y="444" fill="#10b981" font-size="10.5" font-weight="700" id="stabReadout">Shuck test: 1–2 mm stable</text>
+        </g>
+
+        <!-- BOTTOM KEY-METRIC TICKER -->
+        <rect x="30" y="488" width="904" height="34" rx="10" fill="rgba(15,23,42,0.86)" stroke="rgba(34,211,238,0.28)" stroke-width="1"/>
+        <text x="48" y="509" fill="#22d3ee" font-size="11" font-weight="800">KEY PEARL</text>
+        <text id="bottomTicker" x="132" y="509" fill="#e2e8f0" font-size="12" font-weight="600">Bipolar hemiarthroplasty preserves native acetabular cartilage with dual inner/outer motion.</text>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <div class="scrub-row">
+        <span id="timeCur">0:00</span>
+        <input type="range" min="0" max="330" step="0.1" value="0" class="scrubber" id="scrubber" aria-label="Timeline scrubber"/>
+        <span id="timeTot">5:30</span>
+      </div>
+      <div class="btn-bar">
+        <div class="btn-group">
+          <button class="btn" id="prevBtn" type="button">⏮ Prev</button>
+          <button class="btn primary" id="playBtn" type="button">⏸ Pause</button>
+          <button class="btn" id="nextBtn" type="button">Next ⏭</button>
+          <button class="btn" id="restartBtn" type="button">↺</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="sfxBtn" type="button">🔇 SFX Off</button>
+          <button class="btn" id="voiceBtn" type="button">🗣️ Voice Off</button>
+          <div class="speed-seg">
+            <button type="button" data-speed="0.75">0.75×</button>
+            <button type="button" data-speed="1" class="active">1×</button>
+            <button type="button" data-speed="1.25">1.25×</button>
+            <button type="button" data-speed="1.5">1.5×</button>
+          </div>
+          <button class="btn active" id="labelsBtn" type="button">🏷 Labels</button>
+          <button class="btn" id="cleanBtn" type="button">⛶ Clean View</button>
+        </div>
+      </div>
+      <div class="shortcut-hint">Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Chapter · <kbd>L</kbd> Labels · <kbd>C</kbd> Clean View</div>
+    </div>
+
+    <div class="narration-card">
+      <div class="narr-head">
+        <span class="narr-label">Voiceover Script — Current Chapter</span>
+        <span class="narr-chapter" id="narrTime">0:00 – 0:26</span>
+      </div>
+      <div class="narr-text" id="narrText"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="side-head">
+      <span>12 Surgical Chapters</span>
+      <span>5:30 total</span>
+    </div>
+    <div class="chapter-list" id="chapterList"></div>
+    <div class="custom-brand">
+      <label for="wmInput">Custom Watermark / Your Handle</label>
+      <input id="wmInput" type="text" value="Core Surgical Series" placeholder="e.g. @yourhandle"/>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const CHAPTERS = [
+    { start: 0, end: 26, title: "Indications & Pre-Op Planning", sub: "Garden III/IV femoral neck fracture", hud: "GARDEN III/IV · BIPOLAR", ap: "Dual-bearing design overview", pearl: "Template head diameter, stem offset, and leg length before scrubbing.", ticker: "Bipolar hemiarthroplasty preserves native acetabular cartilage with dual inner/outer motion.", script: "Welcome to this detailed guide to Bipolar Hip Hemiarthroplasty via the Posterolateral—or Southern—approach. Primarily indicated for displaced Garden III and IV femoral neck fractures in lower-demand patients, this dual-bearing implant pairs an inner 28 millimeter head inside a polyethylene-lined outer shell that articulates against the native acetabulum." },
+    { start: 26, end: 52, title: "Lateral Decubitus Positioning", sub: "Affected hip up, bolsters locked", hud: "LATERAL DECUBITUS", ap: "Pelvis leveled squarely", pearl: "Lock anterior pubic and posterior sacral bolsters firmly to keep the pelvis vertical.", ticker: "Position with affected hip up, axillary roll placed, and contralateral fibular head padded.", script: "Position the patient in the lateral decubitus position with the affected hip facing upward. Anchor padded pubic and sacral bolsters firmly so the pelvis remains strictly vertical throughout surgery. Place an axillary roll to protect the brachial plexus and pad the downside fibular head to protect the common peroneal nerve." },
+    { start: 52, end: 78, title: "Landmarks & Curved Incision", sub: "10–15 cm posterior GT to PSIS", hud: "INCISION: 10–15 cm", ap: "Split gluteus max inline", pearl: "Center a curved posterolateral incision over the posterior third of the greater trochanter.", ticker: "Incise fascia lata and split gluteus maximus fibers inline with minimal muscle trauma.", script: "Palpate the tip and posterior border of the greater trochanter. Make a ten to fifteen centimeter curved posterolateral incision centered over the posterior third of the trochanter, curving proximally toward the posterior superior iliac spine and extending straight down the femoral shaft. Incise the fascia lata and split gluteus maximus inline." },
+    { start: 78, end: 104, title: "Sciatic Nerve Protection", sub: "Hip extended, knee flexed", hud: "PROTECT SCIATIC NERVE", ap: "Stay directly on bone", pearl: "Always keep the hip extended and knee flexed during exposure to relax the sciatic nerve.", ticker: "Sciatic nerve lies posterior to short external rotators — protect gently with retractor.", script: "Before dividing deep structures, protect the sciatic nerve. Keep the hip extended and the knee flexed to reduce nerve tension. The sciatic nerve courses directly posterior to the short external rotators. Sweep fat gently posteriorly and stay directly against bone without clamping blindly into posterior soft tissue." },
+    { start: 104, end: 134, title: "Short External Rotators & Capsule", sub: "Tag stay sutures before detachment", hud: "TAG ROTATORS & CAPSULE", ap: "Prepare posterior repair", pearl: "Tag piriformis, gemelli, obturator internus, and posterior capsule before sharp release.", ticker: "Internally rotate gently to expose tendons; tag each with heavy braided stay sutures.", script: "Gently internally rotate the hip to bring the piriformis, superior gemellus, obturator internus, and inferior gemellus into clear view. Tag each tendon—and the posterior capsule—with heavy braided stay sutures before sharply detaching them close to the greater trochanter. Tagging now makes anatomical posterior repair fast and reliable later." },
+    { start: 134, end: 162, title: "Head Extraction & Sizing", sub: "Corkscrew + accurate head caliper", hud: "SIZING: Ø47 mm HEAD", ap: "Inspect native cartilage", pearl: "Exact head sizing prevents acetabular cartilage wear and late dislocation.", ticker: "Extract head with corkscrew, clear debris, inspect cartilage, and measure diameter with caliper.", script: "Enter the joint cleanly and extract the fractured femoral head with a corkscrew extractor. Clear residual ligamentum teres and loose bone fragments, then inspect the acetabular cartilage to confirm it is smooth and intact. Measure the extracted femoral head diameter precisely with a sizing caliper—here forty-seven millimeters." },
+    { start: 162, end: 188, title: "Femoral Neck Osteotomy", sub: "45° cut, 1–1.5 cm above LT", hud: "OSTEOTOMY: ~45°", ap: "Preserve medial calcar", pearl: "Cut 1 to 1.5 cm proximal to the lesser trochanter to restore native leg length.", ticker: "Flex, adduct, and internally rotate hip to deliver femur cleanly before oscillating saw cut.", script: "Flex, adduct, and internally rotate the hip to deliver the proximal femur safely out of the wound. Mark the osteotomy approximately one to one point five centimeters proximal to the lesser trochanter at roughly a forty-five degree angle, then perform a crisp oscillating saw cut while protecting the surrounding soft tissues." },
+    { start: 188, end: 216, title: "Canal Prep & Sequential Broaching", sub: "15–20° anteversion aligned to tibia", hud: "BROACH: 15–20° ANTEV.", ap: "Verify press-fit stability", pearl: "Use the flexed tibia as your visual guide to set 15 to 20 degrees of femoral anteversion.", ticker: "Open lateralized entry with box chisel and broach sequentially until tight rotational fit.", script: "Open the femoral canal along the posterolateral trochanteric corner to avoid varus stem placement. Broach sequentially until achieving tight axial and rotational stability against cortical bone. With the knee flexed ninety degrees, align the broach handle fifteen to twenty degrees anterior to the tibial axis to recreate natural femoral anteversion." },
+    { start: 216, end: 244, title: "Trial Reduction & Stability", sub: "Shuck test + 90° flexion / IR check", hud: "TRIAL: SHUCK 1–2 mm", ap: "Check leg length & offset", pearl: "Test flexion to 90° with gentle internal rotation to rule out posterior instability.", ticker: "Verify leg length equality, soft-tissue tension (1–2 mm shuck), and zero posterior impingement.", script: "Place the trial neck and bipolar head and reduce smoothly into the acetabulum. Perform a shuck test—aiming for roughly one to two millimeters of controlled distraction. Confirm equal leg length, flex the hip to ninety degrees with gentle internal rotation to test posterior stability, and check that nothing impinges." },
+    { start: 244, end: 274, title: "Final Bipolar Implant Seating", sub: "Cemented or press-fit + dual head", hud: "FINAL: Ø28 / Ø47 mm", ap: "Dual-bearing snapped ✓", pearl: "Dry the Morse taper completely before impacting the bipolar head firmly into place.", ticker: "Seat final stem at 15–20° anteversion, assemble 28 mm inner head + outer shell, and reduce.", script: "Remove the trial and seat the definitive stem—either with pressurized bone cement and a distal restrictor or as a tight press-fit uncemented stem—matching fifteen to twenty degrees of anteversion. Clean and dry the Morse taper thoroughly, snap and impact the dual-articulation bipolar head, and reduce gently into the socket." },
+    { start: 274, end: 304, title: "Posterior Capsule & Rotator Repair", sub: "Transosseous suture reattachment", hud: "POSTERIOR REPAIR ✓", ap: "Dislocation risk minimized", pearl: "Anatomical repair of the capsule and short external rotators dramatically lowers dislocation risk.", ticker: "Reattach tagged capsule and rotators to posterior GT through drill tunnels, then close in layers.", script: "Now perform the defining closure step of the posterolateral route: drill small transosseous tunnels in the posterior greater trochanter—or repair firmly tendon-to-tendon—and reattach the tagged posterior capsule and short external rotators. Irrigate thoroughly with pulse lavage, confirm hemostasis, and close fascia lata and skin cleanly in layers." },
+    { start: 304, end: 330, title: "Gold Checklist & Precautions", sub: "Early posterior hip precautions", hud: "CASE COMPLETE ✓", ap: "Ready for protected rehab", pearl: "Avoid flexion > 90°, adduction past midline, and internal rotation early post-op.", ticker: "Save this guide: Sciatic safety • Tag rotators • Exact head size • 15–20° anteversion • Repair.", script: "To recap the golden pearls of posterolateral bipolar hemiarthroplasty: protect the sciatic nerve with the hip extended and knee flexed, tag the short external rotators early, size the head accurately, dial in fifteen to twenty degrees of stem anteversion, and perform a robust posterior repair. Follow posterior hip precautions early during recovery." }
+  ];
+
+  const TOTAL = 330.0;
+  let currentTime = 0, playing = true, speed = 1, lastFrame = performance.now(), lastChIdx = -1;
+  let sfxOn = false, voiceOn = false, labelsOn = true, audioCtx = null, toastTimer = null;
+
+  const progressSegs = document.getElementById('progressSegs');
+  const chapterList = document.getElementById('chapterList');
+  const scrubber = document.getElementById('scrubber');
+  const timeCur = document.getElementById('timeCur');
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const sfxBtn = document.getElementById('sfxBtn');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const labelsBtn = document.getElementById('labelsBtn');
+  const cleanBtn = document.getElementById('cleanBtn');
+  const exitCleanBtn = document.getElementById('exitCleanBtn');
+  const tapLayer = document.getElementById('tapLayer');
+  const pauseBadge = document.getElementById('pauseBadge');
+  const wmInput = document.getElementById('wmInput');
+  const watermark = document.getElementById('watermark');
+  const narrText = document.getElementById('narrText');
+  const narrTime = document.getElementById('narrTime');
+  const chToast = document.getElementById('chToast');
+  const chToastText = document.getElementById('chToastText');
+
+  // SVG Refs
+  const hdrTag = document.getElementById('hdrTag');
+  const hdrTitle = document.getElementById('hdrTitle');
+  const hdrSub = document.getElementById('hdrSub');
+  const hudText = document.getElementById('hudText');
+  const layerMainHip = document.getElementById('layerMainHip');
+  const layerPositioning = document.getElementById('layerPositioning');
+  const layerSummary = document.getElementById('layerSummary');
+  const mainCanvasPearl = document.getElementById('mainCanvasPearl');
+  const bottomTicker = document.getElementById('bottomTicker');
+  const apStatusText = document.getElementById('apStatusText');
+  const anteNeedle = document.getElementById('anteNeedle');
+  const anteReadout = document.getElementById('anteReadout');
+  const innerBallSpin = document.getElementById('innerBallSpin');
+  const apSweep = document.getElementById('apSweep');
+  const anatomyLabels = document.getElementById('anatomyLabels');
+
+  const nativeHeadGroup = document.getElementById('nativeHeadGroup');
+  const nativeNeckBridge = document.getElementById('nativeNeckBridge');
+  const neckFractureLine = document.getElementById('neckFractureLine');
+  const corkscrewGroup = document.getElementById('corkscrewGroup');
+  const caliperGroup = document.getElementById('caliperGroup');
+  const osteotomyGroup = document.getElementById('osteotomyGroup');
+  const sawBlade = document.getElementById('sawBlade');
+  const rotatorsGroup = document.getElementById('rotatorsGroup');
+  const staySutures = document.getElementById('staySutures');
+  const incisionGroup = document.getElementById('incisionGroup');
+  const scalpelCurved = document.getElementById('scalpelCurved');
+  const broachGroup = document.getElementById('broachGroup');
+  const bipolarImplant = document.getElementById('bipolarImplant');
+  const repairSutures = document.getElementById('repairSutures');
+  const sciaticNerve = document.getElementById('sciaticNerve');
+
+  const segFills = [];
+  CHAPTERS.forEach((ch, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    const sp = document.createElement('span');
+    seg.appendChild(sp);
+    progressSegs.appendChild(seg);
+    segFills.push(sp);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ch-item';
+    btn.innerHTML = `<span class="ch-num">${i + 1}</span><span class="ch-info"><div class="ch-title">${ch.title}</div><div class="ch-sub">${ch.sub}</div></span><span class="ch-time">${fmt(ch.start)}</span>`;
+    btn.addEventListener('click', () => jumpTo(ch.start));
+    chapterList.appendChild(btn);
+  });
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
+  }
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOut = t => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function beep(f = 520, d = 0.06, type = 'sine', vol = 0.03) {
+    if (!sfxOn || !audioCtx) return;
+    const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+    o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + d + 0.02);
+  }
+  function speak(text) {
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = Math.min(1.4, speed); window.speechSynthesis.speak(u); } catch (_) {}
+  }
+  function stopVoice() {
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+  }
+  function getChapterIdx(t) {
+    for (let i = 0; i < CHAPTERS.length; i++) if (t >= CHAPTERS[i].start && t < CHAPTERS[i].end) return i;
+    return CHAPTERS.length - 1;
+  }
+
+  function render(t) {
+    const idx = getChapterIdx(t);
+    const ch = CHAPTERS[idx];
+    const p = clamp((t - ch.start) / (ch.end - ch.start));
+
+    CHAPTERS.forEach((_, i) => {
+      segFills[i].style.width = i < idx ? '100%' : i > idx ? '0%' : `${(p * 100).toFixed(1)}%`;
+    });
+
+    if (idx !== lastChIdx) {
+      lastChIdx = idx;
+      hdrTag.textContent = `CHAPTER ${idx + 1} / 12`;
+      hdrTitle.textContent = ch.title;
+      hdrSub.textContent = ch.sub;
+      hudText.textContent = ch.hud;
+      apStatusText.textContent = ch.ap;
+      mainCanvasPearl.textContent = ch.pearl;
+      bottomTicker.textContent = ch.ticker;
+      narrText.textContent = ch.script;
+      narrTime.textContent = `${fmt(ch.start)} – ${fmt(ch.end)}`;
+      document.querySelectorAll('.ch-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+      chToastText.textContent = `Ch ${idx + 1}: ${ch.title}`;
+      chToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => chToast.classList.remove('show'), 2200);
+      if (playing) { beep(500 + idx * 18); speak(ch.script); }
+    }
+
+    // Subtle continuous inner bipolar bearing articulation demo
+    const spin = Math.sin(t * 1.4) * 14;
+    innerBallSpin.setAttribute('transform', `rotate(${spin.toFixed(1)})`);
+
+    // Defaults
+    layerMainHip.setAttribute('opacity', '1');
+    layerPositioning.setAttribute('opacity', '0');
+    layerSummary.setAttribute('opacity', '0');
+    nativeHeadGroup.setAttribute('opacity', '1');
+    nativeHeadGroup.setAttribute('transform', 'translate(0, 0)');
+    nativeNeckBridge.setAttribute('opacity', '1');
+    neckFractureLine.setAttribute('opacity', '0.9');
+    corkscrewGroup.setAttribute('opacity', '0');
+    caliperGroup.setAttribute('opacity', '0');
+    osteotomyGroup.setAttribute('opacity', '0');
+    rotatorsGroup.setAttribute('opacity', '0');
+    staySutures.setAttribute('opacity', '0');
+    incisionGroup.setAttribute('opacity', '0');
+    broachGroup.setAttribute('opacity', '0');
+    bipolarImplant.setAttribute('opacity', '0');
+    repairSutures.setAttribute('opacity', '0');
+    apSweep.setAttribute('opacity', '0');
+    sciaticNerve.setAttribute('opacity', '0.9');
+    anatomyLabels.setAttribute('opacity', labelsOn && idx !== 1 && idx !== 11 ? '0.94' : '0');
+
+    // Anteversion dial defaults to 15°
+    let anteDeg = 15;
+
+    if (idx === 0) {
+      // Planning: pulse fracture line slightly
+      neckFractureLine.setAttribute('opacity', (0.65 + 0.35 * Math.sin(t * 3)).toFixed(2));
+    } else if (idx === 1) {
+      layerMainHip.setAttribute('opacity', '0');
+      layerPositioning.setAttribute('opacity', '1');
+    } else if (idx === 2) {
+      incisionGroup.setAttribute('opacity', '1');
+      const cp = easeInOut(clamp(p / 0.72));
+      const sx = lerp(326, 248, cp);
+      const sy = lerp(130, 358, cp);
+      scalpelCurved.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+    } else if (idx === 3) {
+      // Sciatic nerve highlight pulse
+      sciaticNerve.setAttribute('opacity', (0.7 + 0.3 * Math.sin(t * 6)).toFixed(2));
+      rotatorsGroup.setAttribute('opacity', '0.88');
+    } else if (idx === 4) {
+      rotatorsGroup.setAttribute('opacity', '1');
+      staySutures.setAttribute('opacity', easeOut(clamp(p / 0.45)).toFixed(2));
+    } else if (idx === 5) {
+      // Head extraction & sizing
+      const ep = easeInOut(clamp(p / 0.55));
+      corkscrewGroup.setAttribute('opacity', p < 0.75 ? '1' : '0');
+      corkscrewGroup.setAttribute('transform', `translate(${lerp(386, 404, ep).toFixed(1)}, ${lerp(150, 128, ep).toFixed(1)})`);
+      nativeHeadGroup.setAttribute('transform', `translate(${lerp(0, 18, ep).toFixed(1)}, ${lerp(0, -14, ep).toFixed(1)})`);
+      caliperGroup.setAttribute('opacity', p > 0.55 ? '1' : '0');
+    } else if (idx === 6) {
+      // Neck osteotomy
+      nativeHeadGroup.setAttribute('opacity', '0');
+      osteotomyGroup.setAttribute('opacity', '1');
+      const vib = Math.sin(t * 36) * 4;
+      sawBlade.setAttribute('transform', `translate(${(282 + p * 30 + vib).toFixed(1)}, ${(194 + p * 38).toFixed(1)}) rotate(48)`);
+    } else if (idx === 7) {
+      // Sequential broaching
+      nativeHeadGroup.setAttribute('opacity', '0');
+      broachGroup.setAttribute('opacity', '1');
+      const bp = easeInOut(clamp(p / 0.8));
+      broachGroup.setAttribute('transform', `translate(0, ${lerp(-100, 0, bp).toFixed(1)})`);
+      anteDeg = Math.round(lerp(0, 18, bp));
+    } else if (idx === 8) {
+      // Trial reduction
+      nativeHeadGroup.setAttribute('opacity', '0');
+      bipolarImplant.setAttribute('opacity', '0.86');
+      const rp = easeInOut(clamp(p / 0.5));
+      bipolarImplant.setAttribute('transform', `translate(${lerp(-18, 0, rp).toFixed(1)}, ${lerp(-36, 0, rp).toFixed(1)})`);
+      anteDeg = 17;
+    } else if (idx === 9) {
+      // Final bipolar seating
+      nativeHeadGroup.setAttribute('opacity', '0');
+      bipolarImplant.setAttribute('opacity', '1');
+      const sp = easeInOut(clamp(p / 0.5));
+      bipolarImplant.setAttribute('transform', `translate(0, ${lerp(-68, 0, sp).toFixed(1)})`);
+      anteDeg = 18;
+    } else if (idx === 10) {
+      // Posterior capsule & rotator repair
+      nativeHeadGroup.setAttribute('opacity', '0');
+      bipolarImplant.setAttribute('opacity', '1');
+      bipolarImplant.setAttribute('transform', 'translate(0, 0)');
+      rotatorsGroup.setAttribute('opacity', '0.78');
+      repairSutures.setAttribute('opacity', easeOut(clamp(p / 0.5)).toFixed(2));
+      apSweep.setAttribute('opacity', '0.8');
+      apSweep.setAttribute('y', lerp(122, 314, (t * 0.45) % 1).toFixed(1));
+    } else {
+      // Checklist
+      layerMainHip.setAttribute('opacity', '0');
+      layerSummary.setAttribute('opacity', '1');
+      apSweep.setAttribute('opacity', '0.75');
+      apSweep.setAttribute('y', lerp(122, 314, (t * 0.45) % 1).toFixed(1));
+    }
+
+    // Update live anteversion needle
+    const rad = (-anteDeg * Math.PI) / 180;
+    anteNeedle.setAttribute('x2', (Math.cos(rad) * 26).toFixed(1));
+    anteNeedle.setAttribute('y2', (Math.sin(rad) * 26).toFixed(1));
+    anteReadout.textContent = `${anteDeg}°`;
+
+    scrubber.value = t.toFixed(1);
+    timeCur.textContent = fmt(t);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (playing) {
+      currentTime += dt * speed;
+      if (currentTime >= TOTAL) { currentTime = 0; lastChIdx = -1; }
+      render(currentTime);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPlaying(v) {
+    playing = v;
+    playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    pauseBadge.classList.toggle('show', !playing);
+    if (!playing) stopVoice(); else { ensureAudio(); speak(CHAPTERS[getChapterIdx(currentTime)].script); }
+  }
+  function jumpTo(sec) { currentTime = clamp(sec, 0, TOTAL - 0.1); lastChIdx = -1; render(currentTime); }
+
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  tapLayer.addEventListener('click', () => setPlaying(!playing));
+  restartBtn.addEventListener('click', () => { jumpTo(0); setPlaying(true); });
+  prevBtn.addEventListener('click', () => jumpTo(CHAPTERS[Math.max(0, getChapterIdx(currentTime) - 1)].start));
+  nextBtn.addEventListener('click', () => jumpTo(CHAPTERS[Math.min(CHAPTERS.length - 1, getChapterIdx(currentTime) + 1)].start));
+  scrubber.addEventListener('input', e => { currentTime = parseFloat(e.target.value); render(currentTime); });
+
+  sfxBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn; if (sfxOn) ensureAudio();
+    sfxBtn.classList.toggle('active', sfxOn);
+    sfxBtn.textContent = sfxOn ? '🔊 SFX On' : '🔇 SFX Off';
+    if (sfxOn) beep(620, 0.08);
+  });
+  voiceBtn.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    voiceBtn.classList.toggle('active', voiceOn);
+    voiceBtn.textContent = voiceOn ? '🗣️ Voice On' : '🗣️ Voice Off';
+    if (voiceOn && playing) speak(CHAPTERS[getChapterIdx(currentTime)].script); else stopVoice();
+  });
+  labelsBtn.addEventListener('click', () => {
+    labelsOn = !labelsOn;
+    labelsBtn.classList.toggle('active', labelsOn);
+    render(currentTime);
+  });
+  document.querySelectorAll('.speed-seg button').forEach(b => {
+    b.addEventListener('click', () => {
+      speed = parseFloat(b.dataset.speed);
+      document.querySelectorAll('.speed-seg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+  cleanBtn.addEventListener('click', () => document.body.classList.add('clean-mode'));
+  exitCleanBtn.addEventListener('click', () => document.body.classList.remove('clean-mode'));
+  wmInput.addEventListener('input', e => {
+    const val = e.target.value.trim();
+    watermark.textContent = val; watermark.classList.toggle('hidden', !val);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.code === 'ArrowRight') nextBtn.click();
+    else if (e.code === 'ArrowLeft') prevBtn.click();
+    else if (e.key === 'l' || e.key === 'L') labelsBtn.click();
+    else if (e.key === 'c' || e.key === 'C') document.body.classList.toggle('clean-mode');
+    else if (e.code === 'Escape') document.body.classList.remove('clean-mode');
+  });
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
