@@ -15,6 +15,7 @@ Bipolar hip replacement in 6 steps:
 6️⃣ Stitch the capsule and rotators back to bone 🎯
 
 🔖 Save it for your next case and 📩 send it to a resident.
+➕ Follow @jawadsamejo for the next surgery in 6 steps.
 
 ⚠️ Animated illustration, for education only. Follow your implant's technique guide and your consultant.
 
@@ -32,6 +33,7 @@ Bipolar hip replacement in 6 steps:
 6️⃣ کیپسول اور پٹھے واپس ہڈی سے سی دیں 🎯
 
 🔖 اگلے کیس کے لیے محفوظ کریں، اور کسی ڈاکٹر دوست کو بھیجیں۔
+➕ اگلی سرجری کے 6 مرحلوں کے لیے فالو کریں۔
 
 ⚠️ یہ خاکہ صرف تعلیم کے لیے ہے، طبی مشورہ نہیں۔
 
