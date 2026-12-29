@@ -4,7 +4,7 @@ Files: `final/tibia_english.mp4` (16:9, 3:24) + `.srt`, `final/tibia_reel.mp4` (
 All pictures are computer-made (own 3D model in `art/scene.glsl`), not a patient's.
 
 ## Instagram, English
-😳 This nail made the leg crooked... and the mistake was the very first hole.
+😳 This nail came out and left the leg crooked... and the mistake was the very first hole.
 
 Tibia nail in 6 steps:
 1️⃣ Entry point: just medial to the lateral tibial spine, at the front edge on the side view
@@ -22,7 +22,7 @@ Tibia nail in 6 steps:
 #orthopedics #orthopaedics #tibianail #interlockingnail #intramedullarynail #tibiafracture #fracture #orthoresident #traumasurgery #surgeon #medicaleducation #surgery #residentdoctor #FCPS #pakistanidoctors
 
 ## Instagram, Urdu
-😳 راڈ تو ڈل گئی، مگر ٹانگ ٹیڑھی ہو گئی... غلطی پہلے ہی سوراخ میں تھی!
+😳 راڈ باہر نکل آئی اور ٹانگ ٹیڑھی ہو گئی... غلطی پہلے ہی سوراخ میں تھی!
 
 ٹبیا نیل کے 6 مرحلے:
 1️⃣ صحیح انٹری پوائنٹ: لیٹرل ٹبیئل اسپائن کے ذرا اندر کی طرف، اور سائیڈ ویو میں اگلے کنارے پر
