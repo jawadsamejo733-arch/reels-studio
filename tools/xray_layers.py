@@ -4,7 +4,7 @@ from PIL import Image
 import numpy as np
 from scipy.ndimage import distance_transform_edt as D,label
 src,out,sc=sys.argv[1],sys.argv[2],float(sys.argv[3]); os.makedirs(out,exist_ok=True)
-METAL={'nail','scrP','scrD','sleeves','awl','stem','ball','cup','cupcut','broach','cuptrial','jig'}; SOFT={'piriformis','rotators','nerve'}
+METAL={'nail','scrP','scrD','sleeves','awl','stem','ball','cup','cupcut','broach','cuptrial','jig','lag','plate','scrS'}; SOFT={'piriformis','rotators','nerve'}
 def fill(b,k): # close pin holes in the long bones
     a=b[...,3]
     if not k.startswith(('dist','prox')): return a
