@@ -20,6 +20,7 @@ def q(c,w,k=1): return [x[1] for x in W if x[2]==c and x[0]==w][k-1]
 if REEL:
     r=lambda w,k=1:q(0,w,k)
     for n,t0,g_,l in [('whoosh',0,-6,.5),('crack',.1,2,1),('boom',.24,0,2),('whoosh',r('mistake')-.1,-3,1.2),('boom',r('breaks')-.05,1,1.8),('crack',r('breaks')-.08,0,1),('whoosh',r('here')-.1,-3,1.2),('scan',r('straight'),-7,1.2),('click',r('back'),0,1),('pop',r('line'),-3,1),('boom',r('tips')-.1,-4,1.5),('scan',r('across'),-7,1.2),('ding',r('center'),-3,2),('scan',r('ream'),-7,1.2),('pop',r('one',2),-3,1),('boom',r('never')-.1,-4,1.5),('click',r('far')+.3,1,1),('click',r('tap')+.1,1,1),('click',r('tap')+.45,1,1),('ding',r('gap',1),-3,2),('scan',r('check'),-7,1.2),('ding',r('other')+.2,-3,2),('click',r('near')+.3,1,1),('pop',r('right',2),-2,1),('pop',r('no'),-2,1),('pop',r('correct'),-2,1),('ding',r('send'),-5,2)]: ev(n,max(0,t0),g_,l)
+    RW=json.load(open(D+'/audio/rewind.json')); ev('scan',RW[0]+.1,-5,1.6); [ev('click',x,-6,.6) for x in RW[3:]]  # surgery runs backwards after the hook
     for w,k in (('one',1),('two',1),('three',1),('four',1),('five',1),('six',2)): ev('whoosh',r(w,k)-.2,-5,1.2)
 else:
     for c in J['cs'][1:12]: ev('whoosh',c-.1,-3)

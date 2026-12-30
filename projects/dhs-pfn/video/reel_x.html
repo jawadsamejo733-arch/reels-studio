@@ -12,7 +12,7 @@
 #bar{left:20px;right:20px;top:74px;display:flex;gap:5px}#bar u{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}#bar u s{display:block;height:100%;background:#ff2a3d}
 #foot{bottom:14px;left:50%;transform:translateX(-50%);font:600 10.5px Inter;color:rgba(241,241,241,.8);white-space:nowrap}
 </style></head><body><div id="v"><svg id="cam"></svg><div id="red"></div><div id="top"></div><div id="fade"></div><div id="bar"></div><div id="chip"><div id="c"></div></div><div id="lat"><p>LATERAL VIEW</p><svg id="lsv"></svg></div><div id="num"></div><div id="rec"></div><div id="cap"></div><div id="foot">@jawadsamejo · Illustration, educational only</div></div>
-<script src="reeldata.js"></script><script src="../../common/reel_engine.js"></script><script src="../../common/pfn_femur.js"></script><script>
+<script src="reeldata.js"></script><script src="../../common/rewind.js"></script><script src="../../common/reel_engine.js"></script><script src="../../common/pfn_femur.js"></script><script>
 // PFN stage coordinates. Screw axis: E on the lateral cortex, 135 deg to the shaft, through the head centre. 1 unit = 0.52 mm
 const E=[217.5,322.2],S2=Math.SQRT1_2,at=s=>[E[0]+S2*s,E[1]-S2*s],TIP=243,APX=258.4,PIV='290 275';
 const F=femur([[190,192],[214,212],[227,224],[242,229],[256,246],[273,254],[288,272],[302,280],[334,284]]);
@@ -39,7 +39,7 @@ const H=[[0,'This screw CUT OUT 😳',25,R,'#fff'],[K.mist-.15,'The mistake came
 const CM=[[0,338,205,1.5],[.6,340,190,1.62],[K.mist,343,186,1.72],[t0-.1,338,190,1.66],[t0+1,268,262,1.05],[s1-.1,268,252,1.14],[K.back,288,240,1.24],[K.never+.4,300,235,1.32],[s2-.1,296,238,1.26],[s2+1,262,262,1.12],[K.mid,272,252,1.2],[K.ctr-.1,290,246,1.24],[K.ctr+.9,332,214,1.55],[K.too-.1,336,212,1.64],[K.too+.7,326,214,1.4],[s3-.1,328,214,1.46],[s3+1,334,212,1.62],[K.num,338,206,1.78],[s4-.1,340,204,1.86],[s4+.9,270,254,1.14],[s5-.1,276,248,1.24],[s5+.8,250,290,1.12],[K.fix+.2,246,322,1.24],[s6-.1,248,322,1.32],[s6+.9,292,254,1.3],[rc-.1,296,250,1.5],[rc+.9,300,232,1.0],[57.2,300,230,1.1]];
 const Z={rot:0,D:[0,0],g:0,fx:.8,wire:null,jig:0,arc:0,cr:0,tad:0,lag:null,plate:null,scr:0,ream:null,tr:0,cmp:0,ring:0,lw:0,l9:0,red:0,lift:0,up:0};
 const FULL={lag:0,plate:0,scr:1};
-function stt(t){const f=(a,d)=>T(t,a,d);
+const RW=[[rc-.13,rc-.13,.35],[K.comp+.1,K.rel+.5,.5],[s6-.13,K.slide,1.1],[s5-.13,K.then-.05,.8],[K.then-.02,K.ream,.7],[K.ctr+.2,K.deg,.8],[K.back+.1,K.trac,.8]];const stt=rewind(t0-.13,s1-.45,RW,stt0,{tr:0,cmp:0,tad:0});function stt0(t){const f=(a,d)=>T(t,a,d);
  if(t<t0-.12){const v=L(4,25,io((t-.05)/.24))+1.2*(t>.3)*Math.exp(-(t-.3)*7)*Math.sin((t-.3)*45)+.3*cl(t-.6,0,5);return{...FULL,rot:v,fx:0,lift:5,up:-18,ring:f(.25,.12)}}
  if(t<s1-.12){const p=f(t0,.5);return{rot:16,D:[-8,-12],fx:.8}}
  if(t<s2-.12){const p=f(K.trac,K.turn-K.trac+.2),r=f(K.turn,K.back-K.turn+.1),v=f(K.never,.35)*(1-f(K.will+.9,.3));
