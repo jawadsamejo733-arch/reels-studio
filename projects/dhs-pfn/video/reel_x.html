@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{background:#000;width:360px;height:640px;overflow:hidden}svg text{font-family:Inter,sans-serif}
+#v{position:absolute;inset:0;width:360px;height:640px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#1d1d1d,#070707 62%,#000);font-family:Inter,sans-serif}
+#v>*{position:absolute}#cam{inset:0;width:360px;height:640px}
+#fade{left:0;right:0;bottom:0;height:215px;background:linear-gradient(transparent,rgba(0,0,0,.88) 45%,#000)}#top{left:0;right:0;top:0;height:170px;background:linear-gradient(#000 25%,rgba(0,0,0,.6) 65%,transparent)}
+#red{inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(255,20,45,.75) 105%);opacity:0}
+#chip{left:0;right:0;top:92px;display:flex;justify-content:center}#chip div{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;padding:9px 16px;border-radius:15px;border:3px solid #120305;box-shadow:0 8px 24px rgba(0,0,0,.7);white-space:nowrap}
+#chip b{display:inline-flex;width:34px;height:34px;border-radius:99px;background:#ff2a3d;color:#fff;align-items:center;justify-content:center;font-size:21px;margin:-4px 0 -4px -5px}
+#cap{text-wrap:balance;left:14px;right:14px;top:468px;text-align:center;font-weight:800;font-size:22px;line-height:1.18;color:#fff;letter-spacing:-.01em;text-shadow:0 0 6px #000,0 2px 3px #000}#cap i{font-style:normal;color:#ff4a5c}
+#num{left:0;right:0;top:398px;text-align:center;font-weight:900;font-size:44px;color:#fff;letter-spacing:-.03em;text-shadow:0 0 12px #000,0 0 5px #000}#num small{font-size:16px;font-weight:800;letter-spacing:.04em;opacity:.85;margin-right:9px;vertical-align:9px}
+#lat{right:14px;top:330px;width:150px;border:2px solid #777;border-radius:10px;overflow:hidden;background:#000;opacity:0}#lat svg{display:block;width:150px;height:44px;background:#1b1b1b}#lat p{font:800 9px Inter;color:#ddd;padding:3px 7px;letter-spacing:.06em}
+#rec{left:44px;right:44px;top:286px}#rec div{font-weight:900;font-size:24px;color:#fff;background:rgba(0,0,0,.78);border:2px solid #fff;border-radius:13px;padding:8px 14px;margin-bottom:9px;letter-spacing:-.02em}#rec span{color:#ff2a3d;margin-right:10px}
+#bar{left:20px;right:20px;top:74px;display:flex;gap:5px}#bar u{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}#bar u s{display:block;height:100%;background:#ff2a3d}
+#foot{bottom:14px;left:50%;transform:translateX(-50%);font:600 10.5px Inter;color:rgba(241,241,241,.8);white-space:nowrap}
+</style></head><body><div id="v"><svg id="cam"></svg><div id="red"></div><div id="top"></div><div id="fade"></div><div id="bar"></div><div id="chip"><div id="c"></div></div><div id="lat"><p>LATERAL VIEW</p><svg id="lsv"></svg></div><div id="num"></div><div id="rec"></div><div id="cap"></div><div id="foot">@jawadsamejo · Illustration, educational only</div></div>
+<script src="reeldata.js"></script><script src="../../common/reel_engine.js"></script><script src="../../common/pfn_femur.js"></script><script>
+// PFN stage coordinates. Screw axis: E on the lateral cortex, 135 deg to the shaft, through the head centre. 1 unit = 0.52 mm
+const E=[217.5,322.2],S2=Math.SQRT1_2,at=s=>[E[0]+S2*s,E[1]-S2*s],TIP=243,APX=258.4,PIV='290 275';
+const F=femur([[190,192],[214,212],[227,224],[242,229],[256,246],[273,254],[288,272],[302,280],[334,284]]);
+const AX=(id,x)=>`<g transform="translate(${E}) rotate(-45)"><g id="${id}">${x}</g></g>`;
+const thr=(a,b,p,r,R0)=>{let u='',d='';for(let x=a;x<b;x+=p){u+=`L${x+p*.25} ${-R0}L${x+p*.6} ${-R0}L${x+p} ${-r}`;}for(let x=b;x>a;x-=p){d+=`L${x-p*.4} ${R0}L${x-p*.75} ${R0}L${x-p} ${r}`;}return[u,d]};
+const [lu,ld]=thr(190,238,8,6,9.6),LAG=`<path d="M52 -6H190${lu}L243 -5V5L238 6${ld}H52Z" fill="url(#titan)" stroke="#272727" stroke-width="1.1" stroke-linejoin="round"/><path d="M60 0H186" stroke="#d2d2d2" stroke-width="1.2" opacity=".7"/>`;
+const sx=y=>216+(y-294)*8/176,ys=[356,383,410,437];
+const SCR=y=>{const x=sx(y);let u='',d='';for(let k=x+4;k<290;k+=4){u+=`L${k+1.4} ${y-4.4}L${k+4} ${y-2.9}`;d=`L${k+2.6} ${y+4.4}L${k} ${y+2.9}`+d}return`<path d="M${x-9} ${y-6}H${x-3}L${x+4} ${y-2.9}${u}L297 ${y}${d}L${x-3} ${y+6}H${x-9}Z" fill="url(#titan)" stroke="#272727" stroke-width=".9" stroke-linejoin="round"/>`};
+const PLATE=`<g transform="translate(${E}) rotate(-45)"><path d="M-2 -10H78V10H-2Z" fill="url(#titan)" stroke="#272727" stroke-width="1.4"/></g><path d="M${sx(300)-1} 292L${sx(300)-11} 302L${sx(456)-11} 452Q${sx(456)-9} 461 ${sx(456)} 459L${sx(334)} 334L${sx(320)+6} 326L${sx(312)+9} 306Z" fill="url(#ptG)" stroke="#272727" stroke-width="1.4" stroke-linejoin="round"/>`;
+const ARW=c=>`<path d="M0 0H34" stroke="${c}" stroke-width="5"/><path d="M32 -9L49 0L32 9Z" fill="${c}"/>`;
+$('cam').innerHTML=`<defs>${GR}${F.defs}<linearGradient id="ptG" x1="0" x2="1">${st([0,'#cfcfcf'],[.35,'#fff'],[.7,'#f4f4f4'],[1,'#bdbdbd'])}</linearGradient><linearGradient id="carb" x1="0" x2="1">${st([0,'#3a3a3a'],[.5,'#5c5c5c'],[1,'#2c2c2c'])}</linearGradient></defs>${SOFT}
+<g id="gD">${F.dist}</g><g id="gP">${F.prox}</g><g id="gX">${F.line}</g>
+<g id="arc"><path d="M258 180V430" stroke="#a0a0a0" stroke-width="2" stroke-dasharray="6 4"/><path d="M258 316A35 35 0 0 0 283 257" fill="none" stroke="${A}" stroke-width="3.4"/></g>
+<g id="jig"><path d="M205 312V398" stroke="#565656" stroke-width="18" stroke-linecap="round"/><path d="M205 312V398" stroke="#a0a0a0" stroke-width="2" opacity=".5"/>${AX('js','<path d="M-86 0H-14" stroke="#565656" stroke-width="15" stroke-linecap="round"/><path d="M-86 0H-14" stroke="#a0a0a0" stroke-width="2" opacity=".5"/><rect x="-104" y="-13" width="24" height="26" rx="6" fill="#3c3c3c" stroke="#9a9a9a" stroke-width="1.4"/>')}</g>
+${AX('wire','<rect id="wr" x="-150" y="-2.2" height="4.4" rx="1.5" fill="url(#steel)"/><path id="wt" d="M-1 -2.2L8 0L-1 2.2Z" fill="#fff"/>')}
+<g id="rh">${REAM}</g><g id="gU"><g id="gS">${ys.map(SCR).join('')}</g><g id="gI">${AX('gL',LAG)}<g id="gB">${PLATE}</g></g></g>
+<g id="cr"><circle cx="367.7" cy="172" r="38" fill="none" stroke="#c5c5c5" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M340 172H395M367.7 144V200" stroke="${A}" stroke-width="2" stroke-dasharray="5 4"/></g>
+<g id="tad"><path d="M${at(TIP)}L${at(APX)}" stroke="${A}" stroke-width="4.4"/><circle cx="${at(TIP)[0]}" cy="${at(TIP)[1]}" r="4.4" fill="${A}"/><circle cx="${at(APX)[0]}" cy="${at(APX)[1]}" r="4.4" fill="${A}"/></g>
+<g id="tr1">${ARW('#e0e0e0')}</g><g id="cmp">${ARW('#e0e0e0')}</g><g id="ring"><circle r="15" fill="none" stroke="${R}" stroke-width="3"/><circle r="5" fill="${R}" opacity=".85"/></g>${tag('g1',10,R)}`;
+$('lsv').innerHTML=`${LATV}<g id="lw"><path id="lwp" stroke="#111" stroke-width="7" stroke-linecap="round"/><path id="lwq" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><g id="lt9"><path d="M866 424H876" stroke="${A}" stroke-width="4"/><circle cx="866" cy="424" r="3.6" fill="${A}"/><circle cx="876" cy="424" r="3.6" fill="${A}"/></g>`;$('lsv').setAttribute('viewBox','634 388 260 76');
+const t0=q('here'),s1=q('one'),s2=q('two'),s3=q('three'),s4=q('four'),s5=q('five',3),s6=q('six',2),rc=q('reduce',2),sv=q('save'),sd=q('send');
+const K={mist:q('mistake'),trac:q('traction'),turn:q('internal'),ang:q('neck'),back:q('back'),never:q('never'),will:q('will'),deg:q('hundred'),mid:q('middle'),ctr:q('center'),both:q('both'),too:q('too'),cuts:q('cuts'),tip:q('tip'),add:q('add'),und:q('under'),num:q('number'),ream:q('ream'),then:q('then',2),slide:q('slide'),fix:q('fix',2),rel:q('release'),comp:q('compress')};
+const H=[[0,'This screw CUT OUT 😳',25,R,'#fff'],[K.mist-.15,'The mistake came earlier',23,'#fff',D],[t0,'DHS done right: 6 steps',23,A,D],[s1,'<b>1</b>Reduce first',26,'#fff',D],[K.never,'Never accept VARUS',25,R,'#fff'],[s2,'<b>2</b>Guide wire',26,'#fff',D],[K.ctr,'Center of the head',25,A,D],[K.too,'Too high = cut-out',25,R,'#fff'],[s3,'<b>3</b>Tip-Apex Distance',24,'#fff',D],[K.num,'Helps prevent cut-out',23,A,D],[s4,'<b>4</b>Ream, then lag screw',23,'#fff',D],[s5,'<b>5</b>Plate on the shaft',24,'#fff',D],[s6,'<b>6</b>Release the traction',23,'#fff',D],[rc,'Remember these 3',25,A,D],[sv,'Save it for your next case 🔖',20,A,D],[sd,'Send it to a resident 📩',22,A,D],[END+.1,'Follow for the next surgery',19.5,R,'#fff']];
+const CM=[[0,338,205,1.5],[.6,340,190,1.62],[K.mist,343,186,1.72],[t0-.1,338,190,1.66],[t0+1,268,262,1.05],[s1-.1,268,252,1.14],[K.back,288,240,1.24],[K.never+.4,300,235,1.32],[s2-.1,296,238,1.26],[s2+1,262,262,1.12],[K.mid,272,252,1.2],[K.ctr-.1,290,246,1.24],[K.ctr+.9,332,214,1.55],[K.too-.1,336,212,1.64],[K.too+.7,326,214,1.4],[s3-.1,328,214,1.46],[s3+1,334,212,1.62],[K.num,338,206,1.78],[s4-.1,340,204,1.86],[s4+.9,270,254,1.14],[s5-.1,276,248,1.24],[s5+.8,250,290,1.12],[K.fix+.2,246,322,1.24],[s6-.1,248,322,1.32],[s6+.9,292,254,1.3],[rc-.1,296,250,1.5],[rc+.9,300,232,1.0],[57.2,300,230,1.1]];
+const Z={rot:0,D:[0,0],g:0,fx:.8,wire:null,jig:0,arc:0,cr:0,tad:0,lag:null,plate:null,scr:0,ream:null,tr:0,cmp:0,ring:0,lw:0,l9:0,red:0,lift:0,up:0};
+const FULL={lag:0,plate:0,scr:1};
+function stt(t){const f=(a,d)=>T(t,a,d);
+ if(t<t0-.12){const v=L(4,25,io((t-.05)/.24))+1.2*(t>.3)*Math.exp(-(t-.3)*7)*Math.sin((t-.3)*45)+.3*cl(t-.6,0,5);return{...FULL,rot:v,fx:0,lift:5,up:-18,ring:f(.25,.12)}}
+ if(t<s1-.12){const p=f(t0,.5);return{rot:16,D:[-8,-12],fx:.8}}
+ if(t<s2-.12){const p=f(K.trac,K.turn-K.trac+.2),r=f(K.turn,K.back-K.turn+.1),v=f(K.never,.35)*(1-f(K.will+.9,.3));
+  return{rot:16*(1-r)+15*v,D:[-8*(1-p),-12*(1-p)],fx:v>.05?0:.8,tr:f(K.trac-.1,.25)*(1-f(K.turn+.1,.3)),red:.6*v,num:v>.3?lab('VARUS',Math.round(130-15*v)+'° ✗'):t>K.ang-.3?lab('NECK ANGLE',Math.round(130-16*(1-r))+'°',r>.98):''}}
+ if(t<s3-.12){const h=f(K.too,.25),v=f(K.cuts-.05,.45);if(h>.4)return{...FULL,rot:25*v,fx:v>.05?0:.8,lift:5,up:-18,red:.6*h,ring:v,num:lab('TIP','TOO HIGH ✗')};
+  const p=io((t-K.deg)/(K.ctr+.2-K.deg));return{wire:L(-34,TIP,p),jig:f(s2+.2,.4)*.92,arc:f(K.deg-.1)*(1-f(K.ctr-.3)),cr:f(K.ctr),inset:f(K.both-.15),lw:f(K.both,.8),num:t>K.ctr?lab('HEAD','CENTER',1):t>K.deg?lab('ANGLE','135°',1):''}}
+ if(t<s4-.12)return{wire:TIP,jig:.92*(1-f(s3,.3)),tad:f(K.tip,.3),inset:f(K.add-.15),lw:1,l9:f(K.add+.1,.25),num:t>K.und?lab('TAD','17 mm',1):t>K.add?lab('FRONT + SIDE','8 + 9'):t>K.tip+.3?lab('FRONT','8 mm'):''};
+ if(t<s5-.12){const G=11*f(s4,.6),v=(t-K.ream)/(K.then-K.ream);return{g:G,wire:TIP,ream:v>0&&v<1?-120+330*Math.sin(Math.PI*v):null,lag:t>K.then-.1?-270*(1-f(K.then-.1,1.15)):null}}
+ if(t<s6-.12){const p=f(K.slide,1);return{g:11,lag:0,plate:-190*(1-p),scr:f(K.fix,.9),bang:t>K.slide+.85?Math.exp(-(t-K.slide-.85)*14):0,num:p>.9?lab('PLATE','135°',1):''}}
+ if(t<rc-.12){const G=11*(1-f(K.rel+.5,K.comp-K.rel));return{...FULL,g:G,cmp:f(K.rel,.2)*(1-f(K.comp+.5,.25)),num:lab('GAP',(G*.52).toFixed(1)+' mm',G<.05)}}
+ return{...FULL}}
+reel({H,STEP:[s1,s2,s3,s4,s5,s6,rc],CM,rec:['Reduce well','Stay in the center','TAD under 25 mm'],recT:[rc,q('stay',2),q('keep')],hook:{end:t0-.5,t0,pill:'',X:-900,Y:0},draw(t){const s={...Z,...stt(t)},G=[s.g*S2,-s.g*S2];
+ tr('gP',`translate(${G}) rotate(${s.rot} ${PIV})`);tr('gD',`translate(${s.D})`);tr('gX',`translate(${s.D})`);$('fx').setAttribute('opacity',s.fx);
+ op('wire',s.wire!=null?1:0);if(s.wire!=null){const w=s.wire+s.g;$('wr').setAttribute('width',w+144);tr('wt',`translate(${w-7} 0)`)}
+ op('jig',s.jig);op('arc',s.arc);op('cr',s.cr*pulse(t));op('tad',s.tad);tr('tad',`translate(${G})`);
+ op('rh',s.ream!=null?1:0);if(s.ream!=null){tr('rh',`translate(${at(s.ream)}) rotate(225)`);document.querySelectorAll('.fl').forEach(e=>e.setAttribute('transform',`translate(0 ${-(t*60)%15})`))}
+ tr('gU',`translate(0 ${s.up})`);op('gL',s.lag!=null?1:0);tr('gL',`translate(${(s.lag||0)+s.g+s.lift} 0)`);op('gB',s.plate!=null?1:0);const p=s.plate||0;tr('gB',`translate(${p*S2} ${-p*S2})`);op('gS',s.scr*8);tr('gS',`translate(${-95*(1-s.scr)} 0)`);
+ op('tr1',s.tr);tr('tr1',`translate(330 ${330+4*Math.sin(t*9)}) rotate(90) scale(1.25)`);op('cmp',s.cmp);const m=5*Math.sin(t*8);tr('cmp',`translate(${376-m} ${236+m}) rotate(135) scale(1.15)`);
+ op('ring',s.ring);const hit=t<3?Math.exp(-Math.max(0,t-.28)*5):0;const rp=at(TIP+s.lift+2);tr('ring',`translate(${rp[0]} ${rp[1]+s.up}) scale(${1+.18*Math.sin(t*6)+hit*1.3})`);
+ op('lw',s.lw);for(const i of['lwp','lwq'])$(i).setAttribute('d',`M630 424H${L(640,866,s.lw)}`);op('lt9',s.l9);return s}});
+</script></body></html>
