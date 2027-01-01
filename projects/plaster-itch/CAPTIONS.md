@@ -1,4 +1,6 @@
-# Plaster itch reel (Urdu cartoon)
+# Plaster itch reel (Urdu)
+
+Post `final/plaster_itch_xray.mp4` (black X-ray look). `plaster_itch_reel.mp4` is the colour cartoon version.
 
 ## Instagram caption
 😱 پلستر کے اندر کھجلی ہوئی... اور اس نے پینسل اندر ڈال دی!
@@ -32,7 +34,7 @@ Be honest: what did you push inside your plaster? 😂
 
 ## YouTube
 Title: پلستر کے اندر کھجلی؟ پینسل مت ڈالیں! | Itching Inside a Plaster Cast
-Tags: plaster itching, itching inside cast, plaster cast care, cast care, broken arm, fracture, plaster ke andar khujli, plaster me kharish, hair dryer cast, plaster cast infection, bone fracture care, orthopedic surgeon, health tips urdu, doctor urdu, pakistan doctor, cartoon health video
+Tags: plaster itching, itching inside cast, plaster cast care, cast care, broken arm, fracture, plaster ke andar khujli, plaster me kharish, hair dryer cast, plaster cast infection, bone fracture care, orthopedic surgeon, health tips urdu, doctor urdu, pakistan doctor, xray health video
 
 ## Sources
 AAOS OrthoInfo "Cast care"; Cleveland Clinic "How to care for your child's cast"; Mayo Clinic "Cast care: Do's and don'ts"; NHS hospital cast leaflets (CUH, Leeds, Evelina London). All drawings are original. Format idea only: short cartoon health tip.
