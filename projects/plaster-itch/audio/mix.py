@@ -7,7 +7,9 @@ VO=D+'/../voice/raw.mp3';OUT=D+'/mix.wav'
 if EN:
     J=json.load(open(D+'/../en/times.json'));VO=sys.argv[2];OUT=D+'/mix_en.wav';DUR=round(J['t'][-1][1]+1.9,1)
     UR=[0,2.07,4.04,5.97,7.61,9.87,11.46,13.87,15.37,17.14,19.75,21.92,23.03,24.5,25.37,27.42,28.86,29.63,31.27,33.48,34.32,35.86,37.58,39.26,40.08,41.55,42.99,44.76,46.47,48.07,51]
-    WP=lambda t:float(np.interp(t-.1,UR,[q[0] for q in J['t']]+[DUR-.1]))+.1 if t>.1 else t
+    JT=[q[0] for q in J['t']]
+    if 'rw' in J:UR[3:3]=[4.6,5.7];JT[3:3]=[JT[2]+.56,JT[3]-.27]
+    WP=lambda t:float(np.interp(t-.1,UR,JT+[DUR-.1]))+.1 if t>.1 else t
 N=int(SR*DUR);A=D+'/../../../assets';db=lambda x:10**(x/20)
 def load(p,af='anull'):return np.frombuffer(subprocess.run(['ffmpeg','-v','quiet','-i',p,'-af',af,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
 def add(b,x,at,g):i=int(at*SR);x=x[:max(0,N-i)];b[i:i+len(x)]+=g*x
@@ -36,6 +38,10 @@ for a in (38.08,39.36,40.18,41.65,43.09):ev('blip',a,-7)
 ev('boom',44.86,-5)
 for i in range(3):ev('whoosh',46.7+i*.35,-12)
 ev('ding',49.4,-9)
+if EN and 'rw' in J:   # tape rewind
+    wp,WP=WP,lambda t:t;ra=J['rw'][0]+.1;rb=J['t'][3][0]-.05;ev('whoosh',ra-.05,-4);ev('scan',ra,-4,rb-ra)
+    for i in range(5):ev('click',ra+(rb-ra)*i/5,-5)
+    WP=wp
 noise(25.1,27.45,-27,.93);noise(27.45,28.75,-25,.9)
 for a in np.arange(44.9,46.3,.5):   # two-tone siren
     n=int(.25*SR);q=np.arange(n)/SR;w=np.sin(np.pi*q/.25)**.3
