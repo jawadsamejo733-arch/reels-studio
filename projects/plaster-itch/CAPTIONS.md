@@ -38,3 +38,37 @@ Tags: plaster itching, itching inside cast, plaster cast care, cast care, broken
 
 ## Sources
 AAOS OrthoInfo "Cast care"; Cleveland Clinic "How to care for your child's cast"; Mayo Clinic "Cast care: Do's and don'ts"; NHS hospital cast leaflets (CUH, Leeds, Evelina London). All drawings are original. Format idea only: short cartoon health tip.
+
+---
+# English version (`final/plaster_itch_english.mp4`)
+
+## Instagram caption
+😱 Itching inside a plaster cast... and they pushed a PENCIL in!
+
+Never do this. A pencil, pen or ruler can cut the skin, and nobody can see the wound under the cast.
+
+What to do when it itches:
+1️⃣ Cool air from a hair dryer, never hot ❄️
+2️⃣ Keep the cast dry. No powder or oil inside
+3️⃣ Itch won't stop? Ask your doctor for medicine
+
+🚨 Go to the hospital right away if:
+• fingers go numb
+• fingers turn blue
+• fingers swell up badly
+• the pain keeps getting worse
+• the cast smells bad
+
+📩 Send this to someone who is wearing a cast.
+➕ Follow @jawadsamejo for more.
+
+⚠️ Illustration, for education only. Not medical advice.
+
+#cast #plastercast #brokenarm #fracture #xray #castcare #orthopedics #orthopaedics #brokenbone #healthtips #firstaid #doctor #medicaleducation #surgeon #viralreels
+
+## Pinned comment
+Be honest: what did you push inside your cast? 😂👇 Pencil, ruler or something worse?
+
+## YouTube
+Title: Itching Inside a Cast? Never Use a Pencil! | What to Do Instead
+Tags: itching inside cast, cast itching relief, plaster cast itching, cast care, how to stop itching in a cast, broken arm, broken bone, fracture, arm cast, plaster cast, cast infection, hair dryer cast, cast warning signs, orthopedic surgeon, bone health, health tips, xray video, medical animation
