@@ -1,0 +1,27 @@
+The plate is on, and every screw is tight...|The plate is on|screws are TIGHT
+but the fracture is still open.|But the fracture|is still OPEN|r
+The answer is hiding in the holes.|The answer is|in the HOLES
+Four plates, four different jobs.|4 plates|4 different jobs
+One. The DCP.||1. DCP
+Look at the hole. One side is a slope.|One side of the hole|is a SLOPE
+As you tighten, the screw head slides down,|Tighten, and the head|slides DOWN
+it drags the bone with it,|It drags|the bone with it
+and the gap closes.|And the gap|CLOSES ✓
+Two. The LC-DCP.||2. LC-DCP
+Same slope, but the underside is carved out.|Same slope, but|CARVED underneath
+Less metal touches the bone, so blood vessels have room.|Less metal on bone|room for BLOOD
+Three. The LCP.||3. LCP
+Now each hole has two halves.|One hole|TWO halves
+The smooth half takes a normal screw, and can compress.|Smooth half|COMPRESSES
+The threaded half grips the screw head, and holds the angle.|Threaded half|LOCKS the angle
+And here is the mistake.|And here is|the MISTAKE|r
+Lock first, and the gap is locked open.|Lock first?|Gap stays OPEN|r
+So close the gap first, then lock.|Close the gap first|THEN lock ✓
+Four. The variable angle plate.||4. VARIABLE ANGLE
+Tilt the screw to catch a small fragment,|Tilt the screw to|catch the FRAGMENT
+stay inside the allowed cone,|Stay inside|the allowed CONE
+and lock it there.|And|LOCK it there
+So remember. Slope compresses.|Slope|COMPRESSES
+Carved protects the blood supply.|Carved underneath|spares BLOOD SUPPLY
+Threads lock.|Threads|LOCK
+Save this before your next plating case.|Save this before|your next PLATE

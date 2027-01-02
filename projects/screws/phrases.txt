@@ -1,0 +1,26 @@
+This screw just pulled out of the bone.|This screw just|PULLED OUT|r
+The drilling was perfect. The screw was wrong.|Drilling was fine|the WRONG screw|r
+Here are six screws every surgeon must know.|6 screws|you must know
+One. The cortical screw.||1. CORTICAL
+Fine threads, close together, made for hard bone.|Fine threads, close together|for HARD bone
+Two. The cancellous screw.||2. CANCELLOUS
+Deep threads, wide apart. They grip the spongy bone near a joint.|Deep threads, wide apart|for SPONGY bone
+Three. The partially threaded screw.||3. PARTIAL THREAD
+The neck is smooth, so the near piece can slide.|Smooth neck|near piece SLIDES
+Every thread must pass the fracture.|Every thread must|PASS the fracture
+Then it pulls the gap closed.|Then it pulls|the gap CLOSED ✓
+If the threads cross the fracture line, the gap stays open.|Threads cross the line?|Gap stays OPEN|r
+Four. The locking screw.||4. LOCKING
+It has threads on its head too.|Threads on|the HEAD too
+They lock into the plate, and the angle is fixed.|Locks into the plate|angle is FIXED
+Five. The cannulated screw.||5. CANNULATED
+It is hollow. Put the guide wire in first,|It is HOLLOW|guide WIRE first
+check it on X-ray,|Check it|on X-RAY
+then slide the screw over it.|Then slide|the screw OVER it
+Six. The headless screw.||6. HEADLESS
+It hides below the surface, in small bones like the scaphoid.|Hides under the surface|small bones: SCAPHOID
+The front threads advance further with every turn, so the gap squeezes shut.|Front threads advance more|gap SQUEEZES shut
+So remember. Hard bone, fine threads.|Hard bone|FINE threads
+Soft bone, deep threads.|Soft bone|DEEP threads
+Want compression? Threads past the fracture.|Want compression?|Threads PAST the line
+Save this before your next case.|Save this before|your next CASE
